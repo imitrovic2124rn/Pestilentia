@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d40b8f5d0721d104db2b655b35d665ed, type: 3}
+  m_Name: M7
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Weapons.WeaponDefinition
+  Id: M7
+  DisplayName: M-7 WARDEN
+  Category: Service pistol
+  Description: Compact crew emergency sidearm with an exposed service slide.
+  Mode: 0
+  Damage: 28
+  Rpm: 320
+  Range: 90
+  Capacity: 12
+  Pellets: 1
+  StartingReserve: 48
+  MaxReserve: 96
+  Reload: 1.35
+  Equip: 0.2
+  Holster: 0.14
+  HitMask:
+    serializedVersion: 2
+    m_Bits: 5633
+  Spread: 0.8
+  Moving: 1.65
+  Airborne: 2.25
+  Focus: 1
+  FocusSpread: 0.42
+  FocusSpeed: 0.78
+  Zoom: 8
+  Kick: 1.4
+  Horizontal: 0.32
+  Bloom: 0.35
+  Noise: 1
+  Recovery: 10
+  Model: {fileID: 5840909124092510500, guid: 06a5a3c67c07a8a4ab171475ac37b9c5, type: 3}
+  Hold: {x: 0.127, y: -0.135, z: 0.34}
+  Push: 0.045
+  Flash: 1
+  Impact: 1
+  Sway: 1
+  ReducedFlash: 0
+  Fire: {fileID: 0}
+  Dry: {fileID: 0}
+  RemoveMagazine: {fileID: 0}
+  InsertMagazine: {fileID: 0}
+  Cycle: {fileID: 0}
+  InsertShell: {fileID: 0}
+  Draw: {fileID: 0}
+  Hit: {fileID: 0}

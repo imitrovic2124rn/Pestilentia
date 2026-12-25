@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eed5b8a20adbc744aebbca77df69dc3, type: 3}
+  m_Name: Human_Default
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Player.PlayerMovementProfile
+  Height: 1.85
+  Radius: 0.35
+  CrouchHeight: 1.2
+  Eye: 1.68
+  CrouchEye: 1.04
+  ResizeSpeed: 4
+  ToggleCrouch: 0
+  Walk: 4.8
+  Sprint: 8
+  Crouch: 2.5
+  Acceleration: 35
+  Braking: 40
+  Air: 12
+  JumpHeight: 1.15
+  Gravity: -24
+  Coyote: 0.1
+  Buffer: 0.12
+  Step: 0.3
+  Snap: 0.25
+  Slope: 48
+  FootstepDistance: 1.65
+  Solids:
+    serializedVersion: 2
+    m_Bits: 5633
+  Sensitivity: 0.1
+  InvertY: 0
+  Smoothing: 0
+  PitchLimit: 87
+  Fov: 75
+  SprintFov: 80
+  ExpandFov: 1
+  FovResponse: 10
+  ReducedMotion: 0
+  Effects: 1
+  WalkBob: 0.016
+  SprintBob: 0.024
+  CrouchBob: 0.008
+  SideBob: 0.009
+  Breathing: 0
+  Tilt: 0.75
+  LandingCap: 0.07
+  ImpactScale: 0.005
+  FlySpeed: 9

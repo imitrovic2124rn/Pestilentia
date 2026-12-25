@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8cb19bc1869a444a54d3054164448b, type: 3}
+  m_Name: Hollowstalker
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Ecology.CreatureDefinition
+  Kind: 1
+  Title: Hollowstalker
+  Ecology: Ambush hunter
+  Habitats: 0500000004000000010000000300000006000000i
+  Relations: 0300000000000000020000000000000003000000i
+  Armor:
+  - Type: 5
+    Fraction: 0.3
+  Vitality: 120
+  Radius: 0.53
+  Height: 1.04
+  Walk: 2.4
+  Run: 6.5
+  Turn: 240
+  Acceleration: 18
+  Altitude: 0
+  Sight: 22
+  Fov: 128
+  Hearing: 27
+  Near: 1.7
+  Memory: 6
+  Aggression: 0.59
+  Curiosity: 0.84
+  Sensitivity: 0.48
+  HungerRate: 0.013
+  FatigueRate: 0.017
+  Interval: 0.16
+  Commit: 0.8
+  Inertia: 0.09
+  Stride: 1.55
+  Stalking: 1.2
+  Territory: 0
+  Warning: 7
+  Defense: 5
+  Leash: 9
+  Grazer: 0
+  Predator: 1
+  Attack:
+    Damage: 28
+    Reach: 1.64
+    Arc: 104
+    Prepare: 0.46
+    Active: 0.27
+    Recovery: 0.57
+    Cooldown: 2.2
+    Type: 1
+  Step: {fileID: 0}
+  Alert: {fileID: 0}
+  Hurt: {fileID: 0}
+  Bite: {fileID: 0}
+  Death: {fileID: 0}
+  Meal: {fileID: 0}

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faeeeb369761d67458dc2e9447470d1e, type: 3}
+  m_Name: Trait_Spores
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Evolution.MutationDefinition
+  Id: 4
+  Category: 4
+  Title: Spore Discharge
+  Origin: Veil Drifter
+  Description: Vent a local defensive cloud.
+  Benefit: Repels small grazers. Armored creatures resist.
+  Cost: Expensive discharge. Exposed sacs raise exposure gain by 8 points.
+  Research: 04000000i
+  Samples: 04000000i
+  Requires: 
+  Excludes: 
+  Synergy: 
+  Categories: 
+  Points: 13
+  Threshold: 0
+  Observations: 0
+  Passive:
+    Speed: 1
+    Sprint: 1
+    Jump: 1
+    Acceleration: 1
+    Air: 1
+    Noise: 1
+    Fall: 1
+    Recovery: 1
+    Kinetic: 0
+    Impact: 0
+    Biological: 0
+    Toxic: 0
+    Corrosive: 0
+    Exposure: -0.08
+    Health: 0
+    Capacity: 0
+    Affinity: 0
+  Bonus:
+    Speed: 1
+    Sprint: 1
+    Jump: 1
+    Acceleration: 1
+    Air: 1
+    Noise: 1
+    Fall: 1
+    Recovery: 1
+    Kinetic: 0
+    Impact: 0
+    Biological: 0
+    Toxic: 0
+    Corrosive: 0
+    Exposure: 0
+    Health: 0
+    Capacity: 0
+    Affinity: 0
+  Ability: 3
+  Energy: 27
+  Seconds: 3
+  Cooldown: 13
+  Radius: 5
+  Surface: 13

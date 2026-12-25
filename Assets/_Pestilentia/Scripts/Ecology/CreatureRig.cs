@@ -1,0 +1,211 @@
+using UnityEngine;
+using Pestilentia.Procedural;
+using static Pestilentia.Procedural.StoneMesh;
+
+namespace Pestilentia.Ecology
+{
+    internal sealed class CreatureRig
+    {
+        private readonly Creature _a;
+        private readonly Transform _core,_head;
+        private readonly Transform[] _limbs=new Transform[6],_tips=new Transform[6];
+        private readonly Transform[] _plates=new Transform[2];
+        private readonly float _size;
+        private float _phase;
+        private int _piece;
+        private Transform Part(StoneMesh mesh,Transform parent,string name,Vector3 local)
+        {
+            var world=_a.Colony.World;
+            var key=((int)_a.D.Kind,++_piece);
+            Transform tr;
+            var cache=_a.Colony.Parts;
+            if(cache.TryGetValue(key,out var existing))
+            {
+                var obj=new GameObject(name);
+                tr=obj.transform;tr.SetParent(parent,false);
+                obj.AddComponent<MeshFilter>().sharedMesh=existing.mesh;
+                var renderer=obj.AddComponent<MeshRenderer>();
+                renderer.sharedMaterials=existing.materials;
+                renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            else
+            {
+                tr=mesh.Bake(parent,name,world.Profiles[world.ProfileIndex].Biome,false,_a.Colony.Meshes).transform;
+                cache.Add(key,(tr.GetComponent<MeshFilter>().sharedMesh,tr.GetComponent<MeshRenderer>().sharedMaterials));
+            }
+            tr.gameObject.layer=10;tr.localPosition=local;return tr;
+        }
+        public CreatureRig(Creature a)
+        {
+            _a=a;_size=a.D.Height;
+            if(a.D.Altitude>0)
+            {
+                var sac=new StoneMesh();
+                sac.Segment(Vector3.down*.31f,Vector3.up*.14f,.08f,.21f,Rot);
+                sac.Segment(Vector3.up*.14f,Vector3.up*.29f,.21f,.012f,Bone);
+                for(int i=0;i<5;i++)
+                {
+                    var dir=Quaternion.Euler(0,72*i,0)*Vector3.forward;
+                    sac.Segment(dir*.14f-Vector3.up*.12f,dir*.22f+Vector3.up*.12f,.024f,.032f,Glow);
+                }
+                _core=Part(sac,a.transform,"Lantern stomach",Vector3.up*.55f);
+                var bell=new StoneMesh();
+                Vector3 Petal(int i,float reach)
+                {
+                    var dir=Quaternion.Euler(0,22.5f*i,0)*Vector3.forward;
+                    return dir*reach*(1+dir.x*.28f)+Vector3.up*(.34f-reach*reach*(.86f+.21f*(i%2)));
+                }
+                for(int i=0;i<16;i++)
+                {
+                    bell.Tri(Vector3.up*.36f,Petal(i,.32f),Petal(i+1,.32f),Film);
+                    bell.Quad(Petal(i,.32f),Petal(i,.54f),Petal(i+1,.54f),Petal(i+1,.32f),i%3==0?Cap:Film);
+                    if(i%4==0)
+                    {
+                        bell.Segment(Petal(i,.16f),Petal(i,.32f),.018f,.023f,Glow);
+                        bell.Segment(Petal(i,.32f),Petal(i,.54f),.023f,.008f,Glow);
+                    }
+                    else if(i%2==0) bell.Segment(Petal(i,.32f),Petal(i,.54f),.024f,.006f,Bone);
+                }
+                _head=Part(bell,_core,"Ciliated veil",Vector3.zero);
+                for(int i=0;i<6;i++)
+                {
+                    var thread=new StoneMesh();
+                    thread.Segment(Vector3.zero,new Vector3(.045f,-.27f,.045f),.071f,.034f,Film);
+                    var tail=new Vector3(.08f,-.56f+.055f*(i%3),-.04f);
+                    thread.Segment(new Vector3(.045f,-.27f,.045f),tail,.036f,.013f,Bone);
+                    thread.Segment(tail,tail+Vector3.down*.084f,.029f,.006f,i%2==0?Glow:Rot);
+                    thread.Segment(new Vector3(.045f,-.27f,.045f),new Vector3(.08f,-.46f+.055f*(i%3),-.04f),.019f,.004f,i%3==0?Glow:Bone);
+                    _limbs[i]=Part(thread,_core,"Feeding fringe",Quaternion.Euler(0,i*60,0)*Vector3.forward*.36f);
+                }
+                return;
+            }
+            bool hunter=a.D.Predator;
+            bool grazer=a.D.Territory>0;
+            int shell=hunter?Dark:Bone;
+            var trunk=new StoneMesh();
+            for(int i=0;i<5;i++)
+            {
+                var start=new Vector3(0,.055f*Mathf.Sin(i),-.85f+i*.26f);
+                trunk.Segment(start,start+Vector3.forward*.34f,.11f+i*.043f,.18f+i*.035f,grazer?Tissue:hunter?(i%2==0?Dark:Crust):i%2==0?Bone:Enamel,7,.78f);
+                trunk.Segment(start+Vector3.up*.15f,start+new Vector3(0,.34f,-.21f),.09f,.012f,hunter?Tissue:Crust);
+                if(hunter)
+                {
+                    foreach(int s in new[]{-1,1})
+                    {
+                        var rib=start+new Vector3(s*.27f,.02f,-.22f);
+                        trunk.Segment(start+Vector3.up*.15f,rib,.095f,.054f,Dark);
+                        trunk.Segment(rib,start+new Vector3(s*.19f,-.2f,-.36f),.062f,.006f,Tissue);
+                    }
+                }
+            }
+            _core=Part(trunk,a.transform,"Keel",Vector3.up*_size*.49f);
+            _core.localScale=Vector3.one*_size;
+            if(grazer)
+            {
+                for(int j=0;j<2;j++)
+                {
+                    var plate=new StoneMesh();
+                    float side=j==0?-1:1;
+                    for(int k=0;k<5;k++)
+                    {
+                        float z=-.72f+k*.3f;
+                        var peak=new Vector3(.33f*side,.28f+.1f*Mathf.Sin(k*.84f),z);
+                        var rim=new Vector3(.63f*side,-.02f,z-.15f);
+                        var basePoint=new Vector3(0,peak.y+.04f,z+.06f);
+                        plate.Segment(basePoint,peak,.17f,.22f,k%2==0?Bone:Enamel,6,.75f);
+                        plate.Segment(peak,rim,.21f,.09f,Bone,6,.74f);
+                        plate.Segment(rim,rim+new Vector3(.08f*side,-.16f,-.2f),.085f,.005f,Crust);
+                        plate.Segment(peak,peak+new Vector3(.1f*side,.16f,-.21f),.08f,.012f,Crust);
+                    }
+                    _plates[j]=Part(plate,_core,"Mantle",Vector3.zero);
+                }
+            }
+            var skull=new StoneMesh();
+            skull.Segment(Vector3.zero,Vector3.forward*.4f,.32f,.13f,shell,6,.68f);
+            foreach(int s in new[]{-1,1})
+            {
+                var tip=new Vector3(.29f*s,.31f,.61f);
+                if(grazer)
+                {
+                    tip=new Vector3(s*.31f,.33f,.08f);
+                    skull.Segment(new Vector3(s*.19f,-.08f,.22f),new Vector3(s*.3f,.12f,.65f),.135f,.009f,Bone);
+                }
+                if(hunter)
+                {
+                    tip=new Vector3(s*.42f,.43f,-.21f);
+                    var cheek=new Vector3(s*.26f,.09f,.19f);
+                    var sail=new Vector3(s*.46f,.52f,-.55f);
+                    skull.Segment(cheek,sail,.098f,.017f,Dark,5);
+                    skull.Tri(cheek,sail,new Vector3(s*.16f,.14f,-.42f),Tissue);
+                    skull.Segment(cheek+Vector3.forward*.06f,tip,.021f,.005f,Glow);
+                    skull.Segment(cheek,new Vector3(s*.53f,-.04f,.61f),.085f,.01f,Dark);
+                    skull.Segment(new Vector3(s*.53f,-.04f,.61f),new Vector3(s*.21f,-.16f,.83f),.055f,.007f,Bone);
+                    skull.Segment(new Vector3(s*.19f,.08f,0),new Vector3(s*.13f,.16f,.5f),.14f,.035f,Dark);
+                    skull.Segment(new Vector3(s*.13f,.16f,.5f),new Vector3(s*.08f,-.16f,.6f),.072f,.006f,Bone);
+                    skull.Segment(new Vector3(s*.16f,-.1f,.14f),new Vector3(s*.08f,-.23f,.64f),.086f,.013f,Tissue);
+                }
+                skull.Segment(new Vector3(.14f*s,.08f,.22f),tip,.052f,.014f,Tissue);
+                skull.Segment(tip,tip+Vector3.up*.087f,.04f,.009f,Glow);
+                skull.Segment(new Vector3(s*.2f,0,.17f),new Vector3(s*.11f,-.13f,.47f),.09f,.02f,Dark);
+            }
+            _head=Part(skull,_core,"Sensory fork",Vector3.forward*.49f);
+            for(int i=0;i<6;i++)
+            {
+                int s=i%2==0?1:-1;
+                var thigh=new StoneMesh();
+                Vector3 knee=new(.46f*s,.25f,(i/2-1)*.18f);
+                if(hunter)
+                {
+                    knee+=new Vector3(.14f*s,i<2?.26f:i>=4?.11f:-.09f,i<2?-.2f:.14f);
+                    var spur=knee+new Vector3(.08f*s,.16f,-.25f);
+                    thigh.Segment(knee*.7f,spur,.086f,.006f,Tissue);
+                }
+                thigh.Segment(Vector3.zero,knee,grazer?.19f:.108f,.065f,Dark);
+                thigh.Segment(knee*.28f,knee*1.1f,.123f,.04f,shell);
+                _limbs[i]=Part(thigh,_core,"Scute",new Vector3(.17f*s,0,(i/2-1)*.45f));
+                var shin=new StoneMesh();
+                if(hunter)
+                {
+                    var hock=new Vector3(-.15f*s,-knee.y-.12f,i<2?-.38f:.36f);
+                    shin.Segment(Vector3.zero,hock,.106f,.065f,Dark);
+                    shin.Segment(hock,new Vector3(.06f*s,-knee.y-.49f,i<2?-.24f:.21f),.068f,.008f,Crust);
+                }
+                else shin.Segment(Vector3.zero,new Vector3(.15f*s,-.74f,.12f),grazer?.15f:.08f,grazer?.105f:.016f,Crust);
+                _tips[i]=Part(shin,_limbs[i],"Tarsus",knee);
+            }
+        }
+        public void Pose(float dt)
+        {
+            var act=_a.Mind.Current;
+            float t=_a.Colony.Eco.Clock.Now+_a.Id,run=_a.Motor.Speed;
+            float dead=act==Act.Dead?Mathf.Clamp01((_a.Colony.Eco.Clock.Now-_a.DeathTime)*2):0;
+            if(_a.D.Altitude>0)
+            {
+                _phase+=dt*(2.6f+run*1.4f);
+                float beat=Mathf.Sin(_phase);
+                _core.localPosition=Vector3.up*(.49f+.07f*beat-dead*.25f);
+                _core.localRotation=Quaternion.Euler(run*5+_a.Flinch*95,0,7*Mathf.Sin(t*2)+dead*108);
+                _head.localScale=new Vector3(1+.12f*beat,1-.25f*beat,1+.12f*beat);
+                for(int i=0;i<6;i++) _limbs[i].localRotation=Quaternion.Euler(12*Mathf.Sin(_phase+i)+run*9,0,15*Mathf.Cos(t+i));
+                return;
+            }
+            float prep=_a.Strike.Stage==StrikeStage.Windup?1:0;
+            if(_plates[0])
+                for(int k=0;k<2;k++) _plates[k].localRotation=Quaternion.Euler(0,0,(k==0?-1:1)*
+                    (act==Act.Warn?43+Mathf.Sin(t*9)*7:prep*20+Mathf.Sin(t*2)*2));
+            float low=.1f*prep+(act is Act.Rest or Act.Flee or Act.Stalk?.16f:0);
+            _phase+=dt*run*6.28f/_a.D.Stride;
+            _core.localPosition=Vector3.up*_size*(.49f-low+.023f*Mathf.Sin(t*4)-dead*.24f);
+            _core.localRotation=Quaternion.Euler(_a.Flinch*-85-18*prep+(_a.Strike.Stage==StrikeStage.Active?14:0),0,dead*87);
+            _head.localRotation=Quaternion.Euler(act==Act.Feed?24+12*Mathf.Sin(t*11):act==Act.Observe?-20:4*Mathf.Sin(t*6),12*Mathf.Sin(t*3),0);
+            for(int i=0;i<6;i++)
+            {
+                int sign=i%2==0?1:-1;
+                float f=_phase+((i+i/2)%2)*Mathf.PI;
+                float k=Mathf.Clamp01(run*2);
+                _limbs[i].localRotation=Quaternion.Euler(0,sign*32*Mathf.Sin(f)*k,sign*(dead*65+19*Mathf.Max(0,Mathf.Cos(f))*k));
+                _tips[i].localRotation=Quaternion.Euler(-19*Mathf.Sin(f)*k,0,sign*(dead*45+low*120));
+            }
+        }
+    }
+}

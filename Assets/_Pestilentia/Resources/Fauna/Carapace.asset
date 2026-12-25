@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8cb19bc1869a444a54d3054164448b, type: 3}
+  m_Name: Carapace
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Ecology.CreatureDefinition
+  Kind: 2
+  Title: Carapace
+  Ecology: Territorial plate grazer
+  Habitats: 01000000020000000400000003000000i
+  Relations: 0000000004000000000000000000000004000000i
+  Armor:
+  - Type: 0
+    Fraction: 0.48
+  - Type: 1
+    Fraction: 0.42
+  Vitality: 260
+  Radius: 1.06
+  Height: 1.63
+  Walk: 1.3
+  Run: 7
+  Turn: 132
+  Acceleration: 21
+  Altitude: 0
+  Sight: 13
+  Fov: 192
+  Hearing: 15
+  Near: 3.7
+  Memory: 4
+  Aggression: 0.12
+  Curiosity: 0.13
+  Sensitivity: 0.43
+  HungerRate: 0.013
+  FatigueRate: 0.017
+  Interval: 0.22
+  Commit: 0.8
+  Inertia: 0.09
+  Stride: 2.3
+  Stalking: 1.2
+  Territory: 3.6
+  Warning: 7
+  Defense: 5
+  Leash: 9
+  Grazer: 1
+  Predator: 0
+  Attack:
+    Damage: 36
+    Reach: 1.94
+    Arc: 88
+    Prepare: 0.75
+    Active: 0.86
+    Recovery: 1.15
+    Cooldown: 4.6
+    Type: 1
+  Step: {fileID: 0}
+  Alert: {fileID: 0}
+  Hurt: {fileID: 0}
+  Bite: {fileID: 0}
+  Death: {fileID: 0}
+  Meal: {fileID: 0}

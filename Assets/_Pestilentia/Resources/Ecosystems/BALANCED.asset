@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16624f04e2b6a1f4ebccdf26e5c13f98, type: 3}
+  m_Name: BALANCED
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Ecology.EcosystemProfile
+  Limit: 64
+  CorpseLimit: 18
+  Needs: 0.5
+  Renew: 2
+  Survey: 5
+  Census: 10
+  Dispersal: 12
+  Breeding: 15
+  Regrowth: 0.013
+  Capacity: 1
+  Metabolism: 0.65
+  Grace: 100
+  StarveDamage: 1.2
+  Maturity: 100
+  Cooldown: 135
+  Decay: 85
+  Recycle: 0.35
+  Calming: 0.024
+  MoveChance: 0.65
+  MoveThreshold: 0.45
+  MoveCooldown: 65
+  Near: 35
+  HuntThreshold: 0.37
+  PreyPriority:
+  - 5
+  - 0
+  - 0
+  - 0
+  - 0
+  Web:
+  - Species: 0
+    Initial: 8
+    Demand: 0.8
+    Mass: 0.72
+    Fertility: 0.72
+    Spread: 0
+    Competition: 0.32
+    Nutrition:
+    - 1
+    - 0.85
+    - 0
+    - 1.25
+    - 1.4
+  - Species: 1
+    Initial: 2
+    Demand: 1.5
+    Mass: 2
+    Fertility: 0.24
+    Spread: 0
+    Competition: 0.72
+    Nutrition:
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+  - Species: 2
+    Initial: 2
+    Demand: 2.1
+    Mass: 3
+    Fertility: 0.32
+    Spread: 0
+    Competition: 0.96
+    Nutrition:
+    - 0.54
+    - 0.73
+    - 0
+    - 0
+    - 0
+  - Species: 3
+    Initial: 4
+    Demand: 0.75
+    Mass: 0.5
+    Fertility: 0.5
+    Spread: 0.14
+    Competition: 0.16
+    Nutrition:
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0

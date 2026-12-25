@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f3776cdcd6ab045907d0efa795b1b3, type: 3}
+  m_Name: FieldKit
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Evolution.EvolutionProfile
+  Traits:
+  - {fileID: 11400000, guid: 5ce862a0ee23dd24bad8645e8b9ed6ed, type: 2}
+  - {fileID: 11400000, guid: 013d90d0a5b58284184b8bcdeb9a44fd, type: 2}
+  - {fileID: 11400000, guid: 82c15e3bbf429034eb53eaa368ebf845, type: 2}
+  - {fileID: 11400000, guid: ca91c19526c9d9548aa0629cdb656c7a, type: 2}
+  - {fileID: 11400000, guid: 9a72c464e4cf5d747b540715a91f0fb6, type: 2}
+  - {fileID: 11400000, guid: 24b4f6cadf5f5a546a2b5c5b2b03aadb, type: 2}
+  - {fileID: 11400000, guid: bafb007575b0f8e45b00be1dce267c2e, type: 2}
+  Samples:
+  - {fileID: 11400000, guid: 4c4f0377ea2f58349a15df12715790f0, type: 2}
+  - {fileID: 11400000, guid: 7e75cebfdc013104db7ebae2e293b49a, type: 2}
+  - {fileID: 11400000, guid: f783779c88bb29d4d8509e2af75ed92d, type: 2}
+  - {fileID: 11400000, guid: 1d1ce7ea7c30f04409ecfd7cc09858b4, type: 2}
+  - {fileID: 11400000, guid: 355e71fc63d9b42478dda203bcbf7172, type: 2}
+  - {fileID: 11400000, guid: f44f007426ee77541b2d2f015f104029, type: 2}
+  - {fileID: 11400000, guid: 0ad0cf1d2ecc3ec44bee60f2bfcba18c, type: 2}
+  Palette: {fileID: 11400000, guid: db4ea48102bd3a0468fdf0a79937b966, type: 2}
+  Range: 8
+  LivingSeconds: 2.5
+  FormationSeconds: 2
+  Capacity: 100
+  Thresholds: 000000000f000000230000003c00000055000000i
+  Stages:
+  - Human
+  - Adaptive
+  - Hybrid
+  - Symbiotic
+  - Assimilated
+  Species: 02000000010000000000000004000000i
+  Slots: 2
+  DashSpeed: 19
+  DashDistance: 3.6
+  SprintDrain: 2
+  HealRate: 1.5
+  HealDelay: 6
+  HealCost: 2
+  Yield: 25
+  GroundDash: 1
+  AirDash: 1
+  Directional: 1
+  Fear:
+  - 1
+  - 0.36
+  - 0
+  - 0.14
+  Recognition:
+  - 0.42
+  - 0.32
+  - 0.56
+  - 0.36

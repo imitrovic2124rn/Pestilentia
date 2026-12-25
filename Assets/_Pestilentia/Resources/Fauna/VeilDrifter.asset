@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8cb19bc1869a444a54d3054164448b, type: 3}
+  m_Name: VeilDrifter
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Ecology.CreatureDefinition
+  Kind: 3
+  Title: Veil Drifter
+  Ecology: Aerial colony feeder
+  Habitats: 06000000010000000300000002000000i
+  Relations: 0000000002000000000000000000000001000000i
+  Armor:
+  - Type: 5
+    Fraction: 0.85
+  Vitality: 40
+  Radius: 0.46
+  Height: 0.86
+  Walk: 1.5
+  Run: 3.8
+  Turn: 106
+  Acceleration: 4
+  Altitude: 2.15
+  Sight: 14
+  Fov: 155
+  Hearing: 22
+  Near: 1.7
+  Memory: 4
+  Aggression: 0.04
+  Curiosity: 0.56
+  Sensitivity: 0.96
+  HungerRate: 0.013
+  FatigueRate: 0.017
+  Interval: 0.22
+  Commit: 0.8
+  Inertia: 0.09
+  Stride: 0.54
+  Stalking: 1.2
+  Territory: 0
+  Warning: 7
+  Defense: 5
+  Leash: 9
+  Grazer: 1
+  Predator: 0
+  Attack:
+    Damage: 0
+    Reach: 0
+    Arc: 0
+    Prepare: 0
+    Active: 0
+    Recovery: 0
+    Cooldown: 0
+    Type: 0
+  Step: {fileID: 0}
+  Alert: {fileID: 0}
+  Hurt: {fileID: 0}
+  Bite: {fileID: 0}
+  Death: {fileID: 0}
+  Meal: {fileID: 0}

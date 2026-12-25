@@ -1,0 +1,50 @@
+Shader "Pestilentia/Instrument"
+{
+    Properties
+    {
+        _MainTex ("Wear", 2D) = "white" {}
+        _Color ("Finish", Color) = (1,1,1,1)
+        _Glow ("Emission", Float) = 0
+    }
+    SubShader
+    {
+        Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent-90" }
+        Pass
+        {
+            ZWrite On Cull Off
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+            sampler2D _MainTex;
+            float4 _Color;
+            float _Glow;
+            struct V { float4 pos:SV_POSITION; float3 n:TEXCOORD0; float2 uv:TEXCOORD1; };
+            V vert(appdata_base v)
+            {
+                V o;
+                o.pos=UnityObjectToClipPos(v.vertex);
+                // Reserve the nearest depth band for the camera-mounted mechanism.
+                #if defined(UNITY_REVERSED_Z)
+                    o.pos.z=lerp(o.pos.w,o.pos.z,.012);
+                #else
+                    o.pos.z=lerp(UNITY_NEAR_CLIP_VALUE*o.pos.w,o.pos.z,.012);
+                #endif
+                o.n=mul((float3x3)UNITY_MATRIX_V,UnityObjectToWorldNormal(v.normal));
+                o.uv=v.texcoord;
+                return o;
+            }
+            half4 frag(V i):SV_Target
+            {
+                float3 n=normalize(i.n);
+                float key=saturate(dot(n,normalize(float3(-.55,.8,.4))));
+                float rim=pow(saturate(dot(n,normalize(float3(.75,.6,.15)))),5);
+                float wear=tex2D(_MainTex,i.uv).r;
+                float3 color=_Color.rgb*(.43+key*1.45+rim*.8)*(.55+wear*5);
+                color+=float3(.16,.13,.085)*rim+_Color.rgb*_Glow;
+                return half4(color,1);
+            }
+            ENDHLSL
+        }
+    }
+}

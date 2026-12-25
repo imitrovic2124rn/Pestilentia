@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2584a04b82011b46a4e793263b05338, type: 3}
+  m_Name: Spore_Hollows
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Procedural.BiomeDefinition
+  Id: hollows
+  Title: The Spore Hollows
+  Ground: {fileID: 2100000, guid: 334f2dc978df091489ee74e079cf3c99, type: 2}
+  Stone: {fileID: 2100000, guid: 54c582899a8a9f047832e540a063bdba, type: 2}
+  Crust: {fileID: 2100000, guid: 0fdb534a30b1aea45871174c22ca5131, type: 2}
+  Bone: {fileID: 2100000, guid: 83dc3b8393b98b745af69ba65cb56d26, type: 2}
+  Tissue: {fileID: 2100000, guid: 2b19479ad7fb48f45b2e95ead7eb5d9e, type: 2}
+  Glow: {fileID: 2100000, guid: d70625032025dad4aa88d3d5cf9f8fee, type: 2}
+  Metal: {fileID: 2100000, guid: a8c5320e2266ff94abc9a48d8efa3337, type: 2}
+  Rust: {fileID: 2100000, guid: c1ed82aa8d5ee4e4fa95369f04102f69, type: 2}
+  Signal: {fileID: 2100000, guid: c0ad0899306fe4e4b96f4d47edf2ffeb, type: 2}
+  Dark: {fileID: 2100000, guid: 9932d6df488b52748904a96ee9eaa3a3, type: 2}
+  Cap: {fileID: 2100000, guid: 7e9123fca55d77a459cff3840740276e, type: 2}
+  View: {fileID: 11400000, guid: ec339d727b1b7e34cb16db2184127a60, type: 2}
+  Ambient: {r: 0.34, g: 0.36, b: 0.41, a: 1}
+  Sun: {r: 1, g: 0.8, b: 0.63, a: 1}
+  Supplies:
+  - {fileID: 5075985050892428714, guid: 9edc8897ffe154741b0c8233ff738af3, type: 3}
+  - {fileID: 4045800274724227299, guid: b513a4cacb78c9345bf75b1aff0c15cc, type: 3}
+  - {fileID: 7400767956867697472, guid: 955d563cea98f7c45ada776d5e424075, type: 3}
+  - {fileID: 8235370284485258261, guid: 071bbd46dda6f5646ae03b7be756cf6b, type: 3}
+  - {fileID: 8199658267119088961, guid: cfce42a317ad51d4a8887d281d8a19a3, type: 3}
+  - {fileID: 7846047679272760084, guid: 2bd007fe1276a07408f01d3cc3f70570, type: 3}
+  Hazards: 00000000010000000300000002000000i
+  Fibre: {fileID: 2100000, guid: e0721f12424093b44bfa2d69681e4fdf, type: 2}
+  Vein: {fileID: 2100000, guid: 608d2e06b6ede0a4f90b2a3a526c5e00, type: 2}
+  Film: {fileID: 2100000, guid: 62a9339fb01339d49a9ecacab2c9307c, type: 2}
+  Acid: {fileID: 2100000, guid: 6dd753de36ffc16418fe59faa5bec2b0, type: 2}
+  Rot: {fileID: 2100000, guid: bc588d0ae5e6d3e4592695c5e0c69637, type: 2}
+  Wet: {fileID: 2100000, guid: efe513c3b4521594b8ce579eea583b35, type: 2}
+  Pollen: {fileID: 2100000, guid: bf17ddd74262da44e98e0afa6dfebbdc, type: 2}
+  Enamel: {fileID: 2100000, guid: a16fdcea6e634894e8886bda930b1177, type: 2}
+  Ember: {fileID: 2100000, guid: 911089ccba7ba7b43b21a7346bcd953f, type: 2}
+  Ash: {fileID: 2100000, guid: d514289637c9acb41935a0c8bd95890b, type: 2}
+  Mote: {fileID: 2100000, guid: 4f507ebf104de774e9d527c2b328c16e, type: 2}
+  Quality: 1
+  ClusterDensity: 1
+  Zones:
+  - Type: 0
+    Tint: {r: 1, g: 0.88235295, b: 0.8039216, a: 1}
+    Light: {r: 0.98039216, g: 0.73333335, b: 0.4392157, a: 1}
+    Fog: 0.92
+    Spores: 0.45
+    Colonies: 0.65
+    Cover: 0
+  - Type: 1
+    Tint: {r: 0.7176471, g: 0.9529412, b: 0.90588236, a: 1}
+    Light: {r: 0.41568628, g: 1, b: 0.90588236, a: 1}
+    Fog: 1.06
+    Spores: 1
+    Colonies: 0.96
+    Cover: 1
+  - Type: 2
+    Tint: {r: 0.9490196, g: 0.69803923, b: 0.7137255, a: 1}
+    Light: {r: 0.9137255, g: 0.4627451, b: 0.31764707, a: 1}
+    Fog: 1.2
+    Spores: 0.6
+    Colonies: 1.18
+    Cover: 5
+  - Type: 3
+    Tint: {r: 0.8627451, g: 0.89411765, b: 1, a: 1}
+    Light: {r: 0.7137255, g: 0.8117647, b: 0.9764706, a: 1}
+    Fog: 0.84
+    Spores: 0.4
+    Colonies: 0.85
+    Cover: 2
+  - Type: 4
+    Tint: {r: 1, g: 0.87058824, b: 0.5176471, a: 1}
+    Light: {r: 1, g: 0.75686276, b: 0.3372549, a: 1}
+    Fog: 1.58
+    Spores: 1.85
+    Colonies: 1.35
+    Cover: 3
+  - Type: 5
+    Tint: {r: 0.8235294, g: 0.9607843, b: 0.8627451, a: 1}
+    Light: {r: 0.7176471, g: 0.9137255, b: 0.6745098, a: 1}
+    Fog: 0.76
+    Spores: 0.15
+    Colonies: 0.34
+    Cover: 4
+  - Type: 6
+    Tint: {r: 0.827451, g: 0.58431375, b: 0.85882354, a: 1}
+    Light: {r: 0.98039216, g: 0.44313726, b: 0.61960787, a: 1}
+    Fog: 1.32
+    Spores: 0.8
+    Colonies: 1.42
+    Cover: 6
+  Resonance: {fileID: 0}
+  Organic: {fileID: 0}
+  Weave: {fileID: 0}
+  Release: {fileID: 0}
+  Membrane: {fileID: 0}
+  Pool: {fileID: 0}
+  Machinery: {fileID: 0}

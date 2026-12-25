@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd1044070a85904eae1822f26864b78, type: 3}
+  m_Name: Hollow_Mist
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Rendering.RetroRenderProfile
+  Processing: 1
+  Pixelation: 1
+  Resolution: 360
+  IntegerScale: 0
+  Saturation: 0.84
+  Contrast: 1.08
+  Exposure: 0.15
+  Shadows: {r: 0.045, g: 0.055, b: 0.042, a: 1}
+  Highlights: {r: 1, g: 0.95, b: 0.86, a: 1}
+  Quantize: 1
+  Levels: 32
+  LimitedPalette: 0
+  Black: {r: 0.045, g: 0.048, b: 0.06, a: 1}
+  Low: {r: 0.24, g: 0.29, b: 0.21, a: 1}
+  High: {r: 0.66, g: 0.47, b: 0.27, a: 1}
+  White: {r: 1, g: 0.91, b: 0.66, a: 1}
+  Dither: 1
+  Intensity: 0.38
+  PatternSize: 1
+  Vignette: 0.17
+  Grain: 0
+  Fog: 1
+  Density: 0.048
+  Mist: {r: 0.26, g: 0.32, b: 0.34, a: 1}

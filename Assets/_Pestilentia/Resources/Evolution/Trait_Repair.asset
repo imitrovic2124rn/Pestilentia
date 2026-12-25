@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faeeeb369761d67458dc2e9447470d1e, type: 3}
+  m_Name: Trait_Repair
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Evolution.MutationDefinition
+  Id: 3
+  Category: 3
+  Title: Symbiotic Regeneration
+  Origin: Veil colony + growth nodule
+  Description: Graft a living wound seal.
+  Benefit: Heal 1.5 HP/s after 6s safe. Biological resistance +10%. Absorb remains.
+  Cost: Automatically spends 2 energy per HP. Toxic resistance -5%.
+  Research: 0300000006000000i
+  Samples: 0300000006000000i
+  Requires: 
+  Excludes: 
+  Synergy: 05000000i
+  Categories: 
+  Points: 15
+  Threshold: 0
+  Observations: 0
+  Passive:
+    Speed: 1
+    Sprint: 1
+    Jump: 1
+    Acceleration: 1
+    Air: 1
+    Noise: 1
+    Fall: 1
+    Recovery: 1
+    Kinetic: 0
+    Impact: 0
+    Biological: 0.1
+    Toxic: -0.05
+    Corrosive: 0
+    Exposure: 0
+    Health: 0
+    Capacity: 0
+    Affinity: 0
+  Bonus:
+    Speed: 1
+    Sprint: 1
+    Jump: 1
+    Acceleration: 1
+    Air: 1
+    Noise: 1
+    Fall: 1
+    Recovery: 1.25
+    Kinetic: 0
+    Impact: 0
+    Biological: 0
+    Toxic: 0
+    Corrosive: 0
+    Exposure: 0
+    Health: 0
+    Capacity: 0
+    Affinity: 0
+  Ability: 0
+  Energy: 0
+  Seconds: 0
+  Cooldown: 0
+  Radius: 0
+  Surface: 11

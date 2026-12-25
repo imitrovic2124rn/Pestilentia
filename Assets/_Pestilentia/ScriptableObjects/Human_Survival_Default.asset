@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da80767ad64fecc4eaa8341905119168, type: 3}
+  m_Name: Human_Survival_Default
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Survival.PlayerSurvivalProfile
+  MaxHealth: 100
+  StartHealth: 100
+  MaxSuit: 100
+  StartSuit: 100
+  RegenPerSecond: 0
+  StartExposure: 0
+  MaxExposure: 100
+  Thresholds: {x: 25, y: 50, z: 75}
+  ExposureResistance: 0
+  Seal: 0.6
+  Wear: 1.5
+  Protection:
+  - Type: 0
+    Fraction: 0.2
+  - Type: 2
+    Fraction: 0.25
+  - Type: 3
+    Fraction: 0.4
+  - Type: 5
+    Fraction: 0.5
+  - Type: 4
+    Fraction: 0.3
+  SafeImpact: 11
+  DamagePerSpeed: 7
+  MaxFallDamage: 120
+  FallResistance: 0
+  RestoreAmmo: 1
+  Damage: {fileID: 0}
+  SuitDamage: {fileID: 0}
+  CriticalHealth: {fileID: 0}
+  CriticalSuit: {fileID: 0}
+  Healing: {fileID: 0}
+  Collection: {fileID: 0}
+  Exposure: {fileID: 0}
+  Door: {fileID: 0}
+  Terminal: {fileID: 0}
+  Death: {fileID: 0}
