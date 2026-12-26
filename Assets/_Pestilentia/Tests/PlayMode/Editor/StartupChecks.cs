@@ -66,15 +66,6 @@ namespace Pestilentia.Tests
             Keyboard keyboard = null;
             InputSettings previousSettings = null;
             Vector3 original = default;
-            void Press(Key key)
-            {
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
-                InputSystem.Update();
-                Debug.Log("Key state " + keyboard[key].isPressed);
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-                InputSystem.Update();
-                Debug.Log("Dispatched " + key);
-            }
             void Tick()
             {
                 if (EditorApplication.timeSinceStartup > deadline)
@@ -85,6 +76,8 @@ namespace Pestilentia.Tests
                     return;
                 }
                 if (!EditorApplication.isPlaying) return;
+                if (EditorApplication.isPaused) EditorApplication.isPaused = false;
+                EditorApplication.QueuePlayerLoopUpdate();
                 if (stage == 4)
                 {
                     if (SceneManager.GetActiveScene().name != RetroSetup.Lab || !Camera.main) return;
@@ -109,6 +102,11 @@ namespace Pestilentia.Tests
                     EditorApplication.Exit(0);
                     return;
                 }
+                if(SceneManager.GetActiveScene().name=="MainMenu")
+                {
+                    SceneManager.LoadScene(SceneLoader.Chamber);
+                    return;
+                }
                 if (SceneManager.GetActiveScene().name != SceneLoader.Chamber) return;
                 var panel = UnityEngine.Object.FindAnyObjectByType<DevelopmentPanel>();
                 if (!panel || !Camera.main) return;
@@ -126,20 +124,24 @@ namespace Pestilentia.Tests
                         InputSystem.settings = settings;
                         keyboard = InputSystem.AddDevice<Keyboard>();
                         original = Camera.main.transform.position;
-                        Press(Key.F1);
+                        InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F1));
                         stage++;
-                        if (!panel.Visible) throw new InvalidOperationException("F1 did not open diagnostics.");
-                        Press(Key.F6);
+                        break;
+                    case 1:
+                        if (!panel.Visible) return;
+                        InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F6));
                         stage++;
-                        if (Camera.main.transform.position == original) throw new InvalidOperationException("F6 did not switch view.");
+                        break;
+                    case 2:
+                        if (Camera.main.transform.position == original) return;
                         Time.timeScale = 0;
-                        Press(Key.F5);
-                        if (previousSettings) InputSystem.settings = previousSettings;
+                        InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F5));
                         stage++;
                         break;
                     case 3:
                         if (panel == first || Time.timeScale != 1 || panel.Visible) return;
                         InputSystem.RemoveDevice(keyboard);
+                        if (previousSettings) InputSystem.settings = previousSettings;
 
                         Debug.Log("Bootstrap, F1, F6 and paused F5 reload passed.");
                         stage++;

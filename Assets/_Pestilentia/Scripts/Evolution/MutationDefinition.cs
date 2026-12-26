@@ -1,10 +1,10 @@
 using UnityEngine;
 namespace Pestilentia.Evolution
 {
-    public enum Trait { Chitin, Muscle, Echo, Repair, Spores, Tolerance, Signature }
+    public enum Trait { Chitin, Muscle, Echo, Repair, Spores, Tolerance, Signature, Strike, Lunge, Snare, Guard }
     public enum Group { Structural, Motor, Sensory, Metabolic, Defensive, Symbiotic }
     public enum Tissue { Shell, Muscle, Filament, Colony, Membrane, Vessel, Marrow }
-    public enum Power { None, Dash, Echo, Spores }
+    public enum Power { None, Dash, Echo, Spores, Strike, Lunge, Snare, Guard }
 
     [System.Serializable]
     public class Factors
@@ -42,7 +42,7 @@ namespace Pestilentia.Evolution
         public int Points,Threshold,Observations;
         public Factors Passive=new(),Bonus=new();
         public Power Ability;
-        public float Energy,Seconds,Cooldown,Radius;
+        public float Energy,Seconds,Cooldown,Radius,Damage,Travel,SlowSeconds,Protection;
         public int Surface;
     }
 }

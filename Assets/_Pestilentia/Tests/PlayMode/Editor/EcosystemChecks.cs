@@ -126,7 +126,7 @@ namespace Pestilentia.Tests
                 e=w.Residents.Eco;e.Clock.Paused=true;
             }
             var data=e.Data;var first=data.Sample(e.Pop.Foods);
-            int ticks=trial==Trial.Baseline?12000:3600;
+            int ticks=trial==Trial.Baseline?(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-soak")>=0?36000:12000):3600;
             for(int i=0;i<ticks;i++)
             {
                 e.Step();

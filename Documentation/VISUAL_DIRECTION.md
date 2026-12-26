@@ -1,4 +1,4 @@
-﻿# PESTILENTIA | Visual direction
+# PESTILENTIA | Visual direction
 
 ## Confirmed art direction
 
@@ -90,3 +90,17 @@ Review the actual Play Mode camera captures under Logs/Phase09. The captures use
 The off-hand rig uses original camera-space meshes and the Spore Hollows material palette. A forked receiver with a five-bar mint display rises on V. Chitin adds overlapping ochre plates. Muscle cords, sensory branches, vascular filaments, membrane buds and tapered symbiotic spines appear on the glove as their traits integrate. Higher stages add dorsal markings and limited luminous strands. The gun keeps its own mount. Idle movement respects reduced motion. No full-screen flash is added.
 
 A stationary discharge uses a single mesh of 64 motes. Echo uses paired ticks on moving unobstructed subjects. The dark field instrument separates mint research and amber costs. Biological energy occupies the upper left only when relevant. Exposure stays with suit and vital signs. F1 can hide the transformation for comparison. Camera captures omit the immediate-mode HUD.
+
+## Phase 12 | Expedition presentation
+
+The title scene uses the same Crownspire and Veil geometry, moving spores, fog, low resolution and limited palette as the expedition. Laboratory and capsule assets are made of faceted equipment housings, survey jars, amber strips, twelve-sided pressure rings, restraints and a live TextMesh terminal. The star field, vessel, separating pod, rotating mineral body and canopy are original 3D meshes. The camera uses the menu's retro presentation path.
+
+One-second hold skipping, reduced roll, restrained warning lighting and an impact fade protect the handoff. Amber instruments indicate the recovery channel. A branching tissue column connects the choices at the fissure. The departure sequence cuts from the enclosed pickup location to a separate above-canopy view. See [shot list and audio handoff](NARRATIVE_DESIGN.md).
+
+## Phase 13 | Presentation and visibility
+
+Low, Balanced and High connect to Performance, Balanced and Atmospheric decoration tiers. Particle capacities are 42, 116 and 210. The light budget varies from one to three optional local lights. Internal height remains independently selectable at 180, 270, 360 or 540 pixels. The renderer can omit distant creature meshes past dense exponential fog. The model is still simulated. Reduced motion dampens weapon kick displacement and disables extra gauntlet roll. The pulse augments the distinct shapes for chitin, muscular fibres, sensory buds and membrane structures. Use a landscape display for the current HUD.
+
+## Phase 14 | Field instruments
+
+Use dark olive surfaces, ivory type and muted gold for a focused control. Moss green marks research and red signals danger. The Windows font chain starts with Bahnschrift. Fonts come from the OS. The camera renders a living landscape behind the expedition links. Distant features keep the existing fog. Surface normals, a second sample of the existing tile, grazing highlights and mineral colour variation separate planes on moving tissue. The HUD keeps health and suit at left, firearm at right and unlocked powers between them. Exposure appears contextually. Detailed field notes live in the journal.

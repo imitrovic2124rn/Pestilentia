@@ -70,3 +70,11 @@ Recognition runs after actual sight including range, arc, cover, observation cam
 | Veil Drifter | A familiar stationary astronaut can be ignored. Moderate motion can reduce observation utility | Weak response |
 
 Recognition thresholds in FieldKit follow species order. Familiarity adds the relevant plate or filament cue to the alien signature. A selected target can change Observe, Stalk and Pursue scores. Existing eligibility, competing targets, commitment, fear and territory still determine the winner.
+
+## Phase 12 | Campaign observation
+
+Encounter records come from live scans. A recorded feeding action offers an alternative to the matched-tissue analysis objective. No mandatory objective requires a kill, a specific hunter encounter or a rare migration. A checkpoint reconstructs living residents and linked remains. Perception resumes from local sensory input. The scientist's notes distinguish observations from speculation about the Nexus.
+
+## Phase 13 | Reading behavior
+
+Skitter glances intermittently at rest. The hunter lowers into its stalking posture. Carapace plates lift into the warning and the thorax moves with its stride. The Drifter contracts before discharge. Alert, strike, injury, feeding, footfall and death events have distinct species timbres. Equivalent short single-point goals retain their current path. Physical movement, perception, territorial rules and predation still run when a mesh is culled.

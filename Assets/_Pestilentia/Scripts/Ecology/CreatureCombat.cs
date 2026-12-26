@@ -34,7 +34,7 @@ namespace Pestilentia.Ecology
                 if(Vector3.Angle(a.transform.forward,delta)>s.Arc*.5f) return;
                 _victim=m.Visible;_line=a.transform.forward;_spent=false;
                 Stage=StrikeStage.Windup;_time=s.Prepare;Cooldown=s.Cooldown;
-                a.Motor.Stop();a.Play(a.D.Alert);return;
+                a.Motor.Stop();a.Play(a.D.Alert,"Alert");return;
             }
             _time-=dt;
             if(_time<=0)
@@ -43,7 +43,7 @@ namespace Pestilentia.Ecology
                 if(Stage==StrikeStage.Windup)
                 {
                     Stage=StrikeStage.Active;_time=s.Active;
-                    a.Play(a.D.Bite);a.Colony.Noise(a.At,.68f,a);
+                    a.Play(a.D.Bite,"Attack");a.Colony.Noise(a.At,.68f,a);
                     a.Motor.Aim(a.At+_line*(a.D.Run*s.Active),true);
                 }
                 else {Stage=StrikeStage.Recover;_time=s.Recovery;a.Motor.Stop();}

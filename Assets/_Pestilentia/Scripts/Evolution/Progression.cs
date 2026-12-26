@@ -13,7 +13,7 @@ namespace Pestilentia.Evolution
         public List<Trait> Owned=new();
         public List<int> Contributions=new();
         public Power[] Slots=new Power[2];
-        public float[] Cooldown=new float[4];
+        public float[] Cooldown=new float[8];
         public int Assimilation,PreviousStage;
         public float Energy=100;
         public bool Has(Trait t)=>Owned.Contains(t);

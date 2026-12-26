@@ -6,10 +6,10 @@ namespace Pestilentia.Ecology
 {
     public sealed partial class Ecosystem
     {
-        private int _foodId;
+        internal int FoodSerial;
         public Meal Source(int room,Vector3 point,FoodKind kind,float max,Creature body=null)
         {
-            var f=new Meal{Room=room,Owner=this,Id=++_foodId,Point=point,Kind=kind,Body=body,
+            var f=new Meal{Room=room,Owner=this,Id=++FoodSerial,Point=point,Kind=kind,Body=body,
                 Created=Clock.Now,Amount=max,Max=max,Recovery=body?0:kind==FoodKind.Crown?1.35f:1};
             Pop.Foods.Add(f);
             return f;

@@ -94,7 +94,7 @@ namespace Pestilentia.Tests
         {
             if(!Application.isBatchMode || !SessionState.GetBool(Request,false)) return;
             double end=EditorApplication.timeSinceStartup+180;
-            int step=0;
+            int step=0,ready=0;
             void Finish(int status)
             {
                 EditorApplication.update-=Tick;
@@ -108,18 +108,28 @@ namespace Pestilentia.Tests
                 {
                     Check(EditorApplication.timeSinceStartup<end,"timeout");
                     if(!EditorApplication.isPlaying) return;
+                    if(EditorApplication.isPaused)EditorApplication.isPaused=false;
+                    EditorApplication.QueuePlayerLoopUpdate();
+                    if(Time.frameCount<ready)return;
+                    ready=Time.frameCount+4;
                     var world=Object.FindAnyObjectByType<WorldGenerationCoordinator>();
                     if(!world || world.State==GenerationState.Idle) return;
                     if(step>=5)
                     {
+                        int roots=Object.FindObjectsByType<GeneratedWorld>(FindObjectsInactive.Include).Length;
+                        Debug.Log($"SETTLED {step-5} frame {Time.frameCount} total {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()} managed {GC.GetTotalMemory(false)} roots {roots} meshes {Resources.FindObjectsOfTypeAll<Mesh>().Length}");
+                        Check(roots==1,"retired world still present");
+                        if(step==30)
+                        {
+                            Debug.Log("World lifecycle and traversal passed.");
+                            Finish(0);return;
+                        }
                         int i=step-5;
                         Check(world.Generate(i*571-780,i%3),world.Report+" / "+world.Validation);
                         Check(world.Player.Motor.Grounded,"clear landing "+i);
-                        if(++step==30)
-                        {
-                            Debug.Log("World lifecycle and traversal passed.");
-                            Finish(0);
-                        }
+                        Debug.Log($"REGEN {i} seed {world.Seed} ms {world.DurationMs:F2} heap {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()} roots {Object.FindObjectsByType<GeneratedWorld>(FindObjectsInactive.Exclude).Length}");
+                        Check(Object.FindObjectsByType<GeneratedWorld>(FindObjectsInactive.Exclude).Length==1,"stale root "+i);
+                        step++;
                         return;
                     }
                     if(step==0) Check(world.State==GenerationState.Ready,world.Report+" "+world.Validation);
@@ -142,6 +152,20 @@ namespace Pestilentia.Tests
                         GameObject.FindGameObjectsWithTag("MainCamera").Length==1,"unique player and view");
                     Check(Object.FindObjectsByType<ResourcePickup>(FindObjectsInactive.Exclude).Length==world.Graph.Resources,"pickup count");
                     Check(Object.FindObjectsByType<EnvironmentalHazard>(FindObjectsInactive.Exclude).Length==world.Graph.Hazards,"hazard count");
+                    Physics.SyncTransforms();
+                    foreach(var field in Object.FindObjectsByType<EnvironmentalHazard>(FindObjectsInactive.Exclude))
+                    {
+                        var cells=field.GetComponents<MeshCollider>();
+                        Check(!field.GetComponent<BoxCollider>().enabled && cells.Length>0 && cells.Length<=7,"compound coverage");
+                        foreach(var cell in cells)
+                        {
+                            var middle=cell.bounds.center;
+                            Check(cell.isTrigger && cell.convex && (cell.ClosestPoint(middle)-middle).sqrMagnitude<.0001f,"inside hazard");
+                            var outside=middle+Vector3.right*(cell.bounds.extents.x+.16f);
+                            Check(Vector3.Distance(cell.ClosestPoint(outside),outside)>.12f,"outside hazard");
+                        }
+                        Debug.Log($"FIELD {world.Seed} {field.name} {cells.Length} cells");
+                    }
                     var env=world.Environment;
                     var plan=JsonUtility.ToJson(world.Graph);
                     env.Apply(EnvironmentTier.Balanced);

@@ -49,3 +49,24 @@ The serializable expedition is held in memory for one local player. Scene loads,
 Use **F1 > EVOLUTION / DEV overrides**. The lab uses Standard seed 7843. A visits living grazers and casts. B returns to the capsule for controlled grants. C visits the corridor with a low barrier and a taller dash stop. D visits the risk region. Try the damage and exposure controls there. E visits mixed species. F visits renewable food and finite material. Controls grant samples, research, requirements or acquisitions separately. The assimilation slider changes identity independently of traits. The full build selects all seven. Reset to human to clear it. Inspect movement, damage, maintenance, equipment and the selected creature's last evaluation. F6 observation blocks abilities. Debug grants can create synthetic records marked DEV.
 
 Tune FieldKit, Sample_* and Trait_* in Resources/Evolution. The [architecture](TECHNICAL_ARCHITECTURE.md) covers evaluation order. The [visual direction](VISUAL_DIRECTION.md) describes the rig. AudioCue exposes Scan, Discovery, Integration, Acquired, Stage, Dash, Echo, Spores, Consumption and Regeneration. Future production should supply a short scanner tick, discovery tone, paired seal and tissue sounds, stage accent, breath burst, resonant click, membrane vent, intake and repair loop onset. No new sound pack or synthesized audio is included.
+
+## Phase 12 | Field records and consequences
+
+The campaign B interface includes the expedition journal, current task, observations and diagnostics. Retrieve the VF-4 case at the landing basin. The evolution session now participates in [campaign checkpoints](SAVE_SYSTEM.md). Standalone development scenes retain in-memory progression.
+
+The upper route to the tender remains open even at high assimilation. The alternate Nexus contact requires 60 assimilation, four analyzed tissues, four adaptations and Regeneration. The intermediate transmission requires 15 assimilation, an acquired adaptation and a recorded living observation. Each requires the expedition milestones and a deliberate final interaction. Exposure contributes nothing to the thresholds.
+
+## Phase 13 | Feedback and bounds
+
+Each ability triggers an individual synthesized cue. The gauntlet rolls with stage, echo and cloud activity unless reduced motion is enabled. The scanner remains steady. EvolutionChecks now enumerates all 128 ownership masks, reverses acquisition order, checks movement bounds and rejects complete damage resistance. This algebraic check includes masks unreachable through normal research. Gameplay checks separately cover acquisition, activation costs, cooldown, visibility and session carry.
+
+## Phase 14 | Active defence
+
+| Adaptation | Study | Integration | Energy | Cooldown | Effect |
+|---|---|---:|---:|---:|---|
+| Chitin Strike | Chitin fragment | 10 | 12 | 1.5 s | 0.18 s windup, 38 impact damage within 2 m |
+| Predatory Lunge | Contractile tissue | 14 | 20 | 5 s | Grounded 4 m burst over 0.24 s, 45 impact damage within 2 m at arrival, 0.42 s recovery |
+| Vascular Snare | Vascular tissue | 12 | 16 | 6 s | Aim within 9 m. Movement reduced for 3 s by 63% or 20% against Carapaces |
+| Carapace Guard | Chitin fragment and Chitin Integration | 12 | 22 | 10 s | Adds 32 percentage points of kinetic, impact and biological resistance for 3 s. Movement speed drops 35% |
+
+Research needs an analyzed sample. These four integrations do not spend a second sample. The two powers share energy with existing adaptations. Aim the reticle at the target until contact. Missing still costs energy. Solid objects occlude attacks. Guard leaves firearms enabled. Spores retain species-specific fear responses. The underlying field kit stores all eleven definitions and permanent assimilation is capped at 100.

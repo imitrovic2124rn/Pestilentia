@@ -254,3 +254,25 @@ FieldResearch reads current residents, formations, cast transforms and Meal stoc
 BiologicalAbilities drives scaled timers and healing. Dash substitutes a capped horizontal displacement inside existing CharacterController substeps. It preserves gravity and never stores burst velocity in the walking drive. Echo projects only moving, visible contacts. One bounded cloud tests local distance and cover. EcologicalIdentity contributes only after the normal sight test. See [evolution design](EVOLUTION_DESIGN.md) for parameters and test controls.
 
 EvolutionSetup.Open and Build use the shipped scene and assets. Install is a developer authoring method for regenerating defaults, which overwrites tuning. Do not run it on ordinary imports. EvolutionChecks.Run runs edit assertions and Play Mode integration in an isolated editor. The paired exit check uses WorldChecks.Traverse.
+
+## Phase 12 | Campaign ownership
+
+Bootstrap now requests MainMenu. FlightDeck reuses one camera, one listener and RetroView for the live background and opening. Departure is a one-shot handoff of seed or validated checkpoint into Procedural_World. SceneEntry initializes the existing controller and balanced generator. Voyage binds the resulting body, scientific state, survival, pause service and diagnostics. A normal direct launch of a development scene has no handoff and retains previous behavior.
+
+Resources/Expedition.json defines the ordered chapters, tasks, records, endings and sequence timings. Expedition validates the fixed event vocabulary and order, and Journey records accepted events. Waystation binds the capsule and gate and authors additional meshes inside the deterministic world root. Entry validates sight and reach from known standing approaches. The stable console and gate retain their development behavior outside a voyage. Campaign regeneration uses reload to avoid stale objective references.
+
+Sequence samples the unscaled clock and updates StageArt meshes, lights, cockpit text and existing camera transforms. No Timeline package, additional listener or persistent manager is required. Archive is responsible for disk operations. Checkpoint performs reconstruction only after the baseline has generated. See [campaign design](CAMPAIGN_DESIGN.md) and [save system](SAVE_SYSTEM.md).
+
+## Phase 13 | Runtime and build boundaries
+
+AlphaBuild temporarily sets company, product and version for each Windows x64 build and restores the Editor values in a finally block. Standard player scenes are Bootstrap, MainMenu and Procedural_World. Development keeps enabled fixtures. No backend, stripping or dependency changes. The probe uses a separate scripting define, company, batch-only entry and build path. It is absent from the ordinary runtime.
+
+Soundscape subscribes at the menu or Voyage camera. Actor feedback routes through the owning world and is never fed back to ecological noise. Software gains combine with AudioListener master volume. See [sound inventory](AUDIO_ASSET_MANIFEST.md) and [performance](PERFORMANCE_REPORT.md). F1 owns two optional recorder handles and frees them on teardown. Camera layer distances are restored on environment disposal. Focus loss during normal campaign play pauses the simulation and clears pending mouse look.
+
+## Phase 14 | Runtime ownership
+
+Voyage owns a capsule rack and starts paused. Its inspection camera draws the three weapon prefabs on layer 31 into a temporary 512-square point-filtered texture. Closing the rack releases both. PlayerWeaponController owns three per-instance stock records. In campaign, Carried maps two ordered slots to these records. The physical return location is fixed, so inventory exchanges require no loose object serialization. Fixture controllers retain their original definition assets.
+
+Format 2 stores the slot map, active slot, three ammo pairs in the established M7/K12/S4 order, eight cooldown entries including None, and remaining snare time per resident. A checkpoint requires a safe moment outside attack and guard. Format 1 is rejected with an explanation. A new expedition can replace the primary on first save. Keep the previous checkpoint files separately for use with the earlier build.
+
+HollowContent uses random stream 120 per room, checks other sites, anchors and the reserved lanes, and combines up to seven cells on one kinematic body. Each visible boundary supplies its own convex extrusion. One EnvironmentalHazard clock per affected life prevents overlapping cells from multiplying damage. Contact expires when fixed-step observations stop. Fixture box triggers retain immediate exit. See [QA](QA_REPORT.md).

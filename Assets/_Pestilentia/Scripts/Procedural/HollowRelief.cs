@@ -33,25 +33,34 @@ namespace Pestilentia.Procedural
             Tube(m,a,(a+b)*.5f-U*.48f,b,.19f,.14f,Vein,6,6);
         }
 
-        public static void Warning(StoneMesh m,Vector3 p,HazardKind kind,ref Stream rng)
+        public static void Warning(StoneMesh m,Vector3 p,HazardKind kind,ref Stream rng,GameObject owner,Vector3 origin,float radius,float height)
         {
             int surface=kind switch { HazardKind.Cloud=>Rot,HazardKind.Pool=>Acid,HazardKind.Contact=>Ember,_=>Dark };
             int rim=kind==HazardKind.Cloud?Pollen:kind==HazardKind.Heat?Signal:surface;
-            // Match the trigger footprint with a serrated, nearly square lip.
+            const int sides=16;
+            var vertices=new Vector3[sides*2];
+            var indices=new System.Collections.Generic.List<int>();
             Vector3 prev=default;
-            for(int i=0;i<=32;i++)
+            for(int i=0;i<=sides;i++)
             {
-                float t=i%32*Mathf.PI/16;
+                float t=i%sides*Mathf.PI/8;
                 var dir=new Vector3(Mathf.Cos(t),0,Mathf.Sin(t));
-                float radius=(i%32==0?1.18f:rng.Range(1.13f,1.23f))/Mathf.Max(Mathf.Abs(dir.x),Mathf.Abs(dir.z));
-                var edge=p+dir*radius+U*.048f;
+                var edge=p+dir*(radius*(1+.041f*Mathf.Sin(3*t)))+U*.048f;
+                if(i<sides)
+                {
+                    vertices[i]=edge-origin-U*.12f;
+                    vertices[i+sides]=vertices[i]+U*(height+.075f);
+                    int j=(i+1)%sides;
+                    indices.AddRange(new[]{i,i+sides,j,j,i+sides,j+sides});
+                    if(i>=2)indices.AddRange(new[]{0,i-1,i,sides,i+sides,i-1+sides});
+                }
                 if(i>0)
                 {
                     m.Tri(p+U*.043f,edge,prev,surface);
                     Tube(m,prev,(prev+edge)*.5f+U*.05f,edge,.076f,.065f,rim,2,4);
                 }
                 prev=edge;
-                if(i%4!=0 || i==32) continue;
+                if(i%4!=0 || i==sides) continue;
                 var bud=edge-dir*.24f;
                 if(kind==HazardKind.Cloud)
                 {
@@ -69,13 +78,15 @@ namespace Pestilentia.Procedural
                     m.Form(bud-U*.1f,bud+U*.46f,.27f,.125f,Wet,5);
                 else if(i%8==0) Veil(m,bud,U,.32f,2);
             }
+            var mesh=new Mesh{name="Exposure cell",vertices=vertices,triangles=indices.ToArray()};
+            var cell=owner.AddComponent<MeshCollider>();cell.convex=true;cell.sharedMesh=mesh;cell.isTrigger=true;
             if(kind==HazardKind.Heat)
                 for(int i=-3;i<=3;i++)
-                    Tube(m,p+new Vector3(i*.3f,.05f,-1),p+new Vector3(i*.28f,.22f,0),p+new Vector3(i*.3f,.05f,1),.067f,.04f,Ember);
-            int count=kind==HazardKind.Cloud?112:kind==HazardKind.Pool?17:0;
+                    Tube(m,p+radius*new Vector3(i*.3f,.05f,-1),p+radius*new Vector3(i*.28f,.22f,0),p+radius*new Vector3(i*.3f,.05f,1),.067f,.04f,Ember);
+            int count=kind==HazardKind.Cloud?30:kind==HazardKind.Pool?7:0;
             for(int i=0;i<count;i++)
             {
-                var pos=p+new Vector3(rng.Range(-1,1),rng.Range(.21f,kind==HazardKind.Cloud?2.61f:.53f),rng.Range(-1,1));
+                var pos=p+new Vector3(rng.Range(-.68f,.68f)*radius,rng.Range(.21f,kind==HazardKind.Cloud?2.61f:.53f),rng.Range(-.68f,.68f)*radius);
                 float size=rng.Range(.028f,.077f);
                 m.Form(pos,pos+U*size*1.6f,size,.005f,kind==HazardKind.Cloud?Pollen:Acid,4);
             }

@@ -16,6 +16,7 @@ namespace Pestilentia.Survival
         public ExposureBand Band=>Current>=_thresholds.z?ExposureBand.Critical:Current>=_thresholds.y?
             ExposureBand.Significant:Current>=_thresholds.x?ExposureBand.Elevated:ExposureBand.Minimal;
         public event Action Changed;
+        internal void RestoreSnapshot(float value){Current=Mathf.Clamp(value,0,Maximum);Changed?.Invoke();}
         public void Configure(PlayerSurvivalProfile profile)
         {
             _suit=GetComponent<SuitIntegrity>();

@@ -24,6 +24,11 @@ namespace Pestilentia.Survival
         private readonly List<Health> _stale=new();
         private string _id;
         private BoxCollider _box;
+        internal bool Compound;
+        private void OnDestroy()
+        {
+            if(Compound)foreach(var c in GetComponents<MeshCollider>())Destroy(c.sharedMesh);
+        }
         private void Awake()
         {
             _id=name+" / "+GetEntityId();
@@ -34,7 +39,7 @@ namespace Pestilentia.Survival
         private void OnTriggerStay(Collider other)=>Observe(other,Time.fixedTimeAsDouble);
         internal void Observe(Collider other,double now)
         {
-            if(!isActiveAndEnabled || !_box.enabled || Time.timeScale<=0 ||
+            if(!isActiveAndEnabled || (!Compound && !_box.enabled) || Time.timeScale<=0 ||
                 (Recipients.value & (1<<other.gameObject.layer))==0) return;
             var h=other.GetComponentInParent<Health>();
             if(!h || !h.isActiveAndEnabled || h.Dead) return;
@@ -55,7 +60,7 @@ namespace Pestilentia.Survival
         private void OnTriggerExit(Collider other)
         {
             var h=other.GetComponentInParent<Health>();
-            if(h && _inside.TryGetValue(h,out var c) && c.Parts.Remove(other) && c.Parts.Count==0) Leave(h);
+            if(!Compound && h && _inside.TryGetValue(h,out var c) && c.Parts.Remove(other) && c.Parts.Count==0) Leave(h);
         }
         private void Leave(Health h)
         {
@@ -66,7 +71,7 @@ namespace Pestilentia.Survival
         {
             // Destroyed colliders and teleports may skip OnTriggerExit.
             foreach(var pair in _inside)
-                if(!pair.Key || !_box.enabled || !Contains(pair.Key) ||
+                if(!pair.Key || (!Compound && !_box.enabled) || !Contains(pair.Key) ||
                     Time.fixedTimeAsDouble-pair.Value.Last>Time.fixedDeltaTime*1.5) _stale.Add(pair.Key);
             foreach(var h in _stale) Leave(h);
             _stale.Clear();

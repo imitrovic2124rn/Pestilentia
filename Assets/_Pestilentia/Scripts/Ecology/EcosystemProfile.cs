@@ -39,7 +39,7 @@ namespace Pestilentia.Ecology
     public sealed class EcologyClock
     {
         public const float Step=.05f;
-        public int Steps {get;private set;}
+        public int Steps {get;internal set;}
         public float Now=>Steps*Step;
         public float Speed=1;
         public bool Paused;

@@ -41,7 +41,9 @@ Shader "Pestilentia/Instrument"
                 float rim=pow(saturate(dot(n,normalize(float3(.75,.6,.15)))),5);
                 float wear=tex2D(_MainTex,i.uv).r;
                 float3 color=_Color.rgb*(.43+key*1.45+rim*.8)*(.55+wear*5);
-                color+=float3(.16,.13,.085)*rim+_Color.rgb*_Glow;
+                float edge=pow(saturate(1-abs(n.z)),4);
+                float bevel=pow(saturate(dot(n,normalize(float3(-.23,.8,.57)))),22);
+                color+=float3(.06,.095,.088)*edge+float3(.23,.18,.12)*bevel*(.6+wear)+float3(.16,.13,.085)*rim+_Color.rgb*_Glow;
                 return half4(color,1);
             }
             ENDHLSL

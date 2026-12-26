@@ -15,8 +15,34 @@ namespace Pestilentia.Weapons
         public event Action<Vector3,string,double,float> Fired;
         public event Action<HitInfo> Impacted;
         public event Action<Cue,Vector3> AudioCue;
+        internal WeaponInstance[] Loadout=>_guns;
+        internal void FlashSetting(bool value)=>_reducedFlash=value;
+        internal int[] Carried {get;private set;}
+        internal void StockRack()
+        {
+            Carried=Array.Empty<int>();
+            for(int i=0;i<_guns.Length;i++)
+            {
+                _guns[i].Sound-=Sound;
+                var d=Instantiate(_loadout[i]);
+                d.Capacity=d.Id=="M7"?12:d.Id=="K12"?24:5;
+                d.StartingReserve=d.Id=="M7"?36:d.Id=="K12"?48:10;
+                _guns[i]=new WeaponInstance(d);
+                _guns[i].Sound+=Sound;
+            }
+            Model.Root.gameObject.SetActive(false);
+        }
+        internal bool Carry(int first,int second,int active=0)
+        {
+            if((uint)first>=3 || (uint)second>=3 || first==second || (uint)active>=2)return false;
+            Model.Root.gameObject.SetActive(false);
+            Carried=new[]{first,second};
+            _slot=Carried[active];_lastSlot=-1;
+            ResetActions(false);
+            return true;
+        }
         public WeaponInstance Current=>_guns[_slot];
-        public int Slot=>_slot;
+        public int Slot=>Carried==null?_slot:Array.IndexOf(Carried,_slot);
         public float Focus { get; private set; }
         public Vector2 Recoil { get; private set; }
         public float Spread
@@ -67,8 +93,6 @@ namespace Pestilentia.Weapons
             _slots=new InputAction[_guns.Length];
             var mount=player.View.transform.Find("WeaponMount");
             _effects=new WeaponEffects(transform,_particles);
-            _audio=gameObject.AddComponent<AudioSource>();
-            _audio.playOnAwake=false;
             _shot=Fire;
             for(int i=0;i<_guns.Length;i++)
             {
@@ -89,7 +113,7 @@ namespace Pestilentia.Weapons
         public bool ReducedFlash=>_reducedFlash || Current.Definition.ReducedFlash;
         public WeaponInstance Find(string id)
         {
-            foreach(var gun in _guns) if(gun.Definition.Id==id) return gun;
+            for(int i=0;i<_guns.Length;i++) if(_guns[i].Definition.Id==id && (Carried==null || Array.IndexOf(Carried,i)>=0))return _guns[i];
             return null;
         }
         internal void ResetActions(bool restock)
@@ -111,7 +135,11 @@ namespace Pestilentia.Weapons
         {
             if(cue==Cue.Dry) Model.Dry();
             var clip=Current.Definition.Clip(cue);
-            if(clip) _audio.PlayOneShot(clip);
+            if(clip && !_player.CampaignRun)
+            {
+                if(!_audio){_audio=gameObject.AddComponent<AudioSource>();_audio.playOnAwake=false;}
+                _audio.PlayOneShot(clip);
+            }
             AudioCue?.Invoke(cue,cue==Cue.Impact?LastHit.Position:Model.Muzzle.position);
         }
 
@@ -127,6 +155,7 @@ namespace Pestilentia.Weapons
 
         public void Select(int slot)
         {
+            if(Carried!=null){if((uint)slot>=Carried.Length)return;slot=Carried[slot];}
             if(slot<0 || slot>=_guns.Length || (slot==_slot && _pending<0)) return;
             _queuedReload=false;
             _pending=slot;
@@ -160,14 +189,19 @@ namespace Pestilentia.Weapons
                 Model.Root.gameObject.SetActive(false);
                 Draw(_pending);
             }
-            bool active=_player.GameplayInput && !(_player.Biology && _player.Biology.Scanning);
+            bool active=_player.GameplayInput && !(_player.Biology && (_player.Biology.Scanning || _player.Biology.Attacking));
             if(!active) _requireRelease=true;
             else if(!_fire.IsPressed()) _requireRelease=false;
             if(active)
             {
                 for(int i=0;i<_slots.Length;i++) if(_slots[i]?.WasPressedThisFrame()==true) Select(i);
                 float scroll=_wheel.ReadValue<float>();
-                if(scroll!=0) Select(((_pending<0?_slot:_pending)+(scroll>0?-1:1)+_guns.Length)%_guns.Length);
+                if(scroll!=0)
+                {
+                    int count=Carried?.Length??_guns.Length;
+                    int at=_pending<0?Slot:Carried==null?_pending:Array.IndexOf(Carried,_pending);
+                    if(count>0)Select((at+(scroll>0?-1:1)+count)%count);
+                }
                 if(_reload.WasPressedThisFrame() && _pending<0 && Current.State!=WeaponState.Reloading)
                     _queuedReload=true;
             }
@@ -238,6 +272,7 @@ namespace Pestilentia.Weapons
                 _player.Motor.SetModifier(this,null);
                 _player.FocusZoom=0;
             }
+            if(Carried!=null)foreach(var item in _guns)Destroy(item.Definition);
             if(_guns!=null) foreach(var gun in _guns) if(gun!=null) gun.Sound-=Sound;
         }
 
@@ -250,11 +285,12 @@ namespace Pestilentia.Weapons
                 _lastLoaded=gun.Loaded;
                 _lastReserve=gun.Reserve;
                 _lastSlot=_slot;
-                _status=$"[{_slot+1}]  {gun.Definition.DisplayName}     {gun.Loaded:00}  /  {gun.Reserve:000}";
+                _status=$"[{Slot+1}]  {gun.Definition.DisplayName}     {gun.Loaded:00}  /  {gun.Reserve:000}";
             }
+            Pestilentia.Campaign.FieldUI.Apply();
             _text??=new GUIStyle(GUI.skin.label){fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleCenter};
             _text.fontSize=Mathf.Clamp(Screen.height/48,13,22);
-            var box=new Rect(Screen.width-312,Screen.height-54,294,36);
+            var box=new Rect(Screen.width-332,Screen.height-68,314,46);
             GUI.color=new Color(.03f,.04f,.04f,.86f);
             GUI.DrawTexture(box,Texture2D.whiteTexture);
             GUI.color=new Color(1,.75f,.38f);

@@ -27,6 +27,7 @@ namespace Pestilentia.Procedural
         [System.NonSerialized] public string EcologyPreset="BALANCED";
         [System.NonSerialized] public Ecology.Trial Experiment;
         [System.NonSerialized] public float Removal=1;
+        internal Campaign.Soundscape Audio;
         public Ecology.Population Residents {get;private set;}
         private EnvironmentTier? _tier;
         public string Report { get; private set; }
@@ -81,11 +82,11 @@ namespace Pestilentia.Procedural
         }
         public void Queue(int seed,int profile)
         {
-            if(!_busy && !_request.HasValue) _request=(seed,profile);
+            if(!GetComponent<Campaign.Voyage>() && !_busy && !_request.HasValue) _request=(seed,profile);
         }
         public bool Generate(int seed,int index)
         {
-            if(_busy || _spawnPlayer==null) return false;
+            if(_busy || _spawnPlayer==null || GetComponent<Campaign.Voyage>()) return false;
             _busy=true;
             _request=null;
             var clock=Stopwatch.StartNew();
@@ -128,7 +129,11 @@ namespace Pestilentia.Procedural
                     Player.Respawn();
                 }
                 Regions.Locate(Graph,Player.transform.position);
+                double validation=stage.Elapsed.TotalMilliseconds;
+                stage.Restart();
                 Environment=new BiomePresentation(this,dressing,_tier??b.Quality);
+                double dressingMs=stage.Elapsed.TotalMilliseconds;
+                stage.Restart();
                 Residents=new Ecology.Population(this);
                 _began=Time.time;
                 State=GenerationState.Ready;
@@ -136,7 +141,7 @@ namespace Pestilentia.Procedural
                 DurationMs=clock.Elapsed.TotalMilliseconds;
                 Report=$"Seed {seed}   v{LevelGraph.Version}   {p.name}\n{b.Title}   {State}   {DurationMs:F1} ms\n"+
                     $"Topology {planner.TopologyMs:F2}   Layout {planner.LayoutMs:F2} ms\nGeometry {geometry:F2}   Content {content+planner.PlacementMs:F2} ms\n"+
-                    $"Validation and spawn {stage.Elapsed.TotalMilliseconds:F2} ms\n"+
+                    $"Validation and spawn {validation:F2}   Dressing {dressingMs:F2}   Ecology {stage.Elapsed.TotalMilliseconds:F2} ms\n"+
                     $"{Graph.Nodes.Count} regions  /  {Graph.Links.Count} links\nMain {Graph.Main}   Branches {Graph.Branches}\n"+
                     $"Supplies {Graph.Resources}   Hazards {Graph.Hazards}   Anchors {Graph.Anchors}\n"+
                     $"{Root.transform.childCount+1} objects   {triangles} generated triangles\nAttempts {planner.Attempts}   Fallback {Graph.Fallback}";
@@ -183,6 +188,7 @@ namespace Pestilentia.Procedural
         public string Complete()
         {
             TraversalSeconds??=Time.time-_began;
+            if(Player.CampaignRun)return "LOWER FISSURE  /  The air moves below the ledge. A faint carrier pulses near the amber mast. The root cluster answers a moment later.";
             return $"LOWER FISSURE  /  Survey complete\n{TraversalSeconds:F1} seconds since landing.\nFurther descent lies beyond this test region.\nDismiss and open F1 to repeat or change seed.";
         }
         private void Update()
@@ -197,7 +203,7 @@ namespace Pestilentia.Procedural
         }
         private void OnGUI()
         {
-            if(State==GenerationState.Failed && (!_panel || !_panel.Visible))
+            if(State==GenerationState.Failed && _panel && !_panel.Visible)
                 GUI.Box(new Rect(15,15,610,100),Report+"\n"+Validation+"\nF1  /  Select profile and retry");
             if(_panel && _panel.Visible && Graph!=null) _debug.Map();
         }
@@ -214,4 +220,3 @@ namespace Pestilentia.Procedural
         }
     }
 }
-

@@ -1,6 +1,6 @@
 # PESTILENTIA | Development roadmap
 
-The phase order and focus are confirmed. Deliverables and acceptance tests below form a proposed plan for review at each phase. Phase 01 is complete. Phase 11 is implemented with verification notes below. Do not start Phase 12 automatically. Carry one small playable slice forward through the plan. Keep additional regions, weapon families and the opening cinematic outside this schedule pending approval.
+The phase order and focus are confirmed. Deliverables and acceptance tests below form a proposed plan for review at each phase. Phase 01 is complete. Phase 13 has produced a Windows Alpha candidate. See the acceptance evidence and open gates below. Carry one small playable slice forward through the plan. Keep additional regions and weapon families outside this schedule pending approval.
 
 At each handoff, retain a reproducible fixture, record the environment and results, rerun affected earlier checks and report remaining failures. Use stand-ins to test a phase before its dependencies mature. Replace them with integrated checks as systems arrive.
 
@@ -205,6 +205,16 @@ The runner tests missing research, unavailable samples, explicit consent, reject
 
 **Accept when** different play histories reach their intended outcomes without a final choice overriding prior actions. Compare uninterrupted and restored runs for inventory, organism state, adaptations and unlocks. Check incompatible saves fail safely.
 
+**Implementation record.** The [expedition guide](CAMPAIGN_DESIGN.md) covers six chapters across the Standard Hollows, research, the oscillator, the relay and three confirmed decisions. See [narrative design](NARRATIVE_DESIGN.md) for the camera sequences and [checkpoint format](SAVE_SYSTEM.md) for restore guarantees. Human extraction stays available after adaptation. Prior study and permanent changes unlock the other outcomes.
+
+**Automated journeys.** Unity 6000.7.1f1 in the isolated Windows project traversed generated links using the player motor, checked actual interaction rays, refused an early relay, restored checkpoints, resolved each choice once and returned from the summary to the menu. Seed 7843 recovered from death, paused and resumed, and reached Exodus at 0 assimilation. Seed -885 reached Symbiosis at 65 and seed 34917 reached Liminal at 27. The harness drives research and inventory interfaces and advances travel directly. These are scripted integration tests. The real-time run logged 66.99 seconds of opening and two held skips. A cleanup exception after that run led to a lifetime guard for the scene root. The accelerated repeat passed with late-frame assertions for all three finales and no repeat of that exception. Logs are journeyC and Campaign12X. Camera captures in Logs/Phase12 exclude GUI overlays.
+
+**Windows.** The development build succeeded in the isolated project. After a short first launch check stopped during assembly loading, a second standalone run reached Expedition menu ready in menu12B.log. The editor sometimes reports an index exception inside UnityEditor.Search.SearchDatabase on startup. The Windows log includes a Direct3D debug queue diagnostic.
+
+**Regression results.** World12X passed 100 small, 50 Standard and 10 stress plans with zero fallbacks, the deliberate invalid-limits rejection and traversal. Evolution12X passed Edit and Play checks. Ecosystem12X passed lifecycle and migration checks and matched all five 180-second scenarios. Startup12X timed out after the simulated F1 key registered false. Startup12Y queued events across frames and passed movement, weapon rules, range physics, survival, simulation, F1, F6, paused F5 reload and 12 retro combinations. The startup change affects only the Editor harness.
+
+**Open gates.** Complete human playthroughs with normal foraging, combat, noncombat routing and presentation timing remain due. Manually exercise menu buttons, settings persistence across launches, development controls and input focus at different aspect ratios. Test an installed player restart with a saved expedition. Cinematic sound is pending. No production performance or release sign-off.
+
 ## Phase 13 - Polish and Optimization
 
 **Objective.** Stabilize the slice before expanding content.
@@ -213,7 +223,19 @@ The runner tests missing research, unavailable samples, explicit consent, reject
 
 **Accept when** clean-install runs complete both trajectories, combat and avoidance remain viable, representative stress scenes meet approved hardware budgets and no known progress blocker remains. Record the expansion decision separately.
 
+### Phase 13 handoff
 
+**Alpha candidate for controlled testing.** The [audit](PRODUCTION_AUDIT.md), [QA](QA_REPORT.md), [performance report](PERFORMANCE_REPORT.md), [audio library](AUDIO_ASSET_MANIFEST.md) and [known issues](KNOWN_ISSUES.md) cover the evidence and open items. Non-development and development builds succeeded with warnings. All three scripted endings passed, 20 additional campaign layouts were walked, 25 regeneration checks were repeated with cleanup frames, 160 logical plans passed and a separate Windows probe restored an expedition after restart. The player ZIP is at Builds/Alpha/PESTILENTIA-0.1.0-alpha-Windows.zip. Builds are ignored and remain local.
 
+**Still required for promotion.** Human routes on clean hardware, focus and window cycling, all menu controls, hardware budgets, practical endurance and mixed audio playback remain open. Investigate the Direct3D teardown warning and long-term loss of the hunter on the fast lab profile. Review [third-party notices](THIRD_PARTY_NOTICES.md) before external distribution.
 
+### Post-Alpha recommendations
 
+1. Recruit first-time testers for both biological and human choices and measure resource pressure, navigation failures and real expedition length.
+2. Profile release builds on target hardware. Check storage latency, graphics resource cleanup and sustained population cost. Collect multi-seed ecological histories before tuning predators.
+3. Improve menu readability, input remapping, ambient variation, sound mix, limb contact and technical art where playtests show problems.
+4. Consider additional studies, species and habitat variation only after a separate expansion decision. No further phase has started.
+
+## Phase 14 | Post-Alpha gameplay and presentation
+
+Active refinement phase. The [handoff](PHASE_14.md) records the two-slot campaign, biological combat, creature mix, hazard distribution, revised field instruments and verification limits. Require representative human listening and play, control review at multiple window sizes and visual confirmation before promotion. Keep the original Alpha package and development fixtures. No next phase is authorized.

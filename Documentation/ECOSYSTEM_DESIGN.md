@@ -93,3 +93,21 @@ The PlayerRelation hook can modify an individual observer's interpretation of th
 The food ledger now includes player absorption as well as harvesting. A successful extraction consumes 0.5 from the same Meal used for feeding. Carcasses retain species attribution while decaying. Species casts are finite independent finds at initial habitat positions. Harvest, absorption and casts apply different local disturbance values listed in [field biology](EVOLUTION_DESIGN.md). Existing generic sample supplies contribute regenerative matter. No growth comes from a scan.
 
 Veil fans supply metabolic energy. Regeneration additionally permits remains, Tolerance permits crown sap, and Signature exposes elevated Drifter stocks. Bright pods identify these optional high colonies. A full energy reservoir prevents absorption. A full specimen category prevents extraction. The footprint records local disturbance separately from kills and ammunition use. Normal scene replacement regenerates local sources while keeping the player's bounded inventory. Persistent regional depletion is deferred.
+
+## Phase 12 | Expedition continuity
+
+The campaign uses BALANCED on the Standard layout. The expedition summary reports cumulative local disturbance and recorded scientific activity. No morality or kill rank is assigned. Region histories, food stocks, residents, clock and carcasses now have a campaign checkpoint representation. In-flight behavior, path intent and timing details are transient. See [save boundaries](SAVE_SYSTEM.md).
+
+## Phase 13 | Controlled trials
+
+Ecosystem_Lab seed 7843 uses DEVELOPMENT_FAST. The accelerated baseline covered 36,000 fixed steps or 1,800 simulated seconds. Final counts in Skitter, hunter, Carapace and Drifter order were 33 / 0 / 3 / 3. Births 68, deaths 43, hunts 6 and transfers 637. The first retained census is at 723 s and already has no hunters. From then on the retained population range was 28–41. This is an extinction outcome worth investigating with repeated seeds and the slower campaign configuration. It is not evidence of equilibrium. No forced replacement or designer rescue was added.
+
+| Experiment at 180 simulated seconds | Counts | Hunts | Transfers |
+|---|---|---:|---:|
+| Baseline | 11 / 2 / 2 / 3 | 6 | 40 |
+| Predator removal | 27 / 0 / 2 / 3 | 0 | 56 |
+| Scarcity | 15 / 2 / 2 / 3 | 4 | 33 |
+| Disturbance | 11 / 2 / 2 / 4 | 9 | 35 |
+| Pressure | 16 / 2 / 2 / 3 | 5 | 45 |
+
+The coordinated experiments use the same starting layout, different interventions and bounded census and event histories. Counts and migration are sensitive to timing and perception. The accelerated trial is separate from ordinary player pacing.

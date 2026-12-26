@@ -27,6 +27,11 @@ namespace Pestilentia.Weapons
             ResetTuning();
         }
 
+        internal void RestoreAmmo(int clip,int spare)
+        {
+            Loaded=Mathf.Clamp(clip,0,Definition.Capacity);
+            Reserve=Mathf.Clamp(spare,0,Definition.MaxReserve);
+        }
         public void ResetTuning()
         {
             Damage=Definition.Damage;

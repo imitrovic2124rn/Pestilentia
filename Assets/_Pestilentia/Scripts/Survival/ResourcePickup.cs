@@ -21,6 +21,11 @@ namespace Pestilentia.Survival
                 case Resource.Repair: if(!health.Suit || health.Suit.Current>=health.Suit.Maximum) return null; break;
                 case Resource.Sample: if(user.Samples>int.MaxValue-Amount) return null; break;
                 default:
+                    if(user.Weapons && user.Weapons.Carried!=null)
+                    {
+                        var current=user.Weapons.Current;
+                        return current.Reserve>=current.Definition.MaxReserve?null:"[E]   Resupply "+current.Definition.DisplayName;
+                    }
                     var gun=user.Weapons?user.Weapons.Find(Ammo):null;
                     if(gun==null || gun.Reserve>=gun.Definition.MaxReserve) return null;
                     break;
@@ -35,11 +40,12 @@ namespace Pestilentia.Survival
                 Resource.Medical=>user.Vitals.Heal(Amount),
                 Resource.Repair=>user.Vitals.Suit.Repair(Amount),
                 Resource.Sample=>user.Store(Amount),
+                _ when user.Weapons.Carried!=null=>user.Weapons.Current.Supply(user.Weapons.Current.Definition.Id switch{"S4"=>3,"K12"=>12,_=>8}),
                 _=>user.Weapons.Find(Ammo).Supply(Amount)
             };
             if(!ok) { _taken=false; return false; }
             gameObject.SetActive(false);
-            user.Notify(Label+" collected",user.Profile.Collection);
+            user.Notify((Ammo!=null && user.Weapons.Carried!=null?"Ammunition":Label)+" collected",user.Profile.Collection);
             return true;
         }
     }

@@ -86,6 +86,24 @@ namespace Pestilentia.Editor
             signature.Research=signature.Samples=new[]{Tissue.Colony,Tissue.Filament,Tissue.Membrane};
             signature.Requires=new[]{Trait.Repair};signature.Categories=new[]{Group.Structural};
             signature.Observations=2;signature.Threshold=45;
+            var strike=Define(Trait.Strike,Group.Structural,"Chitin Strike",Tissue.Shell,10,
+                "Brace the forearm and drive the plates into the target under your reticle.",
+                "38 damage within 2 m after a short windup.","Briefly interrupts firing. Misses still consume energy.",new Factors());
+            strike.Ability=Power.Strike;strike.Damage=38;strike.Energy=12;strike.Seconds=.18f;strike.Cooldown=1.5f;strike.Radius=2;
+            var lunge=Define(Trait.Lunge,Group.Motor,"Predatory Lunge",Tissue.Muscle,14,
+                "Spring along your movement direction. Keep the target in your sights.",
+                "Travel up to 4 m and strike for 45 damage within 2 m.","Ground launch only. Exposed during recovery.",new Factors());
+            lunge.Ability=Power.Lunge;lunge.Damage=45;lunge.Energy=20;lunge.Seconds=.24f;lunge.Cooldown=5;lunge.Radius=2;lunge.Travel=4;
+            var snare=Define(Trait.Snare,Group.Symbiotic,"Vascular Snare",Tissue.Vessel,12,
+                "Aim a contracting filament at one moving organism.",
+                "Slow a target within 9 m for 3 seconds. Creates room to retreat.","Armour resists binding. The target can still attack.",new Factors());
+            snare.Ability=Power.Snare;snare.Energy=16;snare.Seconds=.16f;snare.Cooldown=6;snare.Radius=9;snare.SlowSeconds=3;
+            foreach(var combat in new[]{strike,lunge,snare})combat.Samples=Array.Empty<Tissue>();
+            var guard=Define(Trait.Guard,Group.Defensive,"Carapace Guard",Tissue.Shell,12,
+                "Fold overlapping plates across the suit. Firearms remain available.",
+                "Adds 32% kinetic, impact and biological resistance for 3 seconds.","Movement speed drops 35%. No acid or toxin protection.",new Factors());
+            guard.Requires=new[]{Trait.Chitin};guard.Samples=Array.Empty<Tissue>();
+            guard.Ability=Power.Guard;guard.Energy=22;guard.Seconds=3;guard.Cooldown=10;guard.Protection=.32f;
             p.Traits=list.ToArray();
             if(!AssetDatabase.LoadAssetAtPath<SceneAsset>(Scene) && !AssetDatabase.CopyAsset(WorldSetup.Path,Scene))
                 throw new Exception("Lab creation failed");

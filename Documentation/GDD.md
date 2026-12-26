@@ -1,4 +1,4 @@
-﻿# PESTILENTIA | Game design
+# PESTILENTIA | Game design
 
 ## Confirmed foundation
 
@@ -6,7 +6,7 @@ A Windows PC first-person survival horror game combines responsive retro shootin
 
 ### Premise and experience
 
-A spacecraft catastrophe forces a scientist-astronaut to evacuate. Incorrect navigation coordinates send the escape capsule to an unknown planet. Play begins on regaining consciousness after landing. The incident, alarms, evacuation, navigation failure and descent belong to a deferred cinematic.
+A spacecraft catastrophe forces a scientist-astronaut to evacuate. Incorrect navigation coordinates send the escape capsule to an unknown planet. Play begins on regaining consciousness after landing. The incident, alarms, evacuation, navigation failure and descent appear in the skippable opening cinematic.
 
 Early uncertainty should give way to recognition. The player learns what draws a hunter, where prey feel safe and when a resource will be contested. Familiarity creates a second kind of unease as the astronaut's changing body starts to suit the planet.
 
@@ -88,3 +88,17 @@ The player can leave a region, shoot, take material, avoid contact or watch. The
 A scientist can bring back information without firing a shot. Observe a resident's actual behavior, recover its cast, and compare the tissue with the scan in portable Biological Analysis. The last confirmation permanently changes the current expedition. Temporary exposure never substitutes for consent.
 
 Chitin trades speed and quiet for protection. Musculature, Echo, Regeneration and Discharge compete for energy. Tolerance changes the cost of crossing hazards. A familiar Signature opens upper colonies while attracting hungry hunters. Keeping a human body preserves ordinary movement and avoids metabolic upkeep. Both paths retain weapons, the suit, medicine and the existing fissure exit. The [field guide](EVOLUTION_DESIGN.md) describes the seven shipped traits. Neither an ending nor an explanation of compatibility is established.
+
+## Phase 12 | An expedition with consequences
+
+The six chapters connect the existing Spore Hollows to a recovery signal and the Nexus. Research is necessary. Integration is voluntary. The astronaut may depart, accept the vascular link or keep the human receiver while staying behind. None settles the cause of the incident or establishes a planetary mind. The existing development labs remain independent. See [narrative](NARRATIVE_DESIGN.md), [walkthrough](CAMPAIGN_DESIGN.md) and [checkpoints](SAVE_SYSTEM.md).
+
+## Phase 13 | Player-facing slice
+
+Select New Expedition for a seeded journey. The three conclusions remain tied to research and permanent decisions. A sound cue marks a recorded objective and the on-screen record supplies its meaning. The field guide and [controls](CONTROLS.md) cover the first steps. Appearance settings and audio gain do not influence ecosystem hearing, damage or progression. See [balance decisions](BALANCING_REPORT.md) for retained tuning.
+
+## Phase 14 | Emergency equipment and defence
+
+Each expedition starts at the capsule armoury. Choose two firearms, in order. Return to the armoury with E to trade a weapon. The third stays mounted with its current magazine and reserve. The only ammunition pack in a generated expedition is by the wreck. Weapons remain optional in the field. The noncombat route uses the same scan, analysis and relay actions as before.
+
+Studying shell, muscle and vessel tissue unlocks Chitin Strike, Predatory Lunge and Vascular Snare respectively. Integration adds assimilation permanently. Chitin Integration is a prerequisite for Carapace Guard. Each new active power uses one of two biological slots and consumes energy. Choosing a power leaves both firearm slots intact. B opens the acquired adaptation details, including the current activation key. F absorbs compatible biomass. See [Phase 14](PHASE_14.md).

@@ -12,6 +12,9 @@ namespace Pestilentia.Procedural
         public RetroRenderProfile View;
         public Color Ambient=new(.35f,.38f,.31f),Sun=new(1,.84f,.63f);
         public ResourcePickup[] Supplies;
+        [System.Flags] public enum Spread { Clusters=1,Veins=2,Basin=4,Wall=8,Broken=16,Pockets=32,Corridor=64 }
+        public Spread Patterns=(Spread)127;
+        [Range(.75f,1.1f)] public float HazardScale=1;
         public HazardKind[] Hazards={HazardKind.Pool,HazardKind.Cloud,HazardKind.Contact,HazardKind.Heat};
         public Material Fibre,Vein,Film,Acid,Rot,Wet,Pollen,Enamel,Ember,Ash,Mote;
         public Material[] Palette=>new[]{Ground,Stone,Crust,Bone,Tissue,Glow,Metal,Rust,Signal,Dark,Cap,

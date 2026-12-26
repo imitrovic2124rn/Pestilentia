@@ -64,6 +64,7 @@ namespace Pestilentia.Survival
             Current=Mathf.Min(Current,Maximum);
             Changed?.Invoke();
         }
+        internal void RestoreSnapshot(float value){Current=Mathf.Clamp(value,0,Maximum);Changed?.Invoke();}
         public bool Restore()=>Heal(Maximum);
         public bool Heal(float amount)
         {

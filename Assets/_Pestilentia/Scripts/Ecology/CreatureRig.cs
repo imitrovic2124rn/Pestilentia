@@ -11,7 +11,7 @@ namespace Pestilentia.Ecology
         private readonly Transform[] _limbs=new Transform[6],_tips=new Transform[6];
         private readonly Transform[] _plates=new Transform[2];
         private readonly float _size;
-        private float _phase;
+        private float _phase,_brace,_crouch,_warn,_step;
         private int _piece;
         private Transform Part(StoneMesh mesh,Transform parent,string name,Vector3 local)
         {
@@ -183,26 +183,33 @@ namespace Pestilentia.Ecology
             {
                 _phase+=dt*(2.6f+run*1.4f);
                 float beat=Mathf.Sin(_phase);
+                float defend=_a.Strike.Stage==StrikeStage.Windup?1:0;
+                _brace=Mathf.MoveTowards(_brace,defend,dt*6);
+                beat=Mathf.Lerp(beat,1.55f,_brace);
                 _core.localPosition=Vector3.up*(.49f+.07f*beat-dead*.25f);
                 _core.localRotation=Quaternion.Euler(run*5+_a.Flinch*95,0,7*Mathf.Sin(t*2)+dead*108);
                 _head.localScale=new Vector3(1+.12f*beat,1-.25f*beat,1+.12f*beat);
-                for(int i=0;i<6;i++) _limbs[i].localRotation=Quaternion.Euler(12*Mathf.Sin(_phase+i)+run*9,0,15*Mathf.Cos(t+i));
+                for(int i=0;i<6;i++) _limbs[i].localRotation=Quaternion.Euler(12*Mathf.Sin(_phase+i*.65f)+run*9+_brace*26,0,15*Mathf.Cos(t+i));
                 return;
             }
-            float prep=_a.Strike.Stage==StrikeStage.Windup?1:0;
+            _brace=Mathf.MoveTowards(_brace,_a.Strike.Stage==StrikeStage.Windup?1:0,dt*7);
+            _warn=Mathf.MoveTowards(_warn,act==Act.Warn?1:0,dt*5);
+            float prep=_brace;
             if(_plates[0])
                 for(int k=0;k<2;k++) _plates[k].localRotation=Quaternion.Euler(0,0,(k==0?-1:1)*
-                    (act==Act.Warn?43+Mathf.Sin(t*9)*7:prep*20+Mathf.Sin(t*2)*2));
-            float low=.1f*prep+(act is Act.Rest or Act.Flee or Act.Stalk?.16f:0);
+                    (Mathf.Lerp(prep*20+Mathf.Sin(t*2)*2,43+Mathf.Sin(t*9)*7,_warn)));
+            _crouch=Mathf.MoveTowards(_crouch,act is Act.Rest or Act.Flee or Act.Stalk?.16f:0,dt*.87f);
+            float low=.1f*prep+_crouch;
+            _step=Mathf.MoveTowards(_step,Mathf.Clamp01(run*2),dt*9);
             _phase+=dt*run*6.28f/_a.D.Stride;
-            _core.localPosition=Vector3.up*_size*(.49f-low+.023f*Mathf.Sin(t*4)-dead*.24f);
+            _core.localPosition=Vector3.up*_size*(.49f-low+.015f*Mathf.Sin(t*4)+(_a.D.Kind==Species.Carapace?.036f:.014f)*_step*Mathf.Sin(2*_phase)-dead*.24f);
             _core.localRotation=Quaternion.Euler(_a.Flinch*-85-18*prep+(_a.Strike.Stage==StrikeStage.Active?14:0),0,dead*87);
-            _head.localRotation=Quaternion.Euler(act==Act.Feed?24+12*Mathf.Sin(t*11):act==Act.Observe?-20:4*Mathf.Sin(t*6),12*Mathf.Sin(t*3),0);
+            _head.localRotation=Quaternion.Euler(act==Act.Feed?24+12*Mathf.Sin(t*11):act==Act.Observe?-20:4*Mathf.Sin(t*6),12*Mathf.Sin(t*3)+(_a.D.Kind==Species.Skitter && act==Act.Rest?8*Mathf.Pow(Mathf.Sin(3*t),9):0),0);
             for(int i=0;i<6;i++)
             {
                 int sign=i%2==0?1:-1;
                 float f=_phase+((i+i/2)%2)*Mathf.PI;
-                float k=Mathf.Clamp01(run*2);
+                float k=_step;
                 _limbs[i].localRotation=Quaternion.Euler(0,sign*32*Mathf.Sin(f)*k,sign*(dead*65+19*Mathf.Max(0,Mathf.Cos(f))*k));
                 _tips[i].localRotation=Quaternion.Euler(-19*Mathf.Sin(f)*k,0,sign*(dead*45+low*120));
             }

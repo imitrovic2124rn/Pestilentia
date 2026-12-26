@@ -27,6 +27,11 @@ namespace Pestilentia.Debugging
         private bool _overview, _visible, _cursorVisible;
         private CursorLockMode _lock;
         private float _elapsed;
+        private Unity.Profiling.ProfilerRecorder _alloc,_draws;
+        private double _since;
+        private bool _performance;
+        private string _sample="",_export="";
+        private Procedural.WorldGenerationCoordinator _world;
         private int _frames;
         private string _stats = "Sampling...";
         private GUIStyle _header, _readout;
@@ -34,6 +39,10 @@ namespace Pestilentia.Debugging
         public void Initialize(InputActionAsset actions, Simulation simulation, SceneLoader loader)
         {
             _simulation = simulation;
+            _since=Time.realtimeSinceStartupAsDouble;
+            _world=GetComponent<Procedural.WorldGenerationCoordinator>();
+            _alloc=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory,"GC Allocated In Frame");
+            _draws=Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Draw Calls Count");
             _loader = loader;
             _camera = Camera.main;
             if (_camera) _view = _camera.GetComponent<RetroView>();
@@ -48,9 +57,9 @@ namespace Pestilentia.Debugging
         public void ReloadChamber()=>_loader.LoadChamber();
         private void Toggle(InputAction.CallbackContext context)
         {
-            if(!_player || !_player.Blocked) Show(!_visible);
+            if(!_player || !_player.Blocked && (!_player.CampaignRun || _player.CampaignRun.Live)) Show(!_visible);
         }
-        private void Reload(InputAction.CallbackContext context) => _loader.LoadChamber();
+        private void Reload(InputAction.CallbackContext context) {if(!_player || !_player.CampaignRun) _loader.LoadChamber();}
 
         private void SwitchView(InputAction.CallbackContext context)
         {
@@ -93,6 +102,7 @@ namespace Pestilentia.Debugging
 
         private void OnDestroy()
         {
+            _alloc.Dispose();_draws.Dispose();
             if (_keys == null) return;
             _keys.FindAction("ToggleDebugPanel").performed -= Toggle;
             _keys.FindAction("ReloadTestScene").performed -= Reload;
@@ -110,6 +120,12 @@ namespace Pestilentia.Debugging
             _stats = $"{_frames / _elapsed:F1} FPS     {_elapsed * 1000 / _frames:F2} ms     {Time.realtimeSinceStartupAsDouble:F1} s\n" +
                 $"{SceneManager.GetActiveScene().name}     {_simulation.State}     {Time.timeScale:F2}x\n" +
                 $"Unity {Application.unityVersion}\nPOS   {view?.position}\nROT   {view?.eulerAngles}";
+            var pop=_world?_world.Residents:null;
+            _sample=$"Frame {Time.unscaledDeltaTime*1000:F2} ms   Managed {System.GC.GetTotalMemory(false)/1048576} MiB\n"+
+                $"GC bytes {(_alloc.Valid?_alloc.LastValue.ToString():"n/a")}   Draws {(_draws.Valid?_draws.LastValue.ToString():"n/a")}";
+            if(pop!=null)_sample+=$"\nSeed {_world.Seed}   {_world.Profiles[_world.ProfileIndex].name}\n{_world.EcologyPreset}   {_world.Environment.Tier}   {_view.Settings.Resolution}\n"+
+                $"Residents {pop.All.Count}   AI {pop.Milliseconds:F3} ms\nEco tick {pop.Eco.TickMs:F3} ms   Motor {pop.Eco.MovementMs:F3} ms\n"+
+                $"Generation {_world.DurationMs:F1} ms   Dust {_world.Environment.ParticleCount}";
             _elapsed = 0;
             _frames = 0;
         }
@@ -199,13 +215,29 @@ namespace Pestilentia.Debugging
             _scroll = GUILayout.BeginScrollView(_scroll);
             GUILayout.Label("PESTILENTIA   /   DIAGNOSTICS      [F1]", _header);
             GUILayout.Label(_stats, _readout);
+            _performance=GUILayout.Toggle(_performance,"PERFORMANCE");
+            if(_performance)
+            {
+                GUILayout.Label(_sample);
+                if(GUILayout.Button("Export snapshot"))
+                {
+                    try
+                    {
+                        var file=System.IO.Path.Combine(Application.persistentDataPath,"performance.txt");
+                        System.IO.File.WriteAllText(file,$"{SystemInfo.processorType} / {SystemInfo.graphicsDeviceName}\n{Time.realtimeSinceStartupAsDouble-_since:F2}s in scene\n{_stats}\n{_sample}\n"+_world?.Report);
+                        _export=file;
+                    }
+                    catch(System.Exception ex){_export=ex.Message;}
+                }
+                GUILayout.Label(_export);
+            }
             GUILayout.BeginHorizontal();
             if (_simulation.State == ApplicationState.Paused)
             {
                 if (GUILayout.Button("Resume")) _simulation.Resume();
             }
             else if (GUILayout.Button("Pause")) _simulation.Pause();
-            if (GUILayout.Button("Reload   F5")) _loader.LoadChamber();
+            if ((!_player || !_player.CampaignRun) && GUILayout.Button("Reload   F5")) _loader.LoadChamber();
             GUILayout.EndHorizontal();
             GUILayout.Label($"Simulation speed   {_simulation.Speed:F2}x", _readout);
             _simulation.SetSpeed(GUILayout.HorizontalSlider(_simulation.Speed, .1f, 2f));
@@ -226,4 +258,3 @@ namespace Pestilentia.Debugging
         }
     }
 }
-

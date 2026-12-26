@@ -24,6 +24,7 @@ namespace Pestilentia.Survival
         private PlayerController _player;
         private InputAction _interact;
         private DevelopmentPanel _panel;
+        internal event System.Action<string> Feedback;
         private AudioSource _sound;
         private SurvivalHud _hud;
         internal SurvivalHud Hud=>_hud;
@@ -39,8 +40,6 @@ namespace Pestilentia.Survival
             _panel=panel;
             Vitals=GetComponent<Health>();
             Weapons=GetComponent<PlayerWeaponController>();
-            _sound=gameObject.AddComponent<AudioSource>();
-            _sound.playOnAwake=false;
             _hud=new SurvivalHud(Vitals);
             Vitals.Changed+=_hud.HealthChanged;
             Vitals.Suit.Changed+=SuitChanged;
@@ -107,7 +106,7 @@ namespace Pestilentia.Survival
         {
             _entry=entry;
             _player.Modal(true);
-            Play(_profile.Terminal);
+            Play(_profile.Terminal);Feedback?.Invoke("Terminal");
         }
         public void Dismiss()
         {
@@ -122,10 +121,22 @@ namespace Pestilentia.Survival
         {
             _debug?.Refresh();
         }
-        private void Play(AudioClip clip) { if(clip) _sound.PlayOneShot(clip); }
+        private void Play(AudioClip clip)
+        {
+            if(!clip)return;
+            if(_player.CampaignRun)
+            {
+                var audio=_player.View.GetComponent<Campaign.Soundscape>();
+                if(audio)audio.Suit(clip);
+                return;
+            }
+            if(!_sound){_sound=gameObject.AddComponent<AudioSource>();_sound.playOnAwake=false;}
+            _sound.PlayOneShot(clip);
+        }
         public void Notify(string message,AudioClip clip=null)
         {
             _hud.Notice(message);
+            Feedback?.Invoke(message.Contains("EXPOSURE")?"Warning":message.Contains("HEALTH")?"Heal":"Collect");
             Play(clip);
         }
         private void Heal(float amount)
@@ -148,7 +159,7 @@ namespace Pestilentia.Survival
         private void Status(StatusEffects.Entry status)=>Notify(status.Kind.ToString());
         private void Damage(DamageInfo hit,DamageResult result)
         {
-            Play(_profile.Damage);
+            Play(_profile.Damage);Feedback?.Invoke("Damage");
             if(result.Absorbed>0) Play(_profile.SuitDamage);
             bool low=Vitals.Current<=Vitals.Maximum*.25f;
             bool breach=Vitals.Suit.Condition<=.2f;
@@ -162,11 +173,11 @@ namespace Pestilentia.Survival
             _entry=_prompt=null;
             Target=null;
             _player.Modal(true);
-            Play(_profile.Death);
+            Play(_profile.Death);Feedback?.Invoke("Warning");
         }
         private void OnGUI()
         {
-            if(!_player || _panel && _panel.Visible) return;
+            if(!_player || _panel && _panel.Visible || _player.CampaignRun && (_player.CampaignRun.Cinematic || Vitals.Dead)) return;
             if(Blocked)
             {
                 int decision=_hud.Modal(_entry,_panel);

@@ -56,7 +56,7 @@ namespace Pestilentia.Procedural
                                 _fine.Box(p+new Vector3(.36f,.1f,0),new(.12f,.22f,.65f),Signal);
                             }
                             break;
-                        case SiteKind.Hazard: Hazard(p,(HazardKind)site.Variant,ref rng); break;
+                        case SiteKind.Hazard: Hazard(biome,n,p,(HazardKind)site.Variant,g.Random(120,n.Id)); break;
                         case SiteKind.Crown:
                             HollowForms.Crown(_solid,_fine,p,n.Id==0?7.15f:8.7f,rng.Range(0,6.28f),n.Id==0?1:0);
                             break;
@@ -109,6 +109,21 @@ namespace Pestilentia.Procedural
         }
         private void Capsule(Vector3 p)
         {
+            for(int i=-4;i<=4;i++)
+            {
+                _fine.Box(p+new Vector3(i*.305f,2.56f,-2.68f),new(.18f,.19f,.035f),i%2==0?Signal:Dark,-26);
+                _fine.Box(p+new Vector3(i*.305f,.23f,-1.45f),new(.035f,.025f,1.44f),Metal);
+            }
+            _fine.Box(p+new Vector3(0,1.42f,-1.49f),new(1.93f,1.64f,.12f),Dark);
+            for(int j=-8;j<=8;j++)
+                _fine.Box(p+new Vector3(j*.108f,1.42f,-1.567f),new(.026f,1.49f,.041f),Metal);
+            for(int sign=-1;sign<=1;sign+=2)
+            {
+                _fine.Box(p+new Vector3(sign*.96f,1.42f,-1.74f),new(.085f,1.56f,.18f),Rust);
+                _fine.Box(p+new Vector3(sign*.96f,1.42f,-1.64f),new(.03f,1.36f,.034f),Signal);
+                for(int i=0;i<3;i++)
+                    _fine.Box(p+new Vector3(sign*.64f,.87f+.46f*i,-1.71f),new(.39f,.073f,.16f),Enamel);
+            }
             HollowRelief.Wreck(_fine,p);
             // Octagonal pressure shell, open front vestibule and a buckled rear heat shield.
             _solid.Box(p+new Vector3(0,.1f,-.4f),new(3.6f,.2f,4.8f),Dark);
@@ -141,7 +156,7 @@ namespace Pestilentia.Procedural
             var lamp=ObjectAt("Amber distress lamp",p+new Vector3(.68f,2.6f,-2.98f)).AddComponent<Light>();
             lamp.color=new Color(1,.35f,.05f); lamp.intensity=5; lamp.range=6; lamp.type=LightType.Point;
         }
-        private void Hazard(Vector3 p,HazardKind kind,ref Stream rng)
+        private void Hazard(BiomeDefinition biome,RegionNode n,Vector3 p,HazardKind kind,Stream rng)
         {
             var obj=ObjectAt(kind.ToString(),p,"Trigger");
             var v=obj.AddComponent<EnvironmentalHazard>();
@@ -150,8 +165,7 @@ namespace Pestilentia.Procedural
             var box=obj.GetComponent<BoxCollider>();
             box.isTrigger=true;
             float h=kind==HazardKind.Cloud?2.8f:.4f;
-            box.size=new(2.36f,h,2.36f);
-            box.center=Up*h*.5f;
+            box.enabled=false;v.Compound=true;
             v.Recipients=LayerMask.GetMask("Player","Creature");
             v.Category=kind;
 
@@ -162,7 +176,53 @@ namespace Pestilentia.Procedural
                 case HazardKind.Heat: v.Damage=16; v.Type=DamageType.Thermal; break;
                 default: v.Damage=5; v.Exposure=10; v.Type=DamageType.Biological; v.Status=Condition.Exposed; break;
             }
-            HollowRelief.Warning(_fine,p,kind,ref rng);
+            var zone=RegionAtmosphere.For(n);
+            int pattern=(rng.Pick(7)+(int)n.Role+(int)n.Shape+(int)zone)%7;
+            if(rng.Chance(.5f))
+                pattern=kind==HazardKind.Cloud?6:zone==Archetype.VeinPassage?1:
+                    zone==Archetype.SporeBasin?2:n.Roof?5:pattern;
+            for(int j=0;j<7;j++)
+            {
+                if(((int)biome.Patterns & (1<<pattern))!=0 && (pattern!=6 || kind==HazardKind.Cloud || biome.Patterns==BiomeDefinition.Spread.Corridor))break;
+                pattern=(pattern+1)%7;
+            }
+            obj.name+=" / "+(BiomeDefinition.Spread)(1<<pattern);
+            var outward=(p-n.Center).normalized;
+            var side=Vector3.Cross(Up,outward);
+            float scale=rng.Range(.82f,1.04f)*Mathf.Clamp(biome.HazardScale,.75f,1.1f);
+            var corner=n.Center+new Vector3(Mathf.Sign(outward.x)*n.X*.69f,0,Mathf.Sign(outward.z)*n.Z*.69f);
+            float reach=Vector3.Distance(corner,p);
+            for(int i=0;i<7;i++)
+            {
+                float t=(i%2==0?-1:1)*((i+1)/2);
+                float x=0,z=0,r=.55f;
+                switch(pattern)
+                {
+                    case 0: x=rng.Range(-2,2);z=rng.Range(-2,2);r=rng.Range(.28f,.56f);break;
+                    case 1: x=i>=5?0:t*.61f;z=i>=5?-(i-4)*.61f:Mathf.Abs(t)*.4f;r=.51f-.05f*Mathf.Abs(t);break;
+                    case 2: x=.87f*Mathf.Cos(i*1.047f);z=.87f*Mathf.Sin(i*1.047f);r=i==0?1.24f:.63f;break;
+                    case 3: z=(reach-.34f)*i/(6*scale);x=Mathf.Sin(i)*.23f;r=.64f;break;
+                    case 4: x=t*1.65f;z=.35f*Mathf.Sin(t);r=.59f;break;
+                    case 5: x=t*1.27f;z=Mathf.Cos(t);r=rng.Range(.38f,.91f);break;
+                    case 6: z=t*.86f;x=.42f*Mathf.Sin(t);r=.65f;break;
+                }
+                var center=i==0?p:p+scale*(side*x+outward*z);
+                r*=scale;
+                if(pattern==3 && i>0)center=Vector3.Lerp(p,corner,(reach-.34f)*i/(6*reach))+side*x;
+                if(i>0 && !Placement.Fits(n,center,r,p,pattern==3?.81f:.68f))continue;
+                bool wall=pattern==3 && i==6;
+                if(wall)
+                {
+                    for(int j=-2;j<=2;j++)
+                    {
+                        var foot=center+side*(j*.18f);
+                        var tip=corner+Up*(1.65f-.18f*Mathf.Abs(j))+side*j*.12f;
+                        _fine.Form(foot,tip,.165f,.051f,Vein,6);
+                        _fine.Form(tip-Up*.37f,tip,.136f,.038f,kind==HazardKind.Cloud?Pollen:Ember,6);
+                    }
+                }
+                HollowRelief.Warning(_fine,center+Up*(i*.003f),kind,ref rng,obj,p,r,wall?Mathf.Max(1.65f,h):h);
+            }
         }
     }
 }

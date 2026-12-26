@@ -1,10 +1,10 @@
 # PESTILENTIA | Project context
 
-**Phase 11 adds optional player evolution.** Phase 12 requires a separate request. Read [agent instructions](../AGENTS.md) and the [roadmap](ROADMAP.md) before starting.
+**Phase 14 is active.** See [post-Alpha changes and checks](PHASE_14.md). Archive any Alpha 1 saves before playing the new campaign. See the current handoff below. Read [agent instructions](../AGENTS.md) and the [roadmap](ROADMAP.md) before starting.
 
 ## Confirmed direction
 
-An astronaut-scientist wakes after a navigation error strands an escape capsule on a living alien planet. The player is an intruder. Fast first-person combat, observation, evasion and biological trade-offs shape survival. Escape and assimilation are equally valid. Repeated choices should make assimilation emerge through play. Defer the opening cinematic.
+An astronaut-scientist wakes after a navigation error strands an escape capsule on a living alien planet. The player is an intruder. Fast first-person combat, observation, evasion and biological trade-offs shape survival. Escape and assimilation are equally valid. Repeated choices should make assimilation emerge through play. The playable opening and closing sequences are documented in [narrative design](NARRATIVE_DESIGN.md).
 
 Build one polished Windows PC slice before expanding. Use finite procedural regions with authored progression, autonomous organisms, low-poly forms, pixel textures, reduced resolution, fog and sparse instrumentation. See [game design](GDD.md) and [visual direction](VISUAL_DIRECTION.md).
 
@@ -121,10 +121,19 @@ Use **Pestilentia > Build Phase 10 Windows** to rebuild the development player. 
 
 Start **Pestilentia > Open Evolution Lab** in Unity 6000.7.1f1 and enter Play, or select **Evolution Lab** in F1. Use V to track living targets and cast material, E to sample, B for analysis and permanent confirmation, Q and G for equipped abilities and F for compatible food. See [evolution design](EVOLUTION_DESIGN.md) for recipes, controls, stage thresholds, interaction rules and lifecycle.
 
-Use **Pestilentia > Build Phase 11 Windows** to create a development player starting in Procedural_World. The standard editor build order still starts at Bootstrap. F1 includes a human reset and an assimilated test build. The expedition persists across scene changes and development respawns within one session. It has no disk save. Leave narrative progression and cinematic work deferred.
+Use **Pestilentia > Build Phase 11 Windows** to create a development player starting in Procedural_World. The standard editor build order still starts at Bootstrap. F1 includes a human reset and an assimilated test build. The expedition persists across scene changes and development respawns within one session. Direct lab entry retains the session-only workflow.
 
-## Pending approval
+## Phase 12 expedition
 
-The [architecture](TECHNICAL_ARCHITECTURE.md) separates implemented services from future ownership proposals. Long-term campaign consequences and narrative outcomes remain exploratory. No content example establishes canon.
+Use Bootstrap or MainMenu. Choose New Expedition or Continue. See [campaign guide](CAMPAIGN_DESIGN.md) for six chapters, controls and ending requirements, [checkpoints](SAVE_SYSTEM.md) for snapshot boundaries and [roadmap](ROADMAP.md) for test results. Pestilentia > Validate Campaign checks scene and definition wiring. Pestilentia > Build Phase 12 Windows produces the menu-first development player. F1 switches the run to preview saves.
+
+The [architecture](TECHNICAL_ARCHITECTURE.md) separates implemented services from future ownership proposals. The cause of the catastrophe and the nature of the Nexus response are unresolved. Human playtesting, final sound, profiling and release preparation remain open.
+
+## Phase 13 | Windows Alpha candidate
+
+Start with [release notes](RELEASE_NOTES.md), [QA](QA_REPORT.md) and [known issues](KNOWN_ISSUES.md). Use Pestilentia > Alpha > Windows player for the three-scene non-development build and Windows development for lab access. Output is Builds/Alpha/Player or Builds/Alpha/Development. The tested isolated copy writes the same paths beneath Builds/Phase02Check. Use Tools/PackageAlpha.ps1 from the repository root to assemble an unused output directory. No package changes. The ordinary Editor play environment retains its prior company and save location. Player builds use Pestilentia Project / PESTILENTIA. No new phase is scheduled.
 
 
+## Phase 14 | Current handoff
+
+The maintained Windows build command targets Builds/Phase14/Player at version 0.2.0-alpha. The historical Alpha package and packaging script refer to 0.1.0. Keep these separate. The post-Alpha project uses the same Unity, URP and Input System versions. See [Phase 14](PHASE_14.md) and [QA](QA_REPORT.md) for remaining validation. No public release or distribution is authorized.

@@ -7,6 +7,7 @@ namespace Pestilentia.Ecology
     public sealed class Creature : MonoBehaviour, IInteractable
     {
         public int Id,Region,Destination=-1;
+        public float Bound;
         public float Age,Eaten,NextBirth,NextMove,Fasting,Pollen,TerritorySince,Started;
         public Diet Diet;
         private DamageInfo _lastHit;
@@ -31,7 +32,6 @@ namespace Pestilentia.Ecology
             if(strength>.55f) _next=0;
         }
         private CreatureRig _rig;
-        private AudioSource _voice;
         public void Init(Population population,CreatureDefinition d,RegionNode n,int id)
         {
             Colony=population;D=d;Id=id;Home=At;
@@ -39,7 +39,6 @@ namespace Pestilentia.Ecology
             Mind=new CreatureMind(d,population.World.Seed,id);
             Motor=new CreatureMotor(this,n);
             _last=Colony.Eco.Clock.Now;_next=_last+Random.Range(0,d.Interval);
-            _voice=gameObject.AddComponent<AudioSource>();_voice.spatialBlend=1;
             gameObject.AddComponent<BiologicalExposure>().Configure(population.Exposure);
             Life=gameObject.AddComponent<Health>();Life.ResetLife(d.Vitality,d.Vitality);
             foreach(var armor in d.Armor) Life.Modify(armor.Type,armor);
@@ -58,7 +57,12 @@ namespace Pestilentia.Ecology
             user.Notify(D.Title+"  /  "+D.Ecology);
             return true;
         }
-        public void Play(AudioClip clip){if(clip) _voice.PlayOneShot(clip);}
+        internal float NextRustle,NextCry;
+        public void Play(AudioClip clip,string cue)
+        {
+            var audio=Colony.World.Audio;
+            if(audio)audio.Animal(this,cue,clip);
+        }
         private void Hurt(DamageInfo hit,DamageResult result)
         {
             _lastHit=hit;
@@ -66,12 +70,12 @@ namespace Pestilentia.Ecology
             if(hit.Source is EnvironmentalHazard) Colony.Eco.Disturb(Region,.12f,"hazard",At);
             Flinch=.24f; Mind.Injury=2; Mind.Threat=hit.Instigator?hit.Instigator.transform.position:At-hit.Direction;
             Mind.Fear=Mathf.Clamp01(Mind.Fear+D.Sensitivity*.8f);
-            Mind.Anger=1;Mind.Event="hurt "+hit.Id;_next=0;Play(D.Hurt);
+            Mind.Anger=1;Mind.Event="hurt "+hit.Id;_next=0;Play(D.Hurt,"Hurt");
         }
         private void Die()
         {
             Strike.Cancel();Mind.Current=Act.Dead;Mind.Visible=null;DeathTime=Colony.Eco.Clock.Now; Motor.Stop();
-            GetComponent<Collider>().enabled=false;Play(D.Death);Colony.Eco.Death(this,_lastHit);
+            GetComponent<Collider>().enabled=false;Play(D.Death,"Death");Colony.Eco.Death(this,_lastHit);
         }
         private void Navigate(Act act,bool changed)
         {
@@ -152,7 +156,7 @@ namespace Pestilentia.Ecology
                         _samples=0;
                         Motor.Stop();
                         if(m.Current==Act.Warn) Colony.Eco.Data.Log("Intrusion",Region,this);
-                        if(m.Current==Act.Warn || m.Current==Act.Flee) Play(D.Alert);
+                        if(m.Current==Act.Warn || m.Current==Act.Flee) Play(D.Alert,"Alert");
                     }
                     if(m.Retry>0 && !Strike.Locked && m.Current is not (Act.Flee or Act.Retreat or Act.Return))
                     {
@@ -166,7 +170,7 @@ namespace Pestilentia.Ecology
             {
                 Motor.Stop();
                 Colony.Eco.Feed(this,m.Food,dt);
-                if(!_feeding) Play(D.Meal);
+                if(!_feeding) Play(D.Meal,"Meal");
                 _feeding=true;
             }
             else _feeding=false;
@@ -174,12 +178,13 @@ namespace Pestilentia.Ecology
             if(m.Current==Act.Observe || m.Current==Act.Warn) Motor.Face(m.Known-At,dt);
             Strike.Tick(this,dt);
             double began=Time.realtimeSinceStartupAsDouble;
-            Motor.Move(dt,Strike.Stage==StrikeStage.Active?D.Run:m.Current==Act.Stalk?D.Stalking:m.Current is Act.Flee or Act.Retreat or Act.Pursue?D.Run:D.Walk);
+            Bound=Mathf.Max(0,Bound-dt);
+            Motor.Move(dt*(Bound<=0?1:D.Kind==Species.Carapace?.8f:.37f),Strike.Stage==StrikeStage.Active?D.Run:m.Current==Act.Stalk?D.Stalking:m.Current is Act.Flee or Act.Retreat or Act.Pursue?D.Run:D.Walk);
             Colony.Eco.MovementMs+=(float)(Time.realtimeSinceStartupAsDouble-began)*1000;
             _stride+=Motor.Speed*dt;
             if(_stride>D.Stride)
             {
-                _stride=0;Play(D.Step);
+                _stride=0;Play(D.Step,"Step");
                 Colony.Noise(At,D.Radius*.28f,this);
             }
             _pose+=dt;

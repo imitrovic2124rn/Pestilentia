@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faeeeb369761d67458dc2e9447470d1e, type: 3}
+  m_Name: Trait_Snare
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Evolution.MutationDefinition
+  Id: 9
+  Category: 5
+  Title: Vascular Snare
+  Origin: Crownspire
+  Description: Aim a contracting filament at one moving organism.
+  Benefit: Slow a target within 9 m for 3 seconds. Creates room to retreat.
+  Cost: Armour resists binding. The target can still attack.
+  Research: 05000000i
+  Samples: 
+  Requires: 
+  Excludes: 
+  Synergy: 
+  Categories: 
+  Points: 12
+  Threshold: 0
+  Observations: 0
+  Passive:
+    Speed: 1
+    Sprint: 1
+    Jump: 1
+    Acceleration: 1
+    Air: 1
+    Noise: 1
+    Fall: 1
+    Recovery: 1
+    Kinetic: 0
+    Impact: 0
+    Biological: 0
+    Toxic: 0
+    Corrosive: 0
+    Exposure: 0
+    Health: 0
+    Capacity: 0
+    Affinity: 0
+  Bonus:
+    Speed: 1
+    Sprint: 1
+    Jump: 1
+    Acceleration: 1
+    Air: 1
+    Noise: 1
+    Fall: 1
+    Recovery: 1
+    Kinetic: 0
+    Impact: 0
+    Biological: 0
+    Toxic: 0
+    Corrosive: 0
+    Exposure: 0
+    Health: 0
+    Capacity: 0
+    Affinity: 0
+  Ability: 6
+  Energy: 16
+  Seconds: 0.16
+  Cooldown: 6
+  Radius: 9
+  Damage: 0
+  Travel: 0
+  SlowSeconds: 3
+  Protection: 0
+  Surface: 14

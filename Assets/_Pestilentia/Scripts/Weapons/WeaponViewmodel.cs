@@ -45,8 +45,9 @@ namespace Pestilentia.Weapons
             float t=gun.Progress(now);
             bool pump=_d.Mode==FireMode.Pump;
             bool reload=gun.State==WeaponState.Reloading;
-            float lift=reload?Mathf.Sin(t*Mathf.PI):0;
-            float equip=gun.State==WeaponState.Equipping?1-t:gun.State==WeaponState.Unequipping?t:0;
+            float ease=t*t*(3-2*t);
+            float lift=reload?Mathf.Sin(ease*Mathf.PI):0;
+            float equip=gun.State==WeaponState.Equipping?1-ease:gun.State==WeaponState.Unequipping?ease:0;
             var aim=player.Look.Aim;
             float wall=Physics.SphereCast(aim.position,.13f,aim.forward,out var hit,1,_d.HitMask,QueryTriggerInteraction.Ignore)
                 ? Mathf.Clamp01((.9f-hit.distance)*2):0;
@@ -57,16 +58,18 @@ namespace Pestilentia.Weapons
             // Inherit the player's step phase, then lag the mount slightly.
             float bob=-player.View.transform.parent.localPosition.y*.32f;
             Vector3 origin=Vector3.Lerp(_d.Hold,new Vector3(0,-.083f,_d.Hold.z+.028f),focus);
-            float back=_kick*_d.Push*Mathf.Lerp(1,.6f,focus);
+            float kick=_kick*(player.Settings.ReducedMotion?.4f:1);
+            float back=kick*_d.Push*Mathf.Lerp(1,.6f,focus);
             var offset=new Vector3(-_sway.x*.00055f,breath+bob-_landing-_sway.y*.0005f,0)*motion;
-            Root.localPosition=origin+offset+new Vector3(.045f*lift,-equip*.31f-.14f*_lower+.04f*lift+.018f*_kick,
+            Root.localPosition=origin+offset+new Vector3(.045f*lift,-equip*.31f-.14f*_lower+.04f*lift+.018f*kick,
                 -back-.065f*_lower+.054f*lift);
-            Root.localRotation=Quaternion.Euler(4-8*(1-focus)+27*_lower+33*equip-9*_kick-2*_dry-13*lift,
-                -9*(1-focus)+19*lift, -4*(1-focus)-44*lift-18*equip);
+            Root.localRotation=Quaternion.Euler(4-8*(1-focus)+27*_lower+33*equip-9*kick-2*_dry-13*lift,
+                -9*(1-focus)+19*lift, -4*(1-focus)+kick*(_d.Mode==FireMode.Pump?4:1.6f)-44*lift-18*equip);
             float cycle=pump && gun.State==WeaponState.Cycling?Mathf.Sin(Mathf.Clamp01((t-.28f)/.72f)*Mathf.PI):0;
             float charge=!pump && reload?Mathf.Sin(Mathf.Clamp01((t-.74f)/.26f)*Mathf.PI):0;
             _action.localPosition=Vector3.back*(pump?.09f*cycle:.044f*_kick+.05f*charge);
-            float insertion=Mathf.Sin(Mathf.Clamp01((t-.08f)/.76f)*Mathf.PI);
+            float insertion=Mathf.Sin(Mathf.SmoothStep(0,1,Mathf.Clamp01((t-.08f)/.76f))*Mathf.PI);
+            _ammo.localRotation=Quaternion.Euler(0,0,reload?(pump?19*(1-ease):-11*insertion):0);
             _ammo.gameObject.SetActive(!pump || reload);
             _ammo.localPosition=!reload?Vector3.zero:pump?new Vector3(-.06f*(1-t),-.12f*(1-t),-.12f*(1-t)):
                 new Vector3(-.09f,-.22f,.025f)*insertion;

@@ -13,6 +13,7 @@ namespace Pestilentia.Evolution
         private static Progression _session;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void NewSession()=>_session=null;
+        internal static void ExpeditionState(Progression data)=>_session=data;
         public Progression State=>_session;
         public EvolutionProfile Profile {get;private set;}
         public PlayerSurvival User {get;private set;}
@@ -123,7 +124,11 @@ namespace Pestilentia.Evolution
             {
                 Open=true;Scanning=false;Science.Reset();Pilot.Modal(true);return true;
             }
-            if(_input["Scanner"].WasPressedThisFrame()) Scanning=!Scanning;
+            if(_input["Scanner"].WasPressedThisFrame())
+            {
+                if(Pilot.CampaignRun && !Pilot.CampaignRun.Story.Completed.Contains("kit")) User.Notify("Retrieve the VF-4 from its field case");
+                else Scanning=!Scanning;
+            }
             if(!Scanning) Science.Reset();
             for(int i=0;i<2;i++) if(_input[i==0?"Adaptation1":"Adaptation2"].WasPressedThisFrame()) Activate(State.Slots[i]);
             return false;

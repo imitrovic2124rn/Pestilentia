@@ -11,6 +11,7 @@ namespace Pestilentia.Survival
         public float Condition=>Maximum>0?Mathf.Clamp01(Current/Maximum):0;
         public float Seal=>_profile?Condition*Mathf.Clamp01(_profile.Seal):0;
         public event Action Changed;
+        internal void RestoreSnapshot(float value){Current=Mathf.Clamp(value,0,Maximum);Changed?.Invoke();}
         public void Configure(PlayerSurvivalProfile profile)
         {
             _profile=profile;

@@ -26,6 +26,26 @@ namespace Pestilentia.Ecology
         private readonly PlayerWeaponController _gun;
         private readonly Transform _root;
         private int _serial;
+        internal Creature Recreate(Campaign.Resident x)
+        {
+            var d=System.Array.Find(_species,y=>y.Kind==x.Kind);
+            var go=new GameObject(d.Title+" #"+x.Id){layer=10};
+            go.transform.SetParent(_root,false);
+            go.transform.SetPositionAndRotation(x.At,Quaternion.Euler(0,x.Yaw,0));
+            var a=go.AddComponent<Creature>();
+            a.Init(this,d,World.Graph.Nodes[x.Room],x.Id);
+            a.Region=x.Region;a.Home=x.Home;a.Age=x.Age;a.Fasting=x.Fasting;a.TerritorySince=x.Since;
+            a.NextBirth=x.Breed;a.NextMove=x.Move;a.Diet=Eco.Profile.For(x.Kind);
+            a.Mind.Hunger=x.Hunger;a.Mind.Fear=x.Fear;a.Mind.Fatigue=x.Fatigue;a.Mind.Anger=x.Anger;
+            a.Life.RestoreSnapshot(x.HP);a.Life.Exposure.RestoreSnapshot(x.Exposure);
+            if(x.HP<=0)
+            {
+                a.Mind.Current=Act.Dead;go.GetComponent<Collider>().enabled=false;
+                a.DeathTime=x.Death;a.Bound=x.Bound;
+            }
+            _serial=Mathf.Max(_serial,x.Id);
+            All.Add(a);return a;
+        }
         private readonly CreatureDefinition[] _species;
         public Population(WorldGenerationCoordinator world)
         {

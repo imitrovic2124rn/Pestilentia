@@ -5,12 +5,12 @@ namespace Pestilentia.Procedural
 {
     internal static class Placement
     {
-        internal static bool Fits(RegionNode n,Vector3 point,float radius)
+        internal static bool Fits(RegionNode n,Vector3 point,float radius,Vector3? ignore=null,float extent=.66f)
         {
             var d=point-n.Center;
             if(Mathf.Abs(d.y)>.01f || Mathf.Abs(d.x)<radius+1.35f || Mathf.Abs(d.z)<radius+1.35f ||
-                Mathf.Abs(d.x)+radius>n.X*.66f || Mathf.Abs(d.z)+radius>n.Z*.66f) return false;
-            foreach(var s in n.Sites) if(Vector3.Distance(point,s.At)<radius+s.Radius+.45f) return false;
+                Mathf.Abs(d.x)+radius>n.X*extent || Mathf.Abs(d.z)+radius>n.Z*extent) return false;
+            foreach(var s in n.Sites) if((!ignore.HasValue || s.At!=ignore.Value) && Vector3.Distance(point,s.At)<radius+s.Radius+.45f) return false;
             foreach(var a in n.Anchors) if(Vector3.Distance(point,a.At)<radius+a.Radius+.45f) return false;
             return true;
         }

@@ -1,0 +1,127 @@
+{
+  "Chapters": [
+    "I    THE FALL",
+    "II    FOREIGN GROUND",
+    "III    THE LIVING SYSTEM",
+    "IV    THE COST OF SURVIVAL",
+    "V    THE SIGNAL",
+    "VI    THE CHOICE"
+  ],
+  "Steps": [
+    {
+      "Id": "blackbox",
+      "Chapter": 0,
+      "Room": 0,
+      "Task": "Read the capsule flight recorder",
+      "Record": "Landing confirmed. The evacuation manifest lists a different destination. The long-range aerial is gone."
+    },
+    {
+      "Id": "kit",
+      "Chapter": 0,
+      "Room": 0,
+      "Task": "Unseal the orange field case",
+      "Record": "VF-4 online. Suit seals nominal. Emergency cartridges recovered."
+    },
+    {
+      "Id": "leave",
+      "Chapter": 0,
+      "Room": 1,
+      "Task": "Follow the lit passage out of the basin",
+      "Record": "The air outside the capsule carries suspended cells."
+    },
+    {
+      "Id": "survey",
+      "Chapter": 1,
+      "Room": 1,
+      "Task": "V  Track an organism or scan the luminous fan",
+      "Record": "The instrument resolved a repeating structure in the tissue."
+    },
+    {
+      "Id": "sample",
+      "Chapter": 2,
+      "Room": 1,
+      "Task": "E  Gather a fan sample or a shed fragment",
+      "Record": "Material retained in the field case."
+    },
+    {
+      "Id": "study",
+      "Chapter": 2,
+      "Room": 1,
+      "Task": "B  Analyze matched tissue or record a feeding event",
+      "Record": "Hypothesis / The growths may feed several different species."
+    },
+    {
+      "Id": "assay",
+      "Chapter": 3,
+      "Room": 4,
+      "Task": "Read the split vascular column beyond the clearing",
+      "Record": "The tissue binds to my glove. Integration would be permanent. A second trace pulses on the emergency band."
+    },
+    {
+      "Id": "coil",
+      "Chapter": 4,
+      "Room": 5,
+      "Task": "Salvage the orange transponder in the risk basin",
+      "Record": "The broken unit bears the expedition recovery code. Its oscillator still works."
+    },
+    {
+      "Id": "relay",
+      "Chapter": 4,
+      "Room": 6,
+      "Task": "Install the oscillator in the folded aerial",
+      "Record": "A recovery tender acknowledged the burst. It needs a continuous lock above the fissure."
+    },
+    {
+      "Id": "arrive",
+      "Chapter": 5,
+      "Room": 7,
+      "Task": "Reach the lower fissure",
+      "Record": "The tender is holding overhead. Living strands here answer my pulse. Is this recognition?"
+    },
+    {
+      "Id": "decision",
+      "Chapter": 5,
+      "Room": 7,
+      "Task": "Inspect the amber uplink or the Nexus roots",
+      "Record": "Final transmission archived."
+    }
+  ],
+  "Endings": [
+    {
+      "Id": "EXODUS",
+      "Site": "uplink",
+      "Min": 0,
+      "Max": 100,
+      "Trait": -1,
+      "Action": "Call for extraction",
+      "Final": "Aboard the tender, I still cannot account for the missing coordinates."
+    },
+    {
+      "Id": "SYMBIOSIS",
+      "Site": "nexus",
+      "Min": 60,
+      "Max": 100,
+      "Trait": 3,
+      "Action": "Accept the vascular link",
+      "Final": "My pulse is one of many. I cannot tell which rhythm changed first."
+    },
+    {
+      "Id": "LIMINAL",
+      "Site": "uplink",
+      "Min": 15,
+      "Max": 100,
+      "Trait": -1,
+      "Action": "Transmit research and stay",
+      "Final": "They have the field data. I keep the receiver on. For now I stay."
+    }
+  ],
+  "Beat": [
+    12,
+    24,
+    36,
+    48,
+    62,
+    67
+  ],
+  "EndSeconds": 24
+}

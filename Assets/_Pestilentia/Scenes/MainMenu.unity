@@ -131,6 +131,8 @@ GameObject:
   - component: {fileID: 1835039621}
   - component: {fileID: 1835039620}
   - component: {fileID: 1835039619}
+  - component: {fileID: 1835039624}
+  - component: {fileID: 1835039623}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -256,6 +258,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1835039623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835039618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9426fa55a8c36f5459498ac6b40d4064, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Campaign.FlightDeck
+--- !u!114 &1835039624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835039618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d98c48e192660e458b87d55d9359117, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Rendering.RetroView
+  _profiles:
+  - {fileID: 11400000, guid: ec339d727b1b7e34cb16db2184127a60, type: 2}
+  - {fileID: 11400000, guid: 31f7e0f4755fe1d44979a939d477f941, type: 2}
+  - {fileID: 11400000, guid: 26156151eb37c57489cf6b68a0709c19, type: 2}
+  - {fileID: 11400000, guid: 0611da82767fcc94eb798cc880c08756, type: 2}
+  _shader: {fileID: 4800000, guid: 9af1ec51127d2ed448e26b3808ee8bf6, type: 3}
+  _stations: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

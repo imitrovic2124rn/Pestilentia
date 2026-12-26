@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using Pestilentia.Campaign;
 using Pestilentia.Ecology;
 using System.Linq;
 
@@ -6,7 +8,24 @@ namespace Pestilentia.Evolution
 {
     public sealed partial class PlayerEvolution
     {
-        private Vector2 _scroll,_choices;
+        private int _section;
+        private Vector2 _scroll,_choices,_detail;
+        internal string Controls=>$"{_input["Analysis"].GetBindingDisplayString()} assign powers    {Key(0)} / {Key(1)} activate    {_input["Metabolize"].GetBindingDisplayString()} absorb";
+        private string Key(int i)=>_input[i==0?"Adaptation1":"Adaptation2"].GetBindingDisplayString();
+        private void Diagram(MutationDefinition d)
+        {
+            var r=GUILayoutUtility.GetRect(250,94);
+            FieldUI.Fill(r,FieldUI.Ink);
+            for(int k=0;k<9;k++)FieldUI.Fill(new Rect(r.x+15+k*30,r.y,1,r.height),new Color(.5f,.6f,.5f,.09f));
+            int arms=3+(int)d.Id%6;
+            for(int i=0;i<180;i++)
+            {
+                float a=i*Mathf.PI/90;
+                float radius=24+13*Mathf.Cos(arms*a)+3*Mathf.Sin((int)d.Id*3*a);
+                var p=r.center+new Vector2(Mathf.Sin(a),Mathf.Cos(a))*radius;
+                FieldUI.Fill(new Rect(p.x,p.y,2,2),State.Has(d.Id)?FieldUI.Gold:Mint);
+            }
+        }
         private static readonly Color Mint=new(.59f,.93f,.74f),Amber=new(1,.72f,.36f);
         private static void Plate(float x,float y,float w,float h,Color color)
         {
@@ -16,11 +35,12 @@ namespace Pestilentia.Evolution
         {
             var p=State.Slots[i];
             float time=State.Cooldown[(int)p];
-            return (i==0?"Q  ":"G  ")+(p==Power.None?"-":p+" "+(time>0?time.ToString("F1")+"s":Ready(p)?"OK":"LOW"));
+            return (Key(i)+"  ")+(p==Power.None?"-":p+" "+(time>0?time.ToString("F1")+"s":Ready(p)?"OK":"LOW"));
         }
         private void OnGUI()
         {
-            if(!Pilot || User.Blocked || Pilot.Flying || _panel && _panel.Visible) return;
+            if(!Pilot || Pilot.CampaignRun && Pilot.CampaignRun.Cinematic || User.Blocked || Pilot.Flying || _panel && _panel.Visible) return;
+            FieldUI.Apply();
             if(Open){Analysis();return;}
             if(Event.current.type!=EventType.Repaint) return;
             if(EchoTime>0 && User.Ecology!=null)
@@ -34,10 +54,11 @@ namespace Pestilentia.Evolution
             float cx=Screen.width*.5f,cy=Screen.height*.5f;
             if(Metabolic)
             {
-                Plate(14,12,346,46,new Color(.02f,.055f,.052f,.94f));
-                Plate(20,39,326*State.Energy/Max,4,Mint);
-                GUI.Label(new Rect(22,15,336,25),$"BIO  {State.Energy:F0}    {Slot(0)}     {Slot(1)}");
-                GUI.Label(new Rect(18,58,320,30),(Pilot.Motor.Dashing?"DASH   ":"")+(EchoTime>0?$"ECHO {EchoTime:F1}   ":"")+
+                float bottom=Screen.height-(Screen.width<1020?159:80);
+                Plate(cx-172,bottom,344,46,FieldUI.Ink);
+                Plate(cx-163,bottom+32,326*State.Energy/Max,4,Mint);
+                GUI.Label(new Rect(cx-163,bottom+4,336,25),$"BIO  {State.Energy:F0}    {Slot(0)}     {Slot(1)}");
+                GUI.Label(new Rect(cx-163,bottom+40,320,30),(GuardTime>0?$"GUARD {GuardTime:F1}   ":"")+(Pilot.Motor.Dashing?"DASH   ":"")+(EchoTime>0?$"ECHO {EchoTime:F1}   ":"")+
                     (CloudTime>0?$"CLOUD {CloudTime:F1}   ":"")+(_healing?"REPAIR":""));
             }
             if(Scanning)
@@ -53,19 +74,28 @@ namespace Pestilentia.Evolution
             int depth=GUI.depth;GUI.depth=-50;
             float s=Mathf.Min(Screen.width/960f,Screen.height/540f);
             GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-944*s)/2,(Screen.height-524*s)/2,0),Quaternion.identity,Vector3.one*s);
-            Plate(0,0,944,524,new Color(.025f,.055f,.061f,.99f));
+            Plate(0,0,944,524,FieldUI.Ink);
             Plate(0,0,944,4,Mint);
             var title=new GUIStyle(GUI.skin.label){fontStyle=FontStyle.Bold,fontSize=17};
             title.normal.textColor=Mint;
             GUI.Label(new Rect(20,14,480,32),"BIOLOGICAL ANALYSIS    /    VF-4",title);
             GUI.Label(new Rect(370,14,450,30),$"ASSIMILATION   {State.Assimilation}   {Profile.Stages[Stage]}     Human {Human:P0}   Alien {Alien:P0}");
             if(GUI.Button(new Rect(839,12,87,27),"B   Close")) Close();
-            GUILayout.BeginArea(new Rect(18,54,388,450));
+            GUILayout.BeginArea(new Rect(18,54,266,450));
             _scroll=GUILayout.BeginScrollView(_scroll);
+            _section=GUILayout.Toolbar(_section,new[]{"Samples","Journal","Life"});
+            GUILayout.Space(10);
+            if(_section==1 && Pilot.CampaignRun) Pilot.CampaignRun.Journal();
             GUILayout.Label("01   /   FIELD RECORD",title);
-            if(_change!=null) GUILayout.Label("INTEGRATED   /   "+_change,title);
+            if(_change!=null) GUILayout.Label("INTEGRATED   /   "+_change+"\nReopen with "+_input["Analysis"].GetBindingDisplayString()+" to review or change slots.",title);
             GUILayout.Label("V   Toggle scanner. Track a living target, cast or colony.\nE   Collect nearby tissue. Analyze a matching sample.");
-            foreach(string obs in State.Observations) GUILayout.Label(obs);
+            if(_section==2)
+            {
+                if(State.Observations.Count==0)GUILayout.Label("Observe living residents with the scanner.");
+                foreach(string obs in State.Observations) GUILayout.Label(obs);
+            }
+            if(_section==0)
+            {
             GUILayout.Space(8);GUILayout.Label("02   /   SPECIMENS     +     RESEARCH",title);
             for(int i=0;i<Profile.Samples.Length;i++)
             {
@@ -82,38 +112,61 @@ namespace Pestilentia.Evolution
                 var matches=Profile.Traits.Where(x=>State.Known(x) && x.Samples.Contains(t.Id)).Select(x=>x.Title);
                 if(matches.Any()) GUILayout.Label("Compatible   "+string.Join(", ",matches));
             }
+            }
             GUILayout.EndScrollView();GUILayout.EndArea();
-            Plate(419,55,1,446,Mint*.54f);
-            GUILayout.BeginArea(new Rect(438,54,486,458));
+            Plate(294,55,1,446,Mint*.54f);
+            GUILayout.BeginArea(new Rect(306,54,305,458));
             _choices=GUILayout.BeginScrollView(_choices);
-            GUILayout.Label("03   /   ADAPTATIONS     + owned    * ready",title);
+            GUILayout.Label("03   /   ADAPTATIONS",title);
             var known=Profile.Traits.Where(State.Known).ToArray();
-            if(known.Length==0) GUILayout.Label("Awaiting first tissue scan.");
+            if(known.Length==0) GUILayout.Label("Scan a living organism or a tissue cast with [ V ] to reveal its adaptations.");
             int oldChoice=_selection;
             if(known.Length>0)
             {
-                _selection=GUILayout.SelectionGrid(Mathf.Min(_selection,known.Length-1),known.Select(x=>(State.Has(x.Id)?"+ ":State.Missing(x,Profile)==null?"* ":"")+x.Title).ToArray(),2,GUILayout.Height(26*((known.Length+1)/2)));
-                if(oldChoice!=_selection) _confirm=false;
+                string Entry(MutationDefinition item)
+                {
+                    int slot=item.Ability==Power.None?-1:System.Array.IndexOf(State.Slots,item.Ability);
+                    string prefix=slot>=0?"[ "+Key(slot)+" ]":State.Has(item.Id)?"OWNED":State.Missing(item,Profile)==null?"READY":"STUDY";
+                    return prefix+"    /    "+item.Title;
+                }
+                _selection=GUILayout.SelectionGrid(Mathf.Min(_selection,known.Length-1),known.Select(Entry).ToArray(),1,GUILayout.Height(32*known.Length));
+                if(oldChoice!=_selection){_confirm=false;_detail=Vector2.zero;}
+                GUILayout.EndScrollView();GUILayout.EndArea();
+                Plate(621,55,1,446,Mint*.54f);
+                GUILayout.BeginArea(new Rect(633,54,293,458));
+                _detail=GUILayout.BeginScrollView(_detail);
                 var d=known[_selection];
+                GUILayout.Label(d.Title,title);
+                if(_change!=null && _change.StartsWith(d.Title))GUILayout.Label("INTEGRATED   /   "+(d.Ability==Power.None?"Passive effect applied.":"Review your assigned control below."));
+                Diagram(d);
+                int assigned=System.Array.IndexOf(State.Slots,d.Ability);
+                GUILayout.Label(d.Ability==Power.None?"PASSIVE   /   Automatic on integration":
+                    $"ACTIVE   /   {d.Energy} energy   /   {d.Cooldown}s recharge\n"+(assigned>=0?$"Press [ {Key(assigned)} ] to activate":$"Assign to [ {Key(0)} ] or [ {Key(1)} ] after integration"));
                 GUILayout.Label($"{d.Origin}  /  {d.Category}    +{d.Points} assimilation",title);
                 GUILayout.Label(d.Description);
+                if(d.Ability==Power.Dash)GUILayout.Label($"Burst up to {Profile.DashDistance} m. Move to direct the dash.");
+                if(d.Ability==Power.Echo)GUILayout.Label($"Marks moving organisms within {d.Radius} m and line of sight.");
+                if(d.Ability==Power.Spores)GUILayout.Label($"Creates a {d.Radius} m cloud. Skitters flee, hunters hesitate, Carapaces resist.");
+                if(d.Ability==Power.Snare)GUILayout.Label("Reduces movement by 63% or 20% against Carapaces.");
+                if(d.Ability==Power.None)GUILayout.Label("Uses no slot. Passive effects apply automatically.");
                 GUI.contentColor=Mint;GUILayout.Label("+  "+d.Benefit);
                 GUI.contentColor=Amber;GUILayout.Label("-  "+d.Cost);GUI.contentColor=Color.white;
                 string Items(Tissue[] types)=>string.Join(", ",types.Select(t=>Profile.Samples[(int)t].Title));
-                GUILayout.Label("Study   "+Items(d.Research)+"\nSpend   "+Items(d.Samples));
+                GUILayout.Label("Study   "+Items(d.Research)+"\nSpend   "+(d.Samples.Length==0?"Analysis only":Items(d.Samples)));
                 string Names(Trait[] ids)=>ids.Length==0?"none":string.Join(", ",ids.Select(t=>Profile.Traits.First(x=>x.Id==t)).Select(x=>State.Known(x)?x.Title:"unknown"));
                 GUILayout.Label("Requires "+Names(d.Requires)+"    Conflicts "+Names(d.Excludes));
                 if(d.Synergy.Length>0 && d.Synergy.All(State.Has)) GUILayout.Label("Mycelial synergy   /   absorption +25%");
                 if(d.Threshold>0) GUILayout.Label($"{d.Threshold}+ assimilation, {d.Observations} behaviors, {string.Join(", ",d.Categories)}");
-                if(d.Ability!=Power.None) GUILayout.Label($"{d.Ability}    {d.Energy} energy    {d.Seconds}s    recharge {d.Cooldown}s");
+                if(d.Ability!=Power.None) GUILayout.Label((d.Ability is Power.Strike or Power.Snare?"Windup   ":"Duration   ")+d.Seconds+" s");
                 string missing=State.Missing(d,Profile);
                 if(missing==null)
                 {
                     if(!_confirm){if(GUILayout.Button("Review permanent integration")) _confirm=true;}
                     else
                     {
+                        GUILayout.Label($"Assimilation   {State.Assimilation} > {Mathf.Min(100,State.Assimilation+d.Points)}");
                         GUILayout.BeginHorizontal();
-                        if(GUILayout.Button($"Confirm permanent change   /   {State.Assimilation} > {Mathf.Min(100,State.Assimilation+d.Points)}")) Adopt(d,true);
+                        if(GUILayout.Button("Confirm integration")){if(Adopt(d,true))_detail=Vector2.zero;}
                         if(GUILayout.Button("Cancel")) _confirm=false;
                         GUILayout.EndHorizontal();
                     }
@@ -124,7 +177,7 @@ namespace Pestilentia.Evolution
                     GUILayout.BeginHorizontal();
                     for(int i=0;i<Mathf.Min(2,Profile.Slots);i++)
                     {
-                        if(!GUILayout.Button((State.Slots[i]==d.Ability?"Remove ":"Assign ")+(i==0?"Q":"G"))) continue;
+                        if(!GUILayout.Button((State.Slots[i]==d.Ability?"Remove ":"Assign ")+Key(i))) continue;
                         int j=System.Array.IndexOf(State.Slots,d.Ability);
                         if(j>=0) State.Slots[j]=Power.None;
                         if(j!=i) State.Slots[i]=d.Ability;
@@ -133,7 +186,7 @@ namespace Pestilentia.Evolution
                 }
             }
             GUILayout.EndScrollView();
-            if(Metabolic) GUILayout.Label($"BIO {State.Energy:F0}/{Max:F0}     {Slot(0)}     {Slot(1)}     F   Absorb");
+            if(Metabolic) GUILayout.Label($"BIO {State.Energy:F0}/{Max:F0}     F   Absorb");
             GUILayout.EndArea();
             GUI.matrix=old;GUI.depth=depth;
         }

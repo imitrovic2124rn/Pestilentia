@@ -59,13 +59,14 @@ namespace Pestilentia.Survival
         public void Draw(string prompt,bool reduced)
         {
             float cx=Screen.width*.5f,cy=Screen.height*.5f,y=Screen.height-92;
-            Box(18,y,270,74,_ink);
+            Pestilentia.Campaign.FieldUI.Apply();
+            Box(18,y,270,_elevated?74:60,Pestilentia.Campaign.FieldUI.Ink);
             Box(18,y,4,74,_critical?_red:_paper);
             Text(24,y,104,24,_critical?"LOW VITALS":"VITALS",13,_critical?_red:_paper);
             Text(24,y+21,104,36,_hp,20,_critical?_red:_paper);
             Text(124,y,164,24,_suit,13,_condition<=.2f?_red:_amber);
             for(int i=0;i<10;i++) Box(141+i*13,y+26,10,6,i<_condition*10?_amber:Color.gray);
-            Text(121,y+36,166,32,_exposure,_elevated?15:13,_elevated?_green:new Color(.64f,.72f,.6f));
+            if(_elevated)Text(121,y+36,166,32,_exposure,_elevated?15:13,_elevated?_green:new Color(.64f,.72f,.6f));
             if(prompt!=null)
             {
                 Box(cx-155,cy+46,310,32,_ink);
@@ -93,7 +94,7 @@ namespace Pestilentia.Survival
             Box(0,0,Screen.width,Screen.height,new Color(.02f,.03f,.03f,.68f));
             Box(x,y,448,240,_ink);
             Box(x,y,448,3,dead?_red:_green);
-            Text(x,y+12,448,42,dead?"VITAL FUNCTIONS TERMINATED":"FIELD RECORD   /   06",19,dead?_red:_green);
+            Text(x,y+12,448,42,dead?"VITAL FUNCTIONS TERMINATED":"FIELD RECORD   /   POD 17",19,dead?_red:_green);
             Text(x+25,y+54,398,112,entry??"Emergency telemetry lost.",16,_paper);
             if(GUI.Button(new Rect(x+34,y+184,180,33),dead?"Respawn":"Dismiss   [Esc]")) return 1;
             if(dead && reload && GUI.Button(new Rect(x+228,y+184,184,33),"Reload Test Chamber")) return 2;

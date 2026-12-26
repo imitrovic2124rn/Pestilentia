@@ -30,7 +30,7 @@ namespace Pestilentia.Core
             var loader = new SceneLoader(_simulation);
             if (_bootstrap)
             {
-                loader.LoadChamber();
+                loader.Load("MainMenu");
                 return;
             }
             _simulation.Resume();
@@ -51,7 +51,16 @@ namespace Pestilentia.Core
                     return player;
                 }
                 if(TryGetComponent<Procedural.WorldGenerationCoordinator>(out var world))
+                {
+                    bool story=Campaign.Departure.Story!=null && gameObject.scene.name==SceneLoader.World;
+                    if(story)
+                    {
+                        world.UseDefaultSeed=false;world.Seed=Campaign.Departure.Story.Seed;world.ProfileIndex=1;
+                        Evolution.PlayerEvolution.ExpeditionState(Campaign.Departure.Restore?.Biology);
+                    }
                     world.Initialize(panel,Spawn);
+                    if(story) gameObject.AddComponent<Campaign.Voyage>().Begin(world,_simulation,panel);
+                }
                 else if(_player && _spawns.Length>0 && Camera.main) Spawn(_spawns);
             }
 

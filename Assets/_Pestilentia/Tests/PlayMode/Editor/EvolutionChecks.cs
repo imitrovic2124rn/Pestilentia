@@ -133,7 +133,7 @@ namespace Pestilentia.Tests
                         Check(Mathf.Abs(h.Current-84)<.01f,"resistance path");
                         player.Respawn();
                         e.TestBuild(true);
-                        Check(e.State.Owned.Count==7 && e.State.Assimilation==95 && e.Stage==4,"full test build");
+                        Check(e.State.Owned.Count==11 && e.State.Assimilation==100 && e.Stage==4,"full test build");
                         Check(Mathf.Abs(motor.SprintScale* motor.Factors.Speed-1.058f)<.001f && h.Reduction(DamageType.Kinetic)<.2f,"stack");
                         start=Time.timeSinceLevelLoad;
                         step=1;
@@ -218,6 +218,40 @@ namespace Pestilentia.Tests
                         Check(e.Activate(Power.Spores),"discharge");
                         e.SendMessage("LateUpdate");
                         Check(a.Mind.Fear>.8f && guard.Mind.Fear==0,"spore response");
+                        var aim=player.Look.Aim;
+                        guard.transform.position=aim.position+aim.forward*1.48f-(guard.Eye-guard.At);
+                        a.transform.position=position+Vector3.left*4;
+                        Physics.SyncTransforms();
+                        state.Energy=100;
+                        state.Slots[0]=Power.Snare;
+                        Check(e.Activate(Power.Snare) && !e.Activate(Power.Snare),"snare and cooldown");
+                        e.SendMessage("Advance",.18f);
+                        Check(guard.Bound>0 && state.Energy<=85,"snare connects");
+                        e.SendMessage("Advance",.34f);
+                        state.Slots[0]=Power.Strike;
+                        float beforeStrike=guard.Life.Current;
+                        Check(e.Activate(Power.Strike) && guard.Life.Current==beforeStrike,"strike preparation");
+                        e.SendMessage("Advance",.21f);
+                        Check(guard.Life.Current<beforeStrike,"strike damage");
+                        e.SendMessage("Advance",.34f);
+                        state.Slots[0]=Power.Lunge;
+                        var barrier=GameObject.CreatePrimitive(PrimitiveType.Cube);
+                        barrier.transform.position=aim.position+aim.forward*.69f;
+                        barrier.transform.localScale=new Vector3(2,4,.1f);
+                        Physics.SyncTransforms();
+                        beforeStrike=guard.Life.Current;
+                        Check(e.Activate(Power.Lunge),"lunge launch");
+                        motor.Tick(Vector2.zero,false,false,false,.26f);
+                        e.SendMessage("Advance",.26f);
+                        Check(!motor.Dashing && guard.Life.Current==beforeStrike,"lunge blocked");
+                        barrier.SetActive(false);Object.Destroy(barrier);
+                        e.SendMessage("Advance",.5f);
+                        state.Slots[0]=Power.Guard;
+                        float passive=h.Reduction(DamageType.Impact);
+                        Check(e.Activate(Power.Guard) && h.Reduction(DamageType.Impact)>passive && h.Reduction(DamageType.Impact)<1,"temporary guard");
+                        e.SendMessage("Advance",3.1f);
+                        Check(e.GuardTime==0 && h.Reduction(DamageType.Impact)==passive,"guard expiry");
+                        Debug.Log("Combat adaptations passed");
                         float pause=state.Cooldown[1];
                         Time.timeScale=0;
                         e.SendMessage("LateUpdate");
@@ -226,7 +260,7 @@ namespace Pestilentia.Tests
                         h.Apply(new DamageInfo(300,DamageType.Environmental,bypassSuit:true));
                         Check(h.Dead && e.CloudTime==0 && e.EchoTime==0,"death");
                         player.Respawn();
-                        Check(state.Owned.Count==7 && Mathf.Abs(h.Reduction(DamageType.Kinetic)-.15f)<.001f,"respawn once");
+                        Check(state.Owned.Count==11 && Mathf.Abs(h.Reduction(DamageType.Kinetic)-.15f)<.001f,"respawn once");
                         Check(w.Generate(7843,1) && e.State==state,"regeneration");
                         step=2;
                         UnityEngine.SceneManagement.SceneManager.LoadScene("Procedural_World");
@@ -234,7 +268,7 @@ namespace Pestilentia.Tests
                     }
                     if(step==2 && w.gameObject.scene.name=="Procedural_World")
                     {
-                        Check(state.Assimilation==95 && state.Owned.Count==7 && e.EchoTime==0,"session carry");
+                        Check(state.Assimilation==100 && state.Owned.Count==11 && e.EchoTime==0,"session carry");
                         player.Respawn();
                         WorldChecks.Traverse(w,true);
                         e.TestBuild(false);
@@ -266,7 +300,7 @@ namespace Pestilentia.Tests
                         foreach(var sample in e.Profile.Samples) Check(expedition.Analyze(sample.Id),"analyze "+sample.Id);
                         foreach(var mutation in e.Profile.Traits) Check(expedition.Integrate(mutation,e.Profile,true,true),"nonlethal "+mutation.Id+" / "+expedition.Missing(mutation,e.Profile));
                         e.Apply();
-                        Check(expedition.Assimilation==95 && eco.Data.Kills.Sum()==0,"nonlethal high");
+                        Check(expedition.Assimilation==100 && eco.Data.Kills.Sum()==0,"nonlethal high");
                         expedition.Energy=10;
                         var canopy=pop.Foods.First(x=>x.Kind==FoodKind.Elevated);
                         Check(e.CanEat(canopy) && canopy.Prompt(e.User)!=null && !canopy.Use(e.User),"signature access");
@@ -351,7 +385,17 @@ namespace Pestilentia.Tests
             Check(Mathf.Abs(f.Kinetic-.15f)<.001f && Mathf.Abs(f.Jump-1.08f)<.001f && JsonUtility.ToJson(f)==JsonUtility.ToJson(s.Evaluate(p)),"stable composition");
             f.Speed=float.NaN;f.Kinetic=12;f.Bound();
             Check(f.Speed==1 && f.Kinetic<1 && JsonUtility.ToJson(a)==original,"bounds and immutability");
-            Debug.Log("Evolution edit checks passed");
+            for(int mask=0;mask<2048;mask++)
+            {
+                var bio=new Progression();
+                for(int i=0;i<11;i++)if((mask&(1<<i))!=0)bio.Owned.Add((Trait)i);
+                var value=bio.Evaluate(p);
+                bio.Owned.Reverse();
+                Check(JsonUtility.ToJson(value)==JsonUtility.ToJson(bio.Evaluate(p)) &&
+                    value.Speed>0 && value.Speed<=1.65f && value.Sprint<=1.65f && value.Kinetic<1 &&
+                    value.Toxic<1 && value.Biological<1 && value.Corrosive<1 && value.Impact<1 && value.Exposure<1,"trait mask "+mask);
+            }
+            Debug.Log("Evolution edit checks passed including 2048 trait combinations");
         }
     }
 }

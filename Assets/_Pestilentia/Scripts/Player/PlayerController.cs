@@ -18,7 +18,8 @@ namespace Pestilentia.Player
         public float FocusZoom { get; set; }
         private Survival.PlayerSurvival _survival;
         public Evolution.PlayerEvolution Biology {get;private set;}
-        public bool Blocked=>_survival && (_survival.Blocked || Biology && Biology.Open);
+        public Campaign.Voyage CampaignRun { get;internal set; }
+        public bool Blocked=>CampaignRun && CampaignRun.Cinematic || _survival && (_survival.Blocked || Biology && Biology.Open);
         public bool Simulating => isActiveAndEnabled && !Blocked && _focused && _simulation.State==ApplicationState.Playing && Time.timeScale>0;
         public bool GameplayInput => Simulating && !Flying && _captured && (!_panel || !_panel.Visible);
         public bool Flying { get; private set; }
@@ -169,12 +170,16 @@ namespace Pestilentia.Player
         private void OnApplicationFocus(bool focus)
         {
             _focused=focus;
-            if(!focus && Look) Capture(false);
+            if(!focus && Look)
+            {
+                Capture(false);Look.Clear();
+                if(!Application.isBatchMode && CampaignRun && CampaignRun.Live && !Blocked) _simulation.Pause();
+            }
         }
 
         private void Update()
         {
-            if(_simulation==null) return;
+            if(_simulation==null || CampaignRun && CampaignRun.Cinematic) return;
             if(Biology && Biology.InputStep(_cancel.WasPressedThisFrame())) return;
             if(Blocked)
             {
@@ -182,6 +187,10 @@ namespace Pestilentia.Player
                 return;
             }
             bool panel=_panel && _panel.Visible;
+            if(_focused && _cancel.WasPressedThisFrame() && CampaignRun && !CampaignRun.AllowEscape)
+            {
+                CampaignRun.Back();return;
+            }
             if(_focused && _cancel.WasPressedThisFrame())
             {
                 if(_simulation.State==ApplicationState.Playing) _simulation.Pause();

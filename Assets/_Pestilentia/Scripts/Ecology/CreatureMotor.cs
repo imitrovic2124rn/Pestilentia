@@ -54,6 +54,7 @@ namespace Pestilentia.Ecology
                 p=Room.Center+new Vector3(Mathf.Clamp(v.x,-Room.X*.74f,Room.X*.74f),
                     Mathf.Clamp(v.y,1.1f,3.35f),Mathf.Clamp(v.z,-Room.Z*.74f,Room.Z*.74f));
             }
+            if(!force && Path.Count==1 && _destination<0 && (Goal-p).sqrMagnitude<.0025f)return;
             Goal=p;
             Path.Clear();Path.Add(p);_destination=-1;
         }

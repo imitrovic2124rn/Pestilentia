@@ -14,6 +14,7 @@ namespace Pestilentia.Procedural
         private readonly HollowDressing _dressing;
         private readonly RetroView _view;
         private readonly Camera _eye;
+        private readonly float[] _originalCull,_cull;
         private readonly Color _sky,_ambient;
         private readonly MaterialPropertyBlock _block=new();
         private readonly Light[] _lights=new Light[3];
@@ -31,6 +32,7 @@ namespace Pestilentia.Procedural
         private float _localVariation=1;
         private int _landmarks;
         private readonly string[] _tiers={"Performance","Balanced","Atmospheric"};
+        public float Ambience=.8f;
         public EnvironmentTier Tier { get; private set; }
         public Archetype Current=>_zone.Type;
         public int Signature=>_dressing.Signature;
@@ -51,6 +53,8 @@ namespace Pestilentia.Procedural
             _density=profile.Decoration;
             _biome=profile.Biome;
             _eye=world.Player.View;
+            _originalCull=_eye.layerCullDistances;
+            _cull=(float[])_originalCull.Clone();
             _view=_eye.GetComponent<RetroView>();
             _sky=_eye.backgroundColor;
             _ambient=RenderSettings.ambientLight;
@@ -125,6 +129,7 @@ namespace Pestilentia.Procedural
                 _=>_biome.Resonance
             };
             if(!clip) clip=_biome.Resonance;
+            if(!clip) clip=Resources.Load<AudioClip>("Audio/Cave"+(int)_zone.Type);
             if(_beds[_bed].clip!=clip)
             {
                 _bed=1-_bed;
@@ -199,6 +204,10 @@ namespace Pestilentia.Procedural
             _view.RegionalDensity=Mathf.Lerp(_view.RegionalDensity,_fog*_zone.Fog*_localVariation,blend);
             _view.RegionalTint=Color.Lerp(_view.RegionalTint,_zone.Tint,blend);
             _eye.backgroundColor=_view.Settings.Mist*_view.RegionalTint;
+            // Cull only the creature rendering layer beyond the exponential fog.
+            float cutoff=_view.Settings.Fog && _view.Settings.Processing && AppliedFog>.001f?
+                Mathf.Min(_eye.farClipPlane,Mathf.Max(64,Mathf.Ceil(3f/AppliedFog/8)*8)):_originalCull[10];
+            if(_cull[10]!=cutoff){_cull[10]=cutoff;_eye.layerCullDistances=_cull;}
             if(_reduced!=_world.Player.Settings.ReducedMotion) { _reduced=!_reduced; Effects(); }
             if(_particles)
             {
@@ -207,13 +216,13 @@ namespace Pestilentia.Procedural
                 emission.rateOverTime=_zone.Spores*_dust.main.maxParticles/7f;
             }
             for(int i=0;i<2;i++)
-                if(_beds[i].clip) _beds[i].volume=Mathf.MoveTowards(_beds[i].volume,i==_bed?.65f:0,Time.deltaTime*.45f);
+                if(_beds[i].clip) _beds[i].volume=Mathf.MoveTowards(_beds[i].volume,i==_bed?.65f*Ambience:0,Time.deltaTime*.45f);
         }
         internal void Dispose()
         {
             _world.Regions.Entered-=Enter;
             if(_view) { _view.RegionalDensity=1; _view.RegionalTint=Color.white; }
-            if(_eye) _eye.backgroundColor=_sky;
+            if(_eye){_eye.backgroundColor=_sky;_eye.layerCullDistances=_originalCull;}
             RenderSettings.ambientLight=_ambient;
         }
         internal void Controls()

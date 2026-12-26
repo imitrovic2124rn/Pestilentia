@@ -45,7 +45,7 @@ namespace Pestilentia.Evolution
                     for(int i=0;i<3;i++)
                     {
                         var v=new Vector3(-.069f+.028f*i,.023f*i,-.092f+.04f*i);
-                        if(k==0)
+                        if(k==0 || k==7)
                         {
                             var a=v+new Vector3(-.009f,.05f,.003f);
                             var b=a+new Vector3(.028f,.03f,.028f);
@@ -103,13 +103,26 @@ namespace Pestilentia.Evolution
         public void Show()
         {
             var p=_e.Pilot;
-            bool show=!p.Blocked && !p.Flying;
+            bool show=(!p.Blocked || p.CampaignRun && p.CampaignRun.ShowHands) && !p.Flying;
             bool scan=show && _e.Scanning;
             _hand.gameObject.SetActive(scan || show && _e.Visuals && (_e.State.Owned.Count>0 || _e.Stage>0));
             _scanner.gameObject.SetActive(scan);
             float h=.37f*Mathf.Tan(p.View.fieldOfView*Mathf.Deg2Rad*.5f);
             float lift=p.Settings.ReducedMotion?0:Mathf.Sin(Time.time*2)*.002f;
+            float pulse=_e.EchoTime>0?Mathf.Sin(Time.time*8):_e.CloudTime>0?1:0;
+            float roll=scan || p.Settings.ReducedMotion?0:pulse*5+_e.Stage*1.4f;
+            _hand.localRotation=Quaternion.Euler(0,0,roll);
             _hand.localPosition=new Vector3(-h*Mathf.Min(1.25f,p.View.aspect*.71f),-h*(scan?.75f:.82f)+lift,.37f);
+            float reach=Mathf.SmoothStep(0,1,_e.Extension);
+            _hand.localPosition=Vector3.Lerp(_hand.localPosition,new Vector3(-.047f,-.064f,.52f),reach);
+            _hand.localRotation*=Quaternion.Euler(-23*reach,17*reach,-53*reach);
+            if(_e.GuardTime>0 && !scan && !_e.Attacking)
+            {
+                _hand.localPosition=new Vector3(-.115f,-.084f,.29f);
+                _hand.localRotation=Quaternion.Euler(-39,21,52);
+                _hand.localScale=new Vector3(1.32f,1.42f,1.14f);
+            }
+            else _hand.localScale=Vector3.one;
             _scanner.localPosition=_hand.localPosition+new Vector3(.022f,.037f,0);
             _cloud.gameObject.SetActive(_e.CloudTime>0);
             if(_e.CloudTime>0)
