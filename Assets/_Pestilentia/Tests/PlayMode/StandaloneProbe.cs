@@ -15,7 +15,7 @@ namespace Pestilentia.Tests
         private Vector3 _spawn;
         private Keyboard _keyboard;
         private Mouse _mouse;
-        private int _ammo;
+        private int _ammo,_reserve;
         private void Capture(string label)
         {
             var target=Camera.main.GetComponent<Rendering.RetroView>().Target;
@@ -75,7 +75,35 @@ namespace Pestilentia.Tests
                 RenderTexture.active=previous;Destroy(copy);
             }
         }
-        private int _hold;
+        private int _hold,_layout,_unsupported;
+        private float _resizeAt;
+        private readonly Vector2Int[] _windows={new(1280,720),new(1920,1080),new(2560,1440),new(3440,1440),new(1024,640)};
+        private void Layout(FlightDeck deck)
+        {
+            if(_layout>=45)
+            {
+                Debug.Log(_unsupported==0?"PROBE LAYOUT PASS":"PROBE LAYOUT unavailable sizes "+_unsupported);
+                Application.Quit(_unsupported==0?0:2);return;
+            }
+            var size=_windows[_layout/9];
+            int preset=_layout%3,tab=_layout/3%3;
+            if(_layout%9==0 && _resizeAt==0)
+            {
+                Screen.SetResolution(size.x,size.y,false);
+                _resizeAt=Time.realtimeSinceStartup+1;
+            }
+            if(Time.realtimeSinceStartup<_resizeAt)return;
+            if(Screen.width!=size.x || Screen.height!=size.y)
+            {
+                Debug.LogWarning($"Requested {size.x}x{size.y}, window is {Screen.width}x{Screen.height}");
+                _unsupported++;_layout+=9;_resizeAt=0;return;
+            }
+            if(_hold==0)deck.PreviewSettings(tab,preset);
+            if(!ScreenReady($"Settings-{_layout}-{Screen.width}x{Screen.height}"))return;
+            Check(Camera.main.GetComponent<Rendering.RetroView>().Target.height==720-180*preset,"height "+preset);
+            Check(Screen.width==size.x && Screen.height==size.y,"actual display "+Screen.width+"x"+Screen.height);
+            _layout++;_resizeAt=0;
+        }
         private bool ScreenReady(string name)
         {
             if(Application.isBatchMode)return true;
@@ -123,7 +151,9 @@ namespace Pestilentia.Tests
             {
                 var deck=FindAnyObjectByType<FlightDeck>();
                 if(!deck || Time.timeSinceLevelLoad<.7f)return;
-                Check(!Debug.isDebugBuild && Application.version=="0.2.0-alpha","non-development configuration");
+                if(!Application.isBatchMode && System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-layout18")>=0)
+                {if(elapsed>5)Layout(deck);return;}
+                Check(!Debug.isDebugBuild && Application.version=="0.6.0-beta.3","non-development configuration");
                 Check(Resources.LoadAll<AudioClip>("Audio").Length==77,"77 imported clips");
                 if(!ScreenReady("Menu"))return;
                 Capture("Menu");
@@ -133,7 +163,7 @@ namespace Pestilentia.Tests
                     deck.SendMessage("Continue",false);
                     _step=2;Advance();return;
                 }
-                PlayerPrefs.SetString("flight.settings",JsonUtility.ToJson(new FlightOptions{Detail=0,Fov=81,Flash=true}));
+                PlayerPrefs.SetString("flight.settings",JsonUtility.ToJson(new FlightOptions{Detail=0,Fov=81,Flash=true,DisplayVersion=1,Preset=2}));
                 PlayerPrefs.Save();
                 deck.Play(7843);Advance();return;
             }
@@ -167,8 +197,9 @@ namespace Pestilentia.Tests
             if(_step==3)
             {
                 if(elapsed<3.2f)return;
-                Check(v.World.Seed==7843 && v.Sites.Count==7 && v.World.Residents.All.Count>0 && v.World.Residents.Eco.Clock.Steps>0,"generated campaign, seven stations, living clock");
+                Check(v.World.Seed==7843 && v.Sites.Count==12 && v.World.Residents.All.Count>0 && v.World.Residents.Eco.Clock.Steps>0,"generated campaign, twelve stations, living clock");
                 Check(!FindAnyObjectByType<Debugging.DevelopmentPanel>() && p.Settings.Fov==81 && (int)v.World.Environment.Tier==0,"settings applied and no debug panel");
+                Check(p.View.GetComponent<Rendering.RetroView>().Target.height==720,"720p persisted");
                 if(_resume)
                 {
                     Check(Departure.Slot.Read(out var saved,out _) && gun.Loaded==saved.Clips[0] &&
@@ -210,7 +241,14 @@ namespace Pestilentia.Tests
             }
             if(_step==6 && elapsed>.8f)
             {
-                Check(v.Save(),"manual checkpoint");
+                bool savedNow=v.Save();
+                if(!savedNow)
+                {
+                    if(elapsed<5)return;
+                    var point=p.transform.position;
+                    throw new System.Exception($"Checkpoint blocked at {point}, grounded {p.Motor.Grounded}, clearance {Checkpoint.Safe(p,point)}, blocked {v.Body.Blocked}, unsafe dart {v.World.Residents.Eco.Volley.Threatens(point)}");
+                }
+                Check(savedNow,"manual checkpoint");
                 v.Body.Weapons.Select(1);Advance();return;
             }
             if(_step==7 && elapsed>1)
@@ -222,6 +260,31 @@ namespace Pestilentia.Tests
             if(_step==8 && elapsed>1)
             {
                 Check(v.Body.Weapons.Slot==1 && v.Body.Weapons.Current.Definition.Id=="S4","Rupture equipped");Capture("Rupture");
+                // Grant the case only in the isolated probe after checkpoint validation.
+                v.Story.Completed.Add("kit");
+                _ammo=gun.Loaded;_reserve=gun.Reserve;
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.V));
+                _step=10;Advance();return;
+            }
+            if(_step==11 && elapsed>.12f)
+            {
+                Check(p.Biology.Scanning,"draw started");
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.R));
+                InputSystem.QueueStateEvent(_mouse,new MouseState().WithButton(MouseButton.Left));
+                Advance();return;
+            }
+            if(_step==12 && elapsed>.7f)
+            {
+                Check(p.Biology.ScannerReady && gun.Loaded==_ammo,"scanner ready and fire blocked");
+                Capture("VF4");
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState(Key.V));
+                Advance();return;
+            }
+            if(_step==13 && elapsed>.7f)
+            {
+                Check(!p.Biology.Scanning && gun.Loaded==_ammo && gun.Reserve==_reserve && v.Body.Weapons.Slot==1,"held fire blocked on restore");
+                InputSystem.QueueStateEvent(_mouse,new MouseState());
+                InputSystem.QueueStateEvent(_keyboard,new KeyboardState());
                 _step=9;Advance();v.Home();
             }
         }

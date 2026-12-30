@@ -20,8 +20,10 @@ namespace Pestilentia.Debugging
         private PlayerController _player;
         public void Bind(PlayerController player) => _player=player;
         private Vector2 _scroll;
-        private readonly string[] _sizes = { "540", "360", "270", "180" };
-        private readonly int[] _heights = { 540,360,270,180 };
+        private int _window;
+        private readonly Vector2Int[] _testSizes={new(1280,720),new(1920,1080),new(2560,1440),new(3440,1440),new(1024,640)};
+        private readonly string[] _sizes = { "720p", "540p", "360p" };
+        private readonly int[] _heights = { 720,540,360 };
         private Vector3 _position;
         private Quaternion _rotation;
         private bool _overview, _visible, _cursorVisible;
@@ -123,21 +125,14 @@ namespace Pestilentia.Debugging
             var pop=_world?_world.Residents:null;
             _sample=$"Frame {Time.unscaledDeltaTime*1000:F2} ms   Managed {System.GC.GetTotalMemory(false)/1048576} MiB\n"+
                 $"GC bytes {(_alloc.Valid?_alloc.LastValue.ToString():"n/a")}   Draws {(_draws.Valid?_draws.LastValue.ToString():"n/a")}";
-            if(pop!=null)_sample+=$"\nSeed {_world.Seed}   {_world.Profiles[_world.ProfileIndex].name}\n{_world.EcologyPreset}   {_world.Environment.Tier}   {_view.Settings.Resolution}\n"+
+            if(pop!=null)_sample+=$"\nSeed {_world.Seed}   {_world.Profiles[_world.ProfileIndex].name}\n{_world.EcologyPreset}   {_world.Environment.Tier}   {(int)_view.Settings.Resolution}p\n"+
                 $"Residents {pop.All.Count}   AI {pop.Milliseconds:F3} ms\nEco tick {pop.Eco.TickMs:F3} ms   Motor {pop.Eco.MovementMs:F3} ms\n"+
                 $"Generation {_world.DurationMs:F1} ms   Dust {_world.Environment.ParticleCount}";
             _elapsed = 0;
             _frames = 0;
         }
 
-        private static float Slider(string label,float value,float min,float max)
-        {
-            GUILayout.BeginHorizontal();
-            GUILayout.Label($"{label}  {value:0.###}",GUILayout.Width(142));
-            float result = GUILayout.HorizontalSlider(value,min,max);
-            GUILayout.EndHorizontal();
-            return result;
-        }
+        private static float Slider(string label,float value,float min,float max)=>Pestilentia.Campaign.FieldUI.Row(label,value,min,max);
 
         private void MovementControls()
         {
@@ -181,7 +176,13 @@ namespace Pestilentia.Debugging
             p.Pixelation = GUILayout.Toggle(p.Pixelation,"Pixelation");
             p.IntegerScale = GUILayout.Toggle(p.IntegerScale,"Integer scale");
             GUILayout.EndHorizontal();
-            int choice = GUILayout.Toolbar(Array.IndexOf(_heights,(int)p.Resolution),_sizes);
+            int choice = Pestilentia.Campaign.FieldUI.Segments(Array.IndexOf(_heights,(int)p.Resolution),_sizes);
+            GUILayout.Label("Slider row 31   Thumb 10 × 16   Track 4");
+            if(GUILayout.Button("Window test   /   "+_testSizes[_window]))
+            {
+                var size=_testSizes[_window];Screen.SetResolution(size.x,size.y,false);
+                _window=(_window+1)%_testSizes.Length;
+            }
             if (choice >= 0) p.Resolution = (ResolutionPreset)_heights[choice];
             p.LimitedPalette = GUILayout.Toggle(p.LimitedPalette,"Four-color palette");
             if (!p.LimitedPalette)
@@ -239,8 +240,7 @@ namespace Pestilentia.Debugging
             else if (GUILayout.Button("Pause")) _simulation.Pause();
             if ((!_player || !_player.CampaignRun) && GUILayout.Button("Reload   F5")) _loader.LoadChamber();
             GUILayout.EndHorizontal();
-            GUILayout.Label($"Simulation speed   {_simulation.Speed:F2}x", _readout);
-            _simulation.SetSpeed(GUILayout.HorizontalSlider(_simulation.Speed, .1f, 2f));
+            _simulation.SetSpeed(Pestilentia.Campaign.FieldUI.Row("Sim speed",_simulation.Speed, .1f, 2f));
             if (GUILayout.Button("Reset speed to 1x")) _simulation.SetSpeed(1);
             GUILayout.Label("F6   /   Switch observation view", _readout);
             if((SceneManager.GetActiveScene().name==SceneLoader.Chamber || SceneManager.GetActiveScene().name=="Evolution_Lab" || SceneManager.GetActiveScene().name=="Ecology_Sandbox" || SceneManager.GetActiveScene().name=="Ecosystem_Lab") && GUILayout.Button("Explore Spore Hollows"))

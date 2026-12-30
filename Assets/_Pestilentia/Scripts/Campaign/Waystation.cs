@@ -31,6 +31,7 @@ namespace Pestilentia.Campaign
             Bind(box.gameObject,"blackbox");Bind(gate.gameObject,"uplink");
             void Build(string id,int room,float side,float z)
             {
+                if(v.Plan.Route!=null && v.Plan.Route.Sites.TryGetValue(id,out int site))room=site;
                 var p=g.Nodes[room].Center+new Vector3(side,0,z);
                 var m=new StoneMesh(.00000001f);
                 var y=Vector3.up;
@@ -63,6 +64,18 @@ namespace Pestilentia.Campaign
                     m.Box(y*.92f,new(.64f,.36f,.56f),Rust);
                     m.Box(y*.98f,new(.66f,.065f,.58f),Signal);
                     for(int i=-1;i<=1;i++)m.Box(new(i*.15f,1.13f,0),new(.09f,.06f,.34f),i==1?Glow:Metal);
+                    if(id=="cell" || id=="bus" || id=="vent")
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        var v=Vector3.right*i*.23f;
+                        m.Segment(v+y*.29f,v+y*1.32f,.114f,.11f,id=="cell"?Signal:id=="bus"?Metal:Glow,7);
+                        m.Segment(v+y*1.32f,v+y*1.42f,.13f,.135f,Dark,7);
+                    }
+                    if(id=="bearing" || id=="listen")
+                    {
+                        m.Segment(y,y*2,.056f,.035f,Metal);
+                        for(int i=-3;i<=3;i++)m.Box(y*(1.58f+.045f*i*i)+Vector3.right*i*.15f,new(.15f,.11f,.46f),i==0?Glow:Rust,i*14);
+                    }
                     if(id=="relay")
                     {
                         m.Segment(y,y*3,.06f,.04f,Metal);
@@ -74,10 +87,28 @@ namespace Pestilentia.Campaign
                         for(int i=1;i<6;i++)m.Box(new(.16f*i,.08f,.12f*i),new(.18f,.16f,.65f),Metal,i*17,i*29);
                     }
                 }
+                if(id=="nexus" && !g.Legacy)
+                {
+                    for(int j=0;j<8;j++)
+                    {
+                        var ray=Quaternion.Euler(0,j*45,0)*Vector3.forward;
+                        HollowForms.Tube(m,y*1.3f,ray*4+y*5,y*7+ray*.42f,.19f,.075f,Vein,10);
+                        HollowForms.Tube(m,y*2,ray*3.48f+y*5,y*6.8f,.046f,.032f,Glow,8);
+                    }
+                }
                 var o=m.Bake(root,id,b,false,w.Root.Owned).gameObject;
                 o.transform.position=p;o.layer=12;
                 var collider=o.AddComponent<BoxCollider>();collider.center=y*.7f;collider.size=new(.5f,1.4f,.5f);
+                if(living && !g.Legacy){collider.center=y*(id=="nexus"?2.55f:1.1f);collider.size=new(.88f,collider.center.y*2,.88f);}
                 Bind(o,id);
+            }
+            if(!g.Legacy)
+            {
+                Build("cell",2,-1.15f,1.1f);
+                Build("vent",2,1.15f,-1.1f);
+                Build("bearing",3,1.15f,1.1f);
+                Build("listen",5,1.15f,-1.1f);
+                Build("bus",6,-1.15f,1.1f);
             }
             Build("kit",0,-.95f,-2.45f);
             Build("assay",4,1.12f,1.12f);
@@ -93,7 +124,7 @@ namespace Pestilentia.Campaign
             foreach(var pair in result)
             {
                 var t=pair.Value;
-                var origin=g.Nodes[pair.Key switch{"assay"=>4,"coil"=>5,"relay"=>6,"nexus" or "uplink"=>7,_=>0}].Center;
+                var origin=g.Nodes[v.Plan.Route!=null && v.Plan.Route.Sites.TryGetValue(pair.Key,out int at)?at:pair.Key switch{"cell" or "vent"=>2,"bearing"=>3,"listen"=>5,"bus"=>6,"assay"=>4,"coil"=>5,"relay"=>6,"nexus" or "uplink"=>7,_=>0}].Center;
                 if(pair.Key=="blackbox") origin+=Vector3.back*1.7f;
                 if(pair.Key=="kit") origin+=Vector3.back*2.45f;
                 if(pair.Key=="uplink") origin+=Vector3.forward*2.6f;

@@ -1,5 +1,21 @@
 # PESTILENTIA | Development roadmap
 
+## Phase 18 | Validation pending
+
+Review [campaign branching, field threats and settings](PHASE_18.md). The Windows candidate has passed isolated engine, campaign and restart tests. Finish hands-on pacing, combat and UI review before promotion. Keep Beta 2 available until the candidate passes.
+
+## Phase 17 | Beta 2 playtest
+
+Review [the deeper route](PHASE_17.md), chart, environmental gates, observation alternatives, restored equipment and compatibility branch. Human pacing, physical input, first-run guidance and hardware performance remain open. Stop at this phase.
+
+## Phase 16 | Beta 1 review
+
+Validate tracking, line of sight, equipment recovery, research, organic surfaces, landmarks, grade and ecology across seeds. Review the [acceptance record](PHASE_16.md). Human handling, long-session performance and unaided expeditions remain open. Hold further phases.
+
+## Phase 15 | Creatures, combat and procedural worlds
+
+Prior baseline. Validate fresh and repeatable worlds, the physical rack, habitat-driven exposure, nine resident roles, localized injury, discovery-led inspection, campaign restoration and population bounds. See [Phase 15 evidence](PHASE_15.md). Human review of legibility, ecology balance and the complete expedition remains open.
+
 The phase order and focus are confirmed. Deliverables and acceptance tests below form a proposed plan for review at each phase. Phase 01 is complete. Phase 13 has produced a Windows Alpha candidate. See the acceptance evidence and open gates below. Carry one small playable slice forward through the plan. Keep additional regions and weapon families outside this schedule pending approval.
 
 At each handoff, retain a reproducible fixture, record the environment and results, rerun affected earlier checks and report remaining failures. Use stand-ins to test a phase before its dependencies mature. Replace them with integrated checks as systems arrive.

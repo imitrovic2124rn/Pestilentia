@@ -9,12 +9,12 @@ namespace Pestilentia.Editor
 {
     public static class AlphaBuild
     {
-        public const string Version="0.2.0-alpha";
+        public const string Version="0.6.0-beta.3";
 
-        [MenuItem("Pestilentia/Alpha/Windows player")]
+        [MenuItem("Pestilentia/Beta/Windows player")]
         public static void Player()=>Build(false);
 
-        [MenuItem("Pestilentia/Alpha/Windows development")]
+        [MenuItem("Pestilentia/Beta/Windows development")]
         public static void Development()=>Build(true);
 
         public static void Both(){Player();Development();}
@@ -33,12 +33,12 @@ namespace Pestilentia.Editor
                 PlayerSettings.companyName="Pestilentia Project";
                 PlayerSettings.productName="PESTILENTIA";
                 PlayerSettings.bundleVersion=Version;
-                string folder=Path.Combine("Builds","Phase14",development?"Development":"Player");
+                string folder=Path.Combine("Builds","Phase18",development?"Development":"Player");
                 Directory.CreateDirectory(folder);
                 var report=BuildPipeline.BuildPlayer(scenes,Path.Combine(folder,"PESTILENTIA.exe"),
                     BuildTarget.StandaloneWindows64,development?BuildOptions.Development:BuildOptions.None);
-                if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Alpha build failed");
-                Debug.Log($"ALPHA {folder} {Version} scenes {scenes.Length} bytes {report.summary.totalSize} warnings {report.summary.totalWarnings} errors {report.summary.totalErrors}");
+                if(report.summary.result!=BuildResult.Succeeded)throw new Exception("Beta build failed");
+                Debug.Log($"BETA {folder} {Version} scenes {scenes.Length} bytes {report.summary.totalSize} warnings {report.summary.totalWarnings} errors {report.summary.totalErrors}");
             }
             finally
             {

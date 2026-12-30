@@ -15,6 +15,18 @@ namespace Pestilentia.Campaign
         private Sequence _film;
         private Soundscape _sound;
         private string _seed="",_message;
+        private bool _custom;
+        public static int FreshSeed()
+        {
+            int seed;
+            do seed=System.BitConverter.ToInt32(System.Guid.NewGuid().ToByteArray(),0);
+            while(seed==PlayerPrefs.GetInt("flight.previousSeed",0));
+            return seed;
+        }
+        internal int Randomize()
+        {
+            int fresh=FreshSeed();_custom=false;_seed=fresh.ToString();_message="";return fresh;
+        }
         private int _page,_confirmedSeed;
         private bool _watch=true,_replay,_waiting,_canLoad,_backup;
         public float Timecode=>_film?.Timecode??-1;
@@ -25,9 +37,10 @@ namespace Pestilentia.Campaign
             _plan=Expedition.Load();_options=FlightOptions.Load();_options.Apply(_camera);
             _sound=gameObject.AddComponent<Soundscape>();_sound.Init(_options);
             Departure.Preview=false;
-            _canLoad=Departure.Slot.Read(out _,out var reason);
+            _canLoad=Departure.Slot.Read(out var current,out var reason);
             _backup=Departure.Slot.Read(out _,out _,true);
-            _message=!_canLoad && Departure.Slot.Exists?reason:"";
+            _message=!_canLoad && Departure.Slot.Exists?reason:
+                _canLoad && current.Generation==2?"Continue keeps the Beta 1 route. New Expedition opens the deeper route.":"";
             MenuScene();
             Debug.Log("Expedition menu ready");
             if(Replay){Replay=false;Play(0,true);}
@@ -91,6 +104,12 @@ namespace Pestilentia.Campaign
             GUI.Label(new Rect(rect.x+30,rect.y,305,42),label,style);
             return GUI.Button(rect,GUIContent.none,GUIStyle.none);
         }
+#if PESTILENTIA_PLAYER_TEST && !UNITY_EDITOR
+        internal void PreviewSettings(int tab,int preset)
+        {
+            _options.Preview(tab,preset);_options.Apply(_camera);_page=2;
+        }
+#endif
         private void OnGUI()
         {
             FieldUI.Apply();
@@ -119,7 +138,7 @@ namespace Pestilentia.Campaign
             switch(_page)
             {
                 case 0:
-                    if(Link(0,"NEW EXPEDITION")) _page=1;
+                    if(Link(0,"NEW EXPEDITION")){Randomize();_page=1;}
                     GUI.enabled=_canLoad || _backup;
                     if(Link(1,"CONTINUE")){if(_backup)_page=5;else Continue(false);}
                     GUI.enabled=true;
@@ -139,13 +158,19 @@ namespace Pestilentia.Campaign
                     break;
                 case 1:
                     if(ConsoleUI.Button("Replay opening")) Play(0,true);
-                    GUILayout.Label("World seed    /    Leave blank to randomize");
-                    _seed=GUILayout.TextField(_seed,11,GUILayout.Height(32));
+                    GUILayout.BeginHorizontal();
+                    if(GUILayout.Button("Random seed"))Randomize();
+                    if(GUILayout.Button("Custom seed"))_custom=true;
+                    if(PlayerPrefs.HasKey("flight.previousSeed") && GUILayout.Button("Replay last world"))
+                    {_custom=true;_seed=PlayerPrefs.GetInt("flight.previousSeed").ToString();}
+                    GUILayout.EndHorizontal();
+                    if(_custom)_seed=GUILayout.TextField(_seed,11,GUILayout.Height(30));
+                    else GUILayout.Label("RANDOM WORLD     /     "+_seed);
+                    if(GUILayout.Button("Copy seed"))GUIUtility.systemCopyBuffer=_seed;
                     if(ConsoleUI.Button("Opening cinematic     /     "+(_watch?"ON":"OFF"))) _watch=!_watch;
                     if(ConsoleUI.Button("Begin expedition"))
                     {
-                        if(string.IsNullOrWhiteSpace(_seed)) _confirmedSeed=Random.Range(1,int.MaxValue);
-                        else if(!int.TryParse(_seed,out _confirmedSeed)){_message="Enter an integer seed.";break;}
+                        if(!int.TryParse(_seed,out _confirmedSeed)){_message="Enter an integer seed.";break;}
                         if(Departure.Slot.Exists) _page=4;else StartRun();
                     }
                     break;

@@ -21,7 +21,28 @@ namespace Pestilentia.Evolution
         public FieldResearch Science {get;private set;}
         public Factors Stats {get;private set;}
         public bool Open {get;private set;}
-        public bool Scanning {get;private set;}
+        private bool _requested;
+        public float Travel {get;private set;}
+        public bool Scanning=>_requested || Travel>0;
+        public bool ScannerReady=>_requested && Travel>=1;
+        public float Lowering=>Mathf.SmoothStep(0,1,Travel/.35f);
+        public string InstrumentState=>!Scanning?"Holstered":!_requested?"Stowing":!ScannerReady?"Drawing":Science.Status;
+        internal void CancelScanner()
+        {
+            Travel=0;_requested=false;Science?.Reset();
+        }
+        internal void ToggleScanner()
+        {
+            if(!_requested && (Attacking || Pilot.Motor.Dashing || !User.Weapons.CanSurvey))return;
+            _requested=!_requested;
+            if(!_requested)Science.Reset();
+        }
+        internal void EquipmentStep(float dt)
+        {
+            if(!Scanning)return;
+            float duration=_requested?Profile.DrawSeconds:Profile.StowSeconds;
+            Travel=Mathf.MoveTowards(Travel,_requested?1:0,dt/Mathf.Max(.12f,duration));
+        }
         public float Noise=>Stats.Noise*(Pilot.Motor.IsSprinting && State.Has(Trait.Muscle)?1.25f:1);
         public int Total {get{int n=0;foreach(int i in State.Stock)n+=i;return n;}}
         public int Stage=>Profile.Stage(State.Assimilation);
@@ -38,7 +59,7 @@ namespace Pestilentia.Evolution
         internal void Init(PlayerController pilot,PlayerSurvival user,InputActionMap map,DevelopmentPanel panel)
         {
             Pilot=pilot;User=user;_panel=panel;_input=map;
-            Profile=Resources.Load<EvolutionProfile>("Evolution/FieldKit");
+            Profile=Instantiate(Resources.Load<EvolutionProfile>("Evolution/FieldKit"));
             _session??=new Progression{Energy=Profile.Capacity};
             Science=new FieldResearch(this);
             _rig=new EvolutionRig(this);
@@ -51,11 +72,11 @@ namespace Pestilentia.Evolution
         {
             if(_panel) _panel.DrawSections-=Developer;
             if(User && User.Vitals) User.Vitals.Received-=Hit;
-            _rig?.Dispose();
+            EndArchive();_rig?.Dispose();if(Profile)Destroy(Profile);
         }
         internal void Rebind()
         {
-            Open=Scanning=_confirm=false;_change=null;
+            EndArchive();CancelScanner();Open=_confirm=false;_change=null;
             Science.Reset();
             CancelEffects();
             Apply();
@@ -98,9 +119,13 @@ namespace Pestilentia.Evolution
             var d=Sample(f);
             return (State.Stock[(int)d.Id]<d.Limit?"[E] "+d.Title:"Full / "+d.Title)+(CanEat(f)?"   [F] Absorb":"");
         }
+        internal void OpenAnalysis()
+        {
+            Open=true;CancelScanner();Pilot.Modal(true);
+        }
         private void Close()
         {
-            Open=_confirm=false;
+            EndArchive();Open=_confirm=false;
             if(!User.Blocked)
             {
                 Pilot.Modal(false);
@@ -118,31 +143,40 @@ namespace Pestilentia.Evolution
             }
             if(!Pilot.GameplayInput)
             {
-                Scanning=false;Science.Reset();return false;
+                if(Pilot.Flying || User.Vitals.Dead || User.Blocked && Time.timeScale>0)CancelScanner();return false;
             }
             if(b)
             {
-                Open=true;Scanning=false;Science.Reset();Pilot.Modal(true);return true;
+                OpenAnalysis();return true;
             }
             if(_input["Scanner"].WasPressedThisFrame())
             {
                 if(Pilot.CampaignRun && !Pilot.CampaignRun.Story.Completed.Contains("kit")) User.Notify("Retrieve the VF-4 from its field case");
-                else Scanning=!Scanning;
+                else ToggleScanner();
             }
-            if(!Scanning) Science.Reset();
+            if(Scanning)
+            {
+                if(_input["CycleWeapon"].ReadValue<float>()!=0 || _input["Weapon1"].WasPressedThisFrame() ||
+                    _input["Weapon2"].WasPressedThisFrame() || _input["Weapon3"].WasPressedThisFrame())
+                {_requested=false;Science.Reset();}
+                EquipmentStep(Time.deltaTime);
+                return false;
+            }
             for(int i=0;i<2;i++) if(_input[i==0?"Adaptation1":"Adaptation2"].WasPressedThisFrame()) Activate(State.Slots[i]);
             return false;
         }
         private void LateUpdate()
         {
+            _specimen?.Tick();
             if(!Pilot) return;
-            if(User.Vitals.Dead || Pilot.Flying){CancelEffects();Scanning=false;}
+            if(_panel && _panel.Visible && _scanTools && !Pilot.Blocked)EquipmentStep(Time.deltaTime);
+            if(User.Vitals.Dead || Pilot.Flying){CancelEffects();CancelScanner();}
             if(Pilot.Blocked && Pilot.Motor.Dashing) Pilot.Motor.StopDash();
             if(!User.Vitals.Dead && !Pilot.Flying && Pilot.enabled && (Pilot.Simulating || Open || User.Blocked) && Time.timeScale>0)
             {
                 var eye=Pilot.View.transform;
                 var ray=new Ray(eye.position,eye.forward);
-                if(Scanning && Pilot.GameplayInput) Science.Advance(ray,Time.deltaTime);
+                if(ScannerReady && Pilot.GameplayInput) Science.Advance(ray,Time.deltaTime);
                 if(Pilot.GameplayInput && _input["Metabolize"].WasPressedThisFrame()) Eat(Contact(ray,2.5f) as Meal);
                 Advance(Time.deltaTime);
             }

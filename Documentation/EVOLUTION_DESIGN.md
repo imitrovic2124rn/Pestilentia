@@ -1,5 +1,17 @@
 # PESTILENTIA | Field biology
 
+## Beta 2 | Ten integrations
+
+Carapace Guard is retired. The active power list ends at Vascular Snare. Chitin Integration remains passive. The retired definition was analysis-only with an empty sample cost, so no stock is added during [save migration](SAVE_SYSTEM.md). No replacement has been added. Historical entries refer to earlier builds.
+
+## Beta 1 | VF-4
+
+A living lock uses two cones and one transient progress bar. Losing sight blocks accumulation immediately. Recording a new behavior creates an observation. Repeated readings do not duplicate it. Tissue examination and analysis remain separate. See [instrument controls and implementation](SCANNER_ARCHITECTURE.md).
+
+## Phase 15 | Xenobiology archive
+
+Hold the scanner on a living organism until it records behavior. B opens Biological Analysis. Choose Xenobiology, then select a surveyed species. Drag to turn the model or use the rotation and zoom sliders. Reset restores framing. Analysis of the corresponding tissue family adds notes, a display pose, selectable anatomical highlights and relevant known adaptation recipes. Relations name only other observed species. Reused tissue research can unlock anatomy as soon as a related species is observed. No kill counter or separate unlock currency is required. The live world continues while the analysis panel captures player controls.
+
 Phase 11 implements one field expedition in the Spore Hollows. The scientist can reach the fissure without accepting an implant. No discovery chooses an ending. Why this tissue can integrate remains unresolved.
 
 ## First observation

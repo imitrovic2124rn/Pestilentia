@@ -1,5 +1,23 @@
 # PESTILENTIA | Technical architecture
 
+## Phase 18 | Campaign and ecology
+
+RoutePlan derives a dependency graph from a signed seed and stable variant code. Journey keeps completion order and tracking. Voyage checks generated sources against a disposable Progression. EcologicalEncounterDirector chooses initial habitat candidates. Population and Ecosystem still own life cycles and the simulation clock. See [the handoff](PHASE_18.md).
+
+## Phase 17 | Local Beta 2
+
+SpatialLayout and LevelGraph generate versioned terrain. WorldGenerationProfile provides passage weights, repeat penalty, descent and species preferences. Expedition expands the objective table only for the new layout. Voyage owns gates, tuning and projected map controls. Journey persists discoveries and milestones. FieldResearch supplies confirmed observations. See [terrain](WORLD_DEPTH_ARCHITECTURE.md), [chart](NAVIGATION_MAP_DESIGN.md) and [saves](SAVE_SYSTEM.md).
+
+## Phase 16 | Beta
+
+[Scanner ownership and animation](SCANNER_ARCHITECTURE.md) and [terrain rendering](ENVIRONMENT_OVERHAUL.md) describe the runtime changes. LevelGraph version 2 drives both the walkable strip and actor routing. PlayerEvolution owns a private profile clone. World instances own weathered materials and sky resources. AlphaBuild.Player remains the batch entry point for the three-scene beta. ProbeBuild alone sets PESTILENTIA_PLAYER_TEST.
+
+## Phase 15 | Resident model and ownership
+
+FlightDeck holds the confirmed seed across the film. Departure uses the saved journey on restore. EquipmentRack instances select world depth through a renderer property. The inspection lens isolates layer 31. RetroView excludes layer 30 used by Specimen. Each specimen owns its camera, private render target and uncached meshes. Cached meshes and pigment textures belong to Population. Closing the archive or replacing the player releases its preview.
+
+CreatureRig builds both the live and study models. Only live actors bind [anatomical targets](CREATURE_ANATOMY.md). CanopyRoute handles a reversible local climb. HuntCircle reads nearby living peers. FoodCycle debits the existing resource ledger. WorldGenerationCoordinator continues to own the simulation lifecycle and development controls.
+
 ## Confirmed constraints
 
 Target Unity, URP, C# and Windows PC. Favor small reusable components, independently testable rules, explicit responsibilities and data-driven tuning. Use ScriptableObjects where useful. Preserve earlier behavior and avoid monolithic managers, excessive singletons, speculative optimization and unnecessary dependencies. See the [baseline](PROJECT_CONTEXT.md).

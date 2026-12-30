@@ -1,5 +1,21 @@
 # PESTILENTIA | Game design
 
+## Phase 18 | Parallel fieldwork
+
+Study, salvage and navigation can overlap after the crash. A rhythm can release the manifold while a cell is still missing. The aerial ultimately requires power. The player chooses whether to integrate, extract or stay. See [route conditions and threats](PHASE_18.md).
+
+## Phase 17 | Expedition
+
+The ten-chapter campaign uses the scanner to investigate both food and advanced structures. Recovered equipment, a manual frequency match and an organic rhythm control access to deeper terrain. Optional shelf and branch discoveries reward exploration. Human-only and adapted play share the mandatory route. See [progression](EXPEDITION_PROGRESSION.md).
+
+## Phase 16 | Fieldwork
+
+After recovering the VF-4, trade firearm access for a short survey. Track a resident through brief interruptions to record its activity. Study remains or shed samples without attacking. A successful reading keeps the existing sample and research costs. Horned main-route arches remain usable by either path. [Beta evidence](PHASE_16.md).
+
+## Phase 15 | Survey and survival
+
+New Expedition proposes a fresh seed. Copy it for repeat runs or enter a signed custom value. Select two weapons and leave the third on the physical rack. Observe the nine residents without engaging them, or target exposed anatomy to interrupt a threat. Movement and sensory injuries recover, while plate wear persists. Field observations and compatible tissue analysis populate the interactive archive. The established opening, evidence, escape and assimilation routes remain in place.
+
 ## Confirmed foundation
 
 A Windows PC first-person survival horror game combines responsive retro shooting with exploration of a functioning alien ecosystem. The player should feel mechanically capable in a world whose rules they barely understand. The central question is **How much of your humanity are you willing to sacrifice in order to survive?**

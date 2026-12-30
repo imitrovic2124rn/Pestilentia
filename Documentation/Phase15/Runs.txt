@@ -1,0 +1,73 @@
+Phase 15 isolated attempts | approximate log lifetime in seconds | observed test failure
+Editor file creation to last write includes import and shutdown. QA logs were overwritten on the second run.
+The QA probe ran seed 7843 in a new process and then continued in another. Seed formulas and simulated durations are in QA_REPORT.md.
+Empty failure cells indicate no matching game exception line. The recurring UnityEditor.Search initialization exception is discussed in QA_REPORT.md.
+
+P15BeforeBaselineChecks | 53.2 | 
+  seeds  -2147483648
+P15BeforeProfileChecks | 17.4 | 
+P15FixExpeditionChecks | 23.9 | Exception: Rack visibility
+  seeds  278627326
+P15FixBExpeditionChecks | 73.9 | 
+  seeds  -467193502, 1637240319, -1748923537, -1243765370, 1689718643, 682979907, -347265994, 1912412806, -956582992, 1031029477, 1324619565, 1548364054, 288199608, 2067665468, 809020511, 2123974971, -656275096, -2029167369, 499371507, -9506148
+P15AFaunaSetup | 23.6 | 
+P15ACampaignChecks | 36.9 | 
+P15AEvolutionChecks | 16.9 | 
+P15ACreatureChecks | 15.9 | Exception: Creature check / valid start
+P15BCreatureChecks | 23.9 | Exception: Creature check / independent
+P15BEcosystemChecks | 23.1 | 
+P15BWorldChecks | 23.1 | 
+  seeds  -780, -209, 362, 933, 1504, 2075, 2646, 3217, 3788, 4359, 4930, 5501, 6072, 6643, 7214, 7785, 8356, 8927, 9498, 10069, 10640, 11211, 11782, 12353, 12924
+P15BSandboxChecks | 17.1 | Exception: Sandbox / weapon Skitter #1
+P15BStartupChecks | 16.6 | 
+P15BExpeditionChecks | 72.6 | 
+  seeds  167986474, -2043588290, 1777995703, -1014365152, 639427189, 1230694835, -1803861753, 297793945, 1736368912, -1703542311, 1619580111, 456152734, -364226132, -762333988, 1522405180, -29987950, 1750806734, 136378150, -1129663667, 1363223357
+P15BProfileChecks | 21.2 | 
+P15CResidentChecks | 34.6 | 
+  seeds  7843
+P15CSandboxChecks | 18.3 | Exception: Sandbox / weapon Skitter #1 hit Skitter #2 (UnityEngine.CapsuleCollider) hp 25 origin (-4.59, 1.65, 34.74) at (-4.56, 1.41, 36.22)
+P15CCreatureChecks | 19.3 | 
+P15CCampaignChecks | 37.2 | 
+P15CExpeditionChecks | 70.7 | 
+  seeds  -990913417, 629551767, -1768838079, -10334454, 382858360, 1321305197, -1365959031, -562870217, -1917773696, -1510336837, 430374900, 1565946887, 1733343080, -1176612878, 1506495452, -498134919, 6405057, -1437515515, 1870212434, 498802708
+P15DSandboxChecks | 24.3 | 
+P15DResidentChecks | 17.6 | 
+  seeds  7843
+P15DEcosystemChecks | 21 | Exception: Ecosystem / accounting room 1
+P15DProbeBuild | 55.2 | 
+P15ESandboxChecks | 27.4 | Exception: Sandbox / station reset
+P15EEcosystemChecks | 31.3 | 
+P15EResidentChecks | 19.3 | 
+  seeds  7843
+P15ECampaignChecks | 37.2 | 
+P15EEvolutionChecks | 16.9 | 
+P15EProbeBuild | 28.7 | 
+P15FFaunaSetup | 16.3 | 
+P15FSandboxChecks | 18.2 | 
+P15FResidentChecks | 17.4 | 
+  seeds  7843
+P15FEcosystemChecks | 30.9 | 
+P15FProfileChecks | 17.1 | 
+P15GArchiveChecks | 24.9 | 
+  seeds  7843
+P15HResidentChecks | 22.7 | 
+  seeds  7843
+P15HArchiveChecks | 16.9 | 
+  seeds  7843
+P15HEcosystemChecks | 30.8 | 
+P15HProbeBuild | 39 | 
+P15HAlphaBuild | 40 | 
+P15JEcosystemChecks | 39.8 | 
+P15JCampaignChecks | 37.5 | 
+P15JResidentChecks | 17.2 | 
+  seeds  7843
+P15JCreatureChecks | 19.7 | 
+P15JWorldChecks | 23.4 | 
+  seeds  -780, -209, 362, 933, 1504, 2075, 2646, 3217, 3788, 4359, 4930, 5501, 6072, 6643, 7214, 7785, 8356, 8927, 9498, 10069, 10640, 11211, 11782, 12353, 12924
+P15JProfileChecks | 16.5 | 
+P15KProbeBuild | 39.3 | 
+P15-new | see QA | 
+P15KAlphaBuild | 37.1 | 
+P15-resume | see QA | 
+P15KExpeditionChecks | 71.1 | 
+  seeds  -436158058, 123454293, -1041095089, 22418778, -1559272926, -1043289155, 1914087560, 1766402309, 1090313541, -247679509, 1206726364, 1312803232, 1520404948, -1343497111, -1238988203, 1275398544, -2057555108, 1734527307, -812827351, 496136770

@@ -23,7 +23,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7b3002e28c311984d9d61459afcb1fea, type: 2}
   - {fileID: 11400000, guid: b1935e50011c57c46a901a8995367d12, type: 2}
   - {fileID: 11400000, guid: 2f75116a95b30ad449e8a6ba1859cd27, type: 2}
-  - {fileID: 11400000, guid: 6196acc98d307904e9d458a81d32ad28, type: 2}
   Samples:
   - {fileID: 11400000, guid: 4c4f0377ea2f58349a15df12715790f0, type: 2}
   - {fileID: 11400000, guid: 7e75cebfdc013104db7ebae2e293b49a, type: 2}
@@ -33,7 +32,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f44f007426ee77541b2d2f015f104029, type: 2}
   - {fileID: 11400000, guid: 0ad0cf1d2ecc3ec44bee60f2bfcba18c, type: 2}
   Palette: {fileID: 11400000, guid: db4ea48102bd3a0468fdf0a79937b966, type: 2}
-  Range: 8
+  Range: 12
   LivingSeconds: 2.5
   FormationSeconds: 2
   Capacity: 100
@@ -44,7 +43,7 @@ MonoBehaviour:
   - Hybrid
   - Symbiotic
   - Assimilated
-  Species: 02000000010000000000000004000000i
+  Species: 02000000010000000000000004000000000000000600000001000000040000000500000005000000010000000400000000000000i
   Slots: 2
   DashSpeed: 19
   DashDistance: 3.6
@@ -61,8 +60,26 @@ MonoBehaviour:
   - 0.36
   - 0
   - 0.14
+  - 0.74
+  - 1
+  - 0.57
+  - 0.02
+  - 0.85
+  - 0.54
+  - 0.31
+  - 0.59
+  - 0.08
   Recognition:
   - 0.42
   - 0.32
   - 0.56
   - 0.36
+  - 0.52
+  - 0.31
+  - 0.57
+  - 0.65
+  - 0.33
+  - 0.46
+  - 0.54
+  - 0.49
+  - 0.62

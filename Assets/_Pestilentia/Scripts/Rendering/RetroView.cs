@@ -48,6 +48,7 @@ namespace Pestilentia.Rendering
         private void OnEnable()
         {
             _world = GetComponent<Camera>();
+            _world.cullingMask &= ~(1<<30);
             _msaa = _world.allowMSAA;
             _aa = _world.GetUniversalAdditionalCameraData().antialiasing;
             _fog = RenderSettings.fog;
@@ -80,7 +81,7 @@ namespace Pestilentia.Rendering
 
         public static Vector2Int Size(int w,int h,RetroRenderProfile p)
         {
-            int y = p.Pixelation && p.Processing ? Mathf.Min((int)p.Resolution,h) : h;
+            int y = p.Pixelation && p.Processing ? p.Resolution switch { ResolutionPreset.EnhancedRetro=>720, ResolutionPreset.Sharp=>540, _=>360 } : h;
             return new Vector2Int(Mathf.Max(1,Mathf.RoundToInt((float)w*y/h)), y);
         }
 
@@ -112,7 +113,7 @@ namespace Pestilentia.Rendering
                 _output.SetActive(true);
             }
             int scale = Mathf.Min(width/size.x,height/size.y);
-            _image.rectTransform.sizeDelta = p.IntegerScale ? new Vector2(size.x*scale,size.y*scale) : new Vector2(width,height);
+            _image.rectTransform.sizeDelta = p.IntegerScale && scale>0 ? new Vector2(size.x*scale,size.y*scale) : new Vector2(width,height);
             RenderSettings.fog = p.Fog;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogDensity = p.Density*RegionalDensity;

@@ -137,7 +137,9 @@ namespace Pestilentia.Ecology
             string cause=player?"Player":killer?killer.name:hit.Id??hit.Type.ToString();
             Data.Log("Death",room,a,cause);
             if(a.D.Territory>0) Data.Log("Abandon",room,a,"death");
-            var f=Source(room,a.At,FoodKind.Carrion,a.Diet.Mass,a);
+            var drop=a.At;
+            if((a.D.Altitude>0 || a.Canopy!=null) && Physics.Raycast(drop+Vector3.up*.1f,Vector3.down,out var floor,16,CreatureMotor.Solid,QueryTriggerInteraction.Ignore))drop=floor.point;
+            var f=Source(room,drop,FoodKind.Carrion,a.Diet.Mass,a);
             if(killer && killer.D.Predator && killer.D.Relations[k]==Relation.Prey)
             {
                 Data.Hunts++;

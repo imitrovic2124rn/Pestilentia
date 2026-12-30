@@ -4,6 +4,8 @@ using Pestilentia.Ecology;
 using Pestilentia.Procedural;
 using Pestilentia.Survival;
 using System;
+using System.Linq;
+using Pestilentia.Evolution;
 
 namespace Pestilentia.Editor
 {
@@ -75,6 +77,64 @@ namespace Pestilentia.Editor
             v.Vitality=40;v.Altitude=2.15f;v.Radius=.46f;v.Height=.86f;v.Walk=1.5f;v.Run=3.8f;
             v.Sight=14;v.Sensitivity=.96f;v.Curiosity=.56f;v.Turn=106;v.Acceleration=4;v.Hearing=22;
             v.Armor=new[]{new Resistance(DamageType.Toxic,.85f)};
+            void Finish(CreatureDefinition d,string links,Color color,float shell,float limb,float sensors,string study)
+            {
+                string[] threats={"2221","1211","4404","0121","1110","2221","1211","4444","1211"};
+                d.Relations=links.Insert(9,threats[(int)d.Kind]).Select(x=>(Relation)(x-'0')).ToArray();
+                d.Pigment=color;d.Shell=shell;d.Limbs=limb;d.Senses=sensors;d.Study=study;
+                d.BreakAt=Mathf.Max(18,d.Vitality*.36f);
+                EditorUtility.SetDirty(d);
+            }
+            Finish(Resources.Load<CreatureDefinition>("Fauna/Skitter"),"0210202401",new(.69f,.47f,.23f),.72f,.75f,1.22f,"The fork samples vibrations. Six alternating legs fold under the scutes.");
+            Finish(h,"3020131003",new(.34f,.19f,.27f),.62f,.85f,1.42f,"Dorsal ribs guard the flank. Paired fans track movement before pursuit.");
+            Finish(c,"0400004404",new(.76f,.65f,.43f),.42f,1.16f,1.32f,"The mantle lifts before a charge. Wear weakens the joined plates.");
+            Finish(v,"0200200001",new(.68f,.22f,.32f),.52f,.92f,1.55f,"Bell tissue flexes around a suspended sensory sac.");
+            CreatureDefinition Add(Species kind,string title,string role,float hp,float height,float radius,float walk,float run,float damage,float reach,params HabitatCover[] habitats)
+            {
+                var d=Make(kind,title,role,Array.Empty<Relation>(),habitats);
+                d.HungerRate=kind switch
+                {
+                    Species.CeilingLurker=>.0045f,Species.MimicBloom=>.0035f,
+                    Species.RiftHound=>.0085f,Species.Bloodweaver=>.006f,_=>.009f
+                };
+                d.Vitality=hp;d.Height=height;d.Radius=radius;d.Walk=walk;d.Run=run;
+                d.Grazer=kind==Species.PaleWanderer;d.Predator=kind is Species.RiftHound or Species.CeilingLurker;
+                d.Sensitivity=d.Predator?.54f:.95f;d.Fov=kind==Species.MimicBloom?360:170;
+                d.Sight=kind==Species.MimicBloom?3:15;d.Hearing=14;d.Stride=height*1.45f;
+                d.Attack=new Strike{Damage=damage,Reach=reach,Arc=kind==Species.MimicBloom?360:122,
+                    Prepare=kind==Species.CeilingLurker?.87f:.58f,Active=.2f,Recovery=.79f,Cooldown=3.4f,Type=DamageType.Biological};
+                return d;
+            }
+            var lurk=Add(Species.CeilingLurker,"Ceiling Lurker","Vault ambush predator",85,.72f,.42f,3,9,18,1.65f);
+            Finish(lurk,"3003030003",new(.24f,.28f,.35f),.61f,.89f,1.4f,"Anchors to vaulted stone. The gripping hooks flex before a descent.");
+            var worm=Add(Species.Bloodweaver,"Bloodweaver","Carrion scavenger",35,.46f,.245f,1.45f,3.9f,0,0,
+                HabitatCover.RootCover,HabitatCover.ElevatedFold,HabitatCover.Protected,HabitatCover.SporeMargin,HabitatCover.MineralShelter);
+            Finish(worm,"1221202201",new(.61f,.125f,.18f),.84f,.73f,1.21f,"The mouth ring strips finite biomass from remains. Startled adults flee.");
+            var pack=Add(Species.RiftHound,"Rift Hound","Cooperative pursuit hunter",65,.94f,.43f,2.4f,5.6f,13,1.48f,
+                HabitatCover.Open,HabitatCover.RootCover,HabitatCover.MineralShelter,HabitatCover.SporeMargin,HabitatCover.Narrow);
+            Finish(pack,"3220130203",new(.22f,.45f,.43f),.71f,.91f,1.35f,"Three sensory prongs follow motion. Hunters alternate attack windows.");
+            var bloom=Add(Species.MimicBloom,"Mimic Bloom","Rooted colony defender",70,1,.5f,0,0,11,2.12f,
+                HabitatCover.SporeMargin,HabitatCover.RootCover,HabitatCover.Protected,HabitatCover.Narrow,HabitatCover.ElevatedFold);
+            Finish(bloom,"4440044004",new(.48f,.44f,.25f),.42f,1,1.6f,"Overlapping valves guard a retractable core. The core opens in defence.");
+            var pale=Add(Species.PaleWanderer,"Pale Wanderer","Migratory browser",150,2.37f,.51f,1.56f,3.7f,0,0);
+            pale.Turn=115;pale.Acceleration=6;pale.Sensitivity=1.24f;
+            Finish(pale,"0200102101",new(.83f,.84f,.68f),.79f,.86f,1.12f,"Slender supports carry a mineral crown between quiet feeding grounds.");
+            foreach(var profile in Resources.LoadAll<EcosystemProfile>("Ecosystems"))
+            {
+                profile.PreyPriority=new float[]{5,0,0,0,0,2,0,0,0,0,0,0,0,0};
+                profile.Web=profile.Web.Take(4).Concat(new Diet[]{
+                    new(Species.CeilingLurker,1,1.2f,1,.0f,0,.6f,0,0,0,1,0),
+                    new(Species.Bloodweaver,1,.42f,.37f,.19f,0,.2f,0,0,0,1.32f,.75f),
+                    new(Species.RiftHound,2,1.05f,.85f,.06f,0,.53f,0,0,0,1,0),
+                    new(Species.MimicBloom,1,.36f,.79f,0,0,.11f,.84f,0,0,0,.6f),
+                    new(Species.PaleWanderer,1,1.48f,2.4f,.09f,0,.74f,.77f,1,0,0,0)
+                }).Concat(profile.Web.Where(x=>(int)x.Species>=9)).ToArray();EditorUtility.SetDirty(profile);
+            }
+            var kit=Resources.Load<EvolutionProfile>("Evolution/FieldKit");
+            kit.Species=new[]{Tissue.Filament,Tissue.Muscle,Tissue.Shell,Tissue.Membrane,Tissue.Shell,Tissue.Marrow,Tissue.Muscle,Tissue.Membrane,Tissue.Vessel,Tissue.Vessel,Tissue.Muscle,Tissue.Membrane,Tissue.Shell};
+            kit.Recognition=new[]{.42f,.32f,.56f,.36f,.52f,.31f,.57f,.65f,.33f,.46f,.54f,.49f,.62f};
+            kit.Fear=new[]{1,.36f,0,.14f,.74f,1,.57f,.02f,.85f,.54f,.31f,.59f,.08f};
+            EditorUtility.SetDirty(kit);
             AssetDatabase.SaveAssets();
         }
     }

@@ -1,5 +1,25 @@
 # Pestilentia | The Spore Hollows ecosystem
 
+## Phase 17 | Depth preferences
+
+Depth bands affect production, stock, climate and risk. The first population placement pass favors the species-specific ranges on WorldGenerationProfile. Habitat and clearance checks still apply. Closed links reject new migration requests. [Generation details](WORLD_DEPTH_ARCHITECTURE.md).
+
+## Beta 1 | Observation
+
+The VF-4 reads HabitatState.Pressure from the current region. Above 0.70 displays High, above 0.38 displays Moderate, otherwise Low. This combines capacity load and food supply. It cannot predict an attack. The instrument reads existing animal decisions and wound state without advancing the ecosystem clock. Climate names represent existing archetypes.
+
+### Decomposition sites and measured outcomes
+
+After the initial census a compatible Bloodweaver site without resident predators can receive a fallen Skitter. A clear approach and fit on the ground are required. This uses ordinary population registration, death, biomass and decay. Restore discards the generated remains before recreating saved bodies and stocks. No free replacement meal is supplied during play. Scavengers prefer nearby linked regions containing remains but still need a valid path and local perception.
+
+In the 180-second BALANCED trials the scavengers fed on −885 and 137, while the single scavenger on 34917 disappeared. DEVELOPMENT_FAST lost all scavengers by 180 seconds. The first untuned trial also lost all Lurkers. After reducing the energy demand over time for ambush and stationary residents, all three worlds retained the original Lurker at the sample endpoint. Full starting and ending counts appear in [the simulation log](Phase15/Ecology.txt).
+
+## Phase 15 | Nine species
+
+Region counters, diet tables, relationship rows and the player recognition profile now cover nine residents. Human is the last relation column. The four historical lab residents remain the control group. Standard expeditions vary prey counts, roll for pack presence and the large browser, and distribute scavengers and blooms among compatible sites. A successful pack start requests two to four animals in one region. Available space and the population cap can reduce the group. The first chamber stays clear.
+
+Lurkers need a ceiling anchor and return path. Blooms remain rooted and draw from visible nearby detritus. These two species cannot take ordinary migration links. Bloodweavers compete for finite food. Hounds use local voices and sight, avoid simultaneous commitment and lose confidence around injured allies. Browser travel uses the existing graph and clearance tests. These choices allow local extinction. Review [trial results](PHASE_15.md) before tuning.
+
 ## Design and ownership
 
 Every resident has one physical body, a Health component, a CreatureMind and an independent life history. Species can disappear. There is no replacement quota. Regional summaries describe the residents and their food. A reported hunt requires a lethal physical strike on compatible prey. The astronaut can observe, avoid, consume a limited resource or disturb an encounter.

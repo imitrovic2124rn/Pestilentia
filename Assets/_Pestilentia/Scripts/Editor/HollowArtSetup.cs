@@ -45,12 +45,41 @@ namespace Pestilentia.Editor
             };
             return Clamp(color+(grit<6?1:grit>249?-1:0),0,4);
         }
+        // Periodic coordinate distortion and independent mineral grains at twice the texel density.
+        private static Color32 Pigment(string id,int[] ramp,int x,int y)
+        {
+            float u=2*PI*x/128,v=2*PI*y/128;
+            float cut=Sin(2*u+Sin(3*v))+Cos(3*v+1.4f*Sin(u));
+            int a=FloorToInt(Repeat(x*.5f+2.2f*Sin(v+u)+.75f*Sin(4*v+u),64));
+            int b=FloorToInt(Repeat(y*.5f+1.6f*cut,64));
+            int tone=Pattern(id,a,b);
+            uint hash=unchecked((uint)(x*923521+y*198491317));
+            hash=unchecked((hash^(hash>>15))*2246822519u);
+            int grit=(int)((hash^(hash>>13))&255);
+            float seam=Abs(Sin(u*3+v*2+.72f*cut+.28f*Sin(6*v+4*u)));
+            if(id=="Shale" || id=="Silt" || id=="Sediment")
+            {
+                if(seam<.042f && cut<.52f)tone=0;
+                else if(seam<.115f && cut<.38f)tone=3;
+                if(grit<16)tone--;
+                if(grit>246)tone++;
+            }
+            else if(id=="Septum" || id=="Bast" || id=="Vessel")
+            {
+                if(Abs(Sin(9*u+cut+v))<.19f)tone++;
+            }
+            Color color=Hex(ramp[Clamp(tone,0,4)]);
+            color*=.91f+grit*.00062f+cut*.064f;color.a=1;
+            return color;
+        }
         private static Material Make(string id,int[] shades,float gloss=.13f,float glow=-1,float motion=0,float drift=0)
         {
             string file=SurfaceLibrary.Art+"Textures/H08_"+id+".png";
             string path=SurfaceLibrary.Art+"Materials/H08_"+id+".mat";
-            var image=new Texture2D(64,64,TextureFormat.RGB24,false);
-            for(int y=0;y<64;y++) for(int x=0;x<64;x++) image.SetPixel(x,y,Hex(shades[Pattern(id,x,y)]));
+            bool refine=id is "Shale" or "Silt" or "Sediment" or "Seep" or "Calcium" or "Bast" or "Septum" or "Vessel" or "Sinew" or "Carapace";
+            int size=refine?128:64;
+            var image=new Texture2D(size,size,TextureFormat.RGB24,false);
+            for(int y=0;y<size;y++)for(int x=0;x<size;x++)image.SetPixel(x,y,refine?Pigment(id,shades,x,y):Hex(shades[Pattern(id,x,y)]));
             File.WriteAllBytes(file,image.EncodeToPNG());
             UnityEngine.Object.DestroyImmediate(image);
             AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);

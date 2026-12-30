@@ -13,7 +13,22 @@ namespace Pestilentia.Evolution
         public List<Trait> Owned=new();
         public List<int> Contributions=new();
         public Power[] Slots=new Power[2];
-        public float[] Cooldown=new float[8];
+        public float[] Cooldown=new float[7];
+        public void RetireLegacyPower()
+        {
+            if(Owned.Count!=Contributions.Count)return;
+            int index=Owned.IndexOf((Trait)10);
+            if(index>=0)
+            {
+                Owned.RemoveAt(index);Contributions.RemoveAt(index);
+                int total=0;
+                foreach(int value in Contributions)total+=Mathf.Clamp(value,0,100);
+                Assimilation=Mathf.Min(100,total);
+                PreviousStage=Resources.Load<EvolutionProfile>("Evolution/FieldKit").Stage(Assimilation);
+            }
+            for(int i=0;i<Slots.Length;i++)if((int)Slots[i]==7)Slots[i]=Power.None;
+            if(Cooldown.Length==8)System.Array.Resize(ref Cooldown,7);
+        }
         public int Assimilation,PreviousStage;
         public float Energy=100;
         public bool Has(Trait t)=>Owned.Contains(t);

@@ -55,6 +55,12 @@ namespace Pestilentia.Procedural
                 float w=h*(variant==1?.14f:.3f);
                 Tube(m,root,neck,tip,.08f*scale,.022f*scale,variant==2?Rot:Vein,3,4);
                 Plate(m,root,neck-across*w,tip,neck+across*w,variant==2?Rot:Film);
+                if(scale>.45f && variant!=2)
+                {
+                    var tail=tip-normal*h*.21f+side*.11f;
+                    Tube(m,neck-across*w,tip+across*w*.51f,tail,.024f,.007f,Cap,3,4);
+                    m.Segment(tail,tail-normal*.096f*scale,.031f*scale,.008f,Glow,4);
+                }
                 if((i&1)==0)
                 {
                     var bud=tip+normal*scale*.14f;
@@ -90,6 +96,19 @@ namespace Pestilentia.Procedural
                     Veil(m,end-U*.23f,(U+cross*i).normalized,.52f,2);
                 }
                 return;
+            }
+            // A second whorl shelters the exposed vascular trunk.
+            for(int leaf=0;leaf<7;leaf++)
+            {
+                float theta=heading+leaf*2.4f;
+                var dir=Rad(theta);var tangent=Rad(theta+PI*.5f);
+                var shoulder=fork+dir*.39f-U*(leaf%3)*.34f;
+                var bow=shoulder+dir*(1.08f+.19f*Cos(theta))+tangent*.42f;
+                var tail=bow+dir*.28f-U*(.67f+.48f*Sin(theta));
+                Plate(m,shoulder,bow+tangent*.44f,tail,bow-tangent*.44f,Film);
+                Tube(m,shoulder,bow+U*.63f,tail,.143f,.026f,Fibre,5);
+                Tube(m,tail,tail-U*.32f,tail+dir*.08f-U*.79f,.043f,.011f,Vein,4);
+                m.Form(tail-U*.91f,tail-U*.72f,.025f,.068f,Glow,6);
             }
             int heads=variant==1?2:1;
             for(int j=0;j<heads;j++)
@@ -144,6 +163,13 @@ namespace Pestilentia.Procedural
                 var lip=p+U*tall*.55f+r*1.32f+t*.24f;
                 var peak=p+U*tall+r*.51f+t*.91f;
                 shell.Form(foot,lip,.32f,.22f,Bone,6);
+                var shellEdge=Vector3.Lerp(foot,lip,.54f);
+                for(int j=0;j<3;j++)
+                {
+                    var socket=shellEdge+U*.21f*j+r*.25f;
+                    m.Form(socket-t*.16f,socket+t*.16f,.24f,.18f,Bone,6,.67f);
+                    m.Form(socket+r*.12f,socket+r*.19f,.12f,.081f,Dark,5);
+                }
                 Tube(m,lip,lip+U*tall*.42f,peak,.23f,.045f,Bone,6,6);
                 for(int k=1;k<=4;k++)
                 {

@@ -1,4 +1,91 @@
-# Performance record | 0.1.0-alpha
+# Performance record
+
+## Phase 18 | Unity 6000.7.1f1
+
+Twenty generated expeditions averaged 295.96 ms, range 220–500.9 ms, in the isolated Editor. Stress fixture measurements follow. The fixture raises the population cap for the test. All actors were on reduced fidelity. These figures do not predict frame rates in nearby mixed combat.
+
+| Residents | Editor frame ms | Simulation tick ms | Motor average ms | Allocated MiB |
+|---|---|---|---|---|
+| 25 | 4.011 | 0.278 | 0.134 | 794 |
+| 50 | 4.632 | 0.641 | 0.320 | 796 |
+| 100 | 6.868 | 1.986 | 1.073 | 801 |
+
+The first accelerated campaign pass reported saves of 10.25–13.18 ms and 2.51–2.77 seconds to input after reload. Measurements include editor overhead. Separate projectile cost and a human-paced session remain open.
+
+## Phase 18 | Managed measurements only
+
+The final isolated .NET 10 run took 3,091.4 ms for 2,053 plans including layout, logical validation, JSON round trips and test assertions. After warmup, 5,000 route constructions with validation took 44.13 ms. 100,000 tracked selections took 14.48 ms. The same early QA payload reserialized with System.Text.Json grew from 24,293 to 24,951 characters after expanding the ledger and assigning a variant. Unity save sizes will differ.
+
+The projectile pool caps at 12 and uses a reusable hit buffer. These limits are implementation facts. See the later engine measurements above. Earlier measurements belong to prior versions.
+
+## Phase 17 | Editor and optics
+
+Unity 6000.7.1f1, i7-13620H and RTX 4060 Laptop GPU. FieldChecks sampled Standard 7843, Balanced, 22 residents, 321 × 531 reported Editor view, 45 warmup frames and 240 samples before the optics exercise. Compare the prior P16J run below to P17G in [the ledger](Phase17/Runs.txt). These are separate runs and the same seed now generates a different world.
+
+| Counter | Beta 1 | Beta 2 |
+|---|---:|---:|
+| Mean frame ms | 4.712 | 6.515 |
+| Main thread ms | 4.572 | 6.463 |
+| Generation ms | 236.03 | 264.85 |
+| AI ms | 0.044 | 0.071 |
+| Ecology tick ms | 0.454 | 0.534 |
+| Draw calls | 352 | 418 |
+| Environment triangles | 336,234 | 304,078 |
+| Mesh bytes | 82,976,262 | 75,936,762 |
+| Texture bytes | 83,752,768 | 83,752,768 |
+| GC bytes per frame | 10,145 | 10,183 |
+
+At 1280 × 720 output, three warmup renders and twelve measured Camera.Render, grade and synchronous readback iterations per setting averaged 5.267 ms at 360p, 5.141 at 540p and 5.661 at 720p. The last includes four times the internal pixels of 360p. These figures include readback overhead. They cannot establish GPU-only cost or interactive frame rates. Investigate additional draw calls and frame time on lower-tier hardware. The depth chart has no dedicated runtime render target. Its standalone CPU cost and long-session allocation behavior were not isolated.
+
+## Phase 16 | Same-seed comparison
+
+FieldChecks, Unity 6000.7.1f1 Editor, i7-13620H, RTX 4060 Laptop, 16,008 MB RAM. Standard 7843, Balanced, spawn camera, 22 residents, 321 × 531 reported game view. Each sample covers 240 frames after 45 warmup frames, before the separate 640 × 360 comparison renders. Logs P16WideFieldChecks and P16JFieldChecks.
+
+| Measure | Alpha 3 | Beta 1 |
+|---|---:|---:|
+| Mean frame ms | 5.050 | 4.712 |
+| Main thread ms | 4.785 | 4.572 |
+| Actor ms | 0.046 | 0.044 |
+| Ecology tick ms | 0.457 | 0.454 |
+| Generation ms | 150.66 | 236.03 |
+| Draw calls | 322 | 352 |
+| Mesh bytes | 45,913,082 | 82,976,262 |
+| Texture bytes | 82,605,392 | 83,752,768 |
+| GC allocated bytes per frame | 10,153 | 10,145 |
+| Active objects | 455 | 456 |
+
+Generation increased 57% and mesh memory 81%. Before the high-colony revision the F pass and G pass both reported 82,544,102 mesh bytes. Discarding the static trim CPU copy yielded no measured Editor reduction. Small timing differences are within plausible run variation. No claim of faster play. The beta snapshot reported 336,234 environment triangles, four enabled lights including one with shadows, 45 dust particles and 22 loaded render textures across the Editor. No corresponding baseline counters for those values. GPU timing, shadow-only cost, isolated route construction and player-only render texture memory were unavailable in this run. Profile full-screen gameplay on lower-tier GPUs before promotion.
+
+## Phase 15 | Isolated Editor sample
+
+Unity 6000.7.1f1, i7-13620H, RTX 4060 Laptop GPU, 16,008 MB system RAM. ProfileChecks regenerated Standard 7843 in the same isolated project and sampled 240 frames after a 45-frame warmup. The Editor reported 321 × 531. The actor list includes retained carcasses. These single runs do not establish a frame-rate improvement or an on-device performance target.
+
+| Metric | Before | Phase 15 |
+|---|---:|---:|
+| Resident records | 16 | 22 |
+| Active objects | 349 | 455 |
+| Frame, ms | 5.058 | 4.987 |
+| Resident update, ms | 0.036 | 0.046 |
+| Ecology tick, ms | 0.351 | 0.478 |
+| World generation, ms | 128.14 | 174.48 |
+| Draw calls | 302 | 322 |
+| GC bytes per frame | 10,181 | 11,338 |
+| Mesh bytes | 45,628,378 | 45,913,082 |
+| Texture bytes | 82,523,296 | 82,605,888 |
+
+The expanded population costs more to generate and simulate. Keep shared meshes and per-renderer overrides. Investigate allocation sources before additional density increases.
+
+### Mixed species stress
+
+For seed 34917 the fast lab ran 120 editor updates per group, timing the final 100 after warmup. Reproduction and combat were disabled for this stress fixture. Reduced actors receive less frequent perception updates. The allocation column covers the whole Editor.
+
+| Living | Reduced | Frame ms | Tick ms | Editor MiB |
+|---:|---:|---:|---:|---:|
+|25|23|5.043|0.344|762|
+|50|46|5.904|0.783|765|
+|100|94|8.758|2.317|770|
+
+[Simulation observations](Phase15/Ecology.txt) include the ordinary web under both presets. Check repeated gallery use with a graphics memory profiler, a long campaign and lower-end hardware before setting a release budget.
 
 Unity 6000.7.1f1 Windows batch Play Mode. Intel Core i7-13620H, RTX 4060 Laptop GPU, 16008 MB system RAM. The 321 × 531 Editor viewport is an unusually small portrait target. Do not extrapolate to native 1080p. ProfileChecks regenerates Standard 7843 at rest, waits 45 frames and samples 240 frames with 16 residents. This fixture enters Procedural_World directly and excludes campaign-only audio and panels. Logs ProfileBaseB13 and ProfileAlphaB. The first benchmark attempt used a missing API and the next stalled on an Editor pause. The paired results both use the corrected harness.
 

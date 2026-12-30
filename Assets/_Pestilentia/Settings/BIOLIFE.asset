@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Rendering.RetroRenderProfile
   Processing: 1
   Pixelation: 1
-  Resolution: 270
+  Resolution: 360
   IntegerScale: 0
   Saturation: 1.16
   Contrast: 1.08

@@ -21,13 +21,14 @@ namespace Pestilentia.Campaign
         private Simulation _sim;
         private DevelopmentPanel _panel;
         private Progression Bio=>World.Player.Biology.State;
+        internal bool Ready(string id)=>Story.Available(Plan,id);
         public Objective Task=>Story.Current(Plan);
         public bool Choosing {get;private set;}
         internal EquipmentRack Rack;
         public bool Cinematic=>Choosing || _wake>0 || _film!=null || _summary || _error!=null || _loading;
         internal bool ShowHands=>_film!=null && Story.Ending!="EXODUS";
         public bool Live=>!Cinematic && _sim.State==ApplicationState.Playing && !Body.Vitals.Dead;
-        public bool AllowEscape=>!Choosing && !_reloadConfirm && !_settings && !_abandon && _site==null;
+        public bool AllowEscape=>!_chart && !_tuning && !Choosing && !_reloadConfirm && !_settings && !_abandon && _site==null;
         private float _wake=2.5f;
         private bool _loading,_summary,_settings,_abandon,_pending;
         private string _site,_error,_notice,_cue;
@@ -42,10 +43,12 @@ namespace Pestilentia.Campaign
             _sim=sim;_panel=panel;
             try
             {
-                Plan=Expedition.Load();
+                Plan=Expedition.Load(w.Graph.Legacy);
+                Plan.Configure(Story);
                 if(w.State!=GenerationState.Ready || w.Graph.Main!=8) throw new Exception("Campaign route unavailable.");
                 w.Player.CampaignRun=this;
                 Sites=Waystation.Place(this);
+                ValidateRoute();
                 _options=FlightOptions.Load();
                 _options.Apply(w.Player.View,w.Player);
                 Body.Weapons.StockRack();
@@ -53,6 +56,7 @@ namespace Pestilentia.Campaign
                 if(Departure.Restore!=null) Departure.Restore.Apply(this);
                 else _pending=true;
                 Departure.Restore=null;
+                InstallExpedition();
                 w.Player.View.gameObject.AddComponent<Soundscape>().Init(_options,this);
                 if(panel) panel.DrawSections+=Diagnostics;
                 _sim.Pause();w.Player.Modal(true);
@@ -84,14 +88,17 @@ namespace Pestilentia.Campaign
         {
             int before=Task.Chapter;
             if(!Story.Advance(Plan,id)) return;
+            if(id=="vent" && Plan.Route!=null && !Story.Completed.Contains("cell"))Story.Side.Add("Rhythm release");
+            RefreshGates();
             AudioCue?.Invoke("Objective");
-            Notify("Recorded   /   "+Plan.Steps[Story.Completed.Count-1].Task);
+            Notify("Recorded   /   "+Plan.Steps.First(o=>o.Id==id).Task);
             if(Task.Chapter!=before){_pending=true;AudioCue?.Invoke("Chapter");}
         }
         public string Prompt(string id)
         {
-            if(id==Task.Id) return "[E] "+(id switch{"blackbox"=>"Flight recorder","kit"=>"Open VF-4 case","assay"=>"Test vascular link","coil"=>"Recover oscillator",_=>"Repair relay"});
-            if(id=="nexus" || id=="uplink") return Task.Id=="decision"?"[E] "+(id=="nexus"?"Examine Nexus":"Contact tender"):null;
+            if(Ready(id) && (id is "cell" or "vent" or "bearing" or "listen" or "bus"))return "[E] "+Plan.Steps.First(o=>o.Id==id).Task;
+            if(Ready(id)) return "[E] "+(id switch{"blackbox"=>"Flight recorder","kit"=>"Open VF-4 case","assay"=>"Test vascular link","coil"=>"Recover oscillator",_=>"Repair relay"});
+            if(id=="nexus" || id=="uplink") return Ready("decision")?"[E] "+(id=="nexus"?"Examine Nexus":"Contact tender"):null;
             return Story.Completed.Contains(id) && id!="kit" && id!="coil"?"[E] Review record":null;
         }
         public bool Operate(string id)
@@ -104,13 +111,14 @@ namespace Pestilentia.Campaign
                 World.Player.Modal(true);_sim.Pause();return true;
             }
             var o=Plan.Steps.First(x=>x.Id==id);
-            if(Task.Id==id)
+            if(Ready(id))
             {
+                if(id=="listen" && Story.Carrier!=Frequency){_tuning=true;_sim.Pause();World.Player.Modal(true);return true;}
                 
                 Credit(id);
-                if(id=="kit" || id=="coil") Sites[id].gameObject.SetActive(false);
+                if(id=="kit" || id=="coil" || id=="cell") Sites[id].gameObject.SetActive(false);
             }
-            Body.Read(o.Record);
+            Body.Read(id=="vent" && !Story.Completed.Contains("cell")?"The seal responds to the recorded tissue rhythm. The aerial still needs power.":o.Record);
             return true;
         }
         private void Update()
@@ -146,26 +154,40 @@ namespace Pestilentia.Campaign
                 Departure.Preview=true;
                 return;
             }
+            if(ToolsInput())return;
             if(!Live || World.Player.Flying) return;
             Story.Seconds+=Time.deltaTime;
             if(!Body.Available) return;
+            CheckShelf();
             var room=World.Regions.Current;
             if(room==null) return;
             if(room.Bounds.Contains(World.Player.transform.position+Vector3.up*.5f))
             {
-                if(!Story.Visited.Contains(room.Id)) Story.Visited.Add(room.Id);
-                if(Task.Id=="leave" && room.Id==1 || Task.Id=="arrive" && room.Id==7) Credit(Task.Id);
+                Visit(room);
+                if(Ready("leave") && room.Id==1)Credit("leave");
+                if(Ready("arrive") && room.Id==7)Credit("arrive");
             }
-            if(Task.Id=="survey" && (Bio.Observations.Count>0 || Bio.Examined.Any(x=>x))) Credit("survey");
-            if(Task.Id=="sample" && Bio.Found.Any(x=>x)) Credit("sample");
-            if(Task.Id=="study" && (Bio.Analyzed.Any(x=>x) || Bio.Observations.Any(x=>x.EndsWith(" / Feed")))) Credit("study");
+            if(Ready("survey") && (Bio.Observations.Count>0 || Bio.Examined.Any(x=>x))) Credit("survey");
+            if(Ready("sample") && Bio.Found.Any(x=>x)) Credit("sample");
+            if(Ready("study"))
+            {
+                bool feeding=Bio.Observations.Any(x=>x.EndsWith(" / Feed"));
+                bool compared=Plan.Legacy || Bio.Observations.Count>0 || Bio.Examined.Count(x=>x)>=2;
+                if(feeding || compared && Bio.Analyzed.Any(x=>x))Credit("study");
+            }
+            Milestones();
             if(_pending && Safe()) Save();
+            if(Time.time>=_verifyAt)
+            {
+                _verifyAt=Time.time+2;
+                RecoverStation();
+            }
             if(Keyboard.current?.hKey.wasPressedThisFrame==true && !Story.Dismissed.Contains(TipId)) Story.Dismissed.Add(TipId);
         }
         private bool Safe()
         {
             var p=World.Player;
-            return !Cinematic && !Body.Blocked && !p.Biology.Open && !p.Flying && p.Motor.Grounded && p.Biology.GuardTime<=0 && !p.Biology.Attacking && !p.Motor.Dashing && !p.Motor.IsCrouching &&
+            return !World.Residents.Eco.Volley.Threatens(p.transform.position) && !Cinematic && !Body.Blocked && !p.Biology.Open && !p.Flying && p.Motor.Grounded && !p.Biology.Attacking && !p.Motor.Dashing && !p.Motor.IsCrouching &&
                 World.State==GenerationState.Ready && World.Seed==Story.Seed && !Body.Vitals.Dead &&
                 Checkpoint.Safe(p,p.transform.position) && !Body.Vitals.Effects.Active.Any() &&
                 !World.Residents.All.Any(a=>!a.Life.Dead && a.Mind.Visible==Body.Vitals && (a.D.Predator || a.D.Territory>0) && Vector3.Distance(a.At,p.transform.position)<6);

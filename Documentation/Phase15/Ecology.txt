@@ -1,0 +1,14 @@
+CHECK matched Baseline at 180s 23/1/2/4/0/0/0/0/0 hunts 5 transfers 35
+CHECK matched PredatorRemoval at 180s 23/0/2/3/0/0/0/0/0 hunts 0 transfers 50
+CHECK matched Scarcity at 180s 12/2/2/4/0/0/0/0/0 hunts 4 transfers 32
+CHECK matched Disturbance at 180s 10/2/2/3/0/0/0/0/0 hunts 7 transfers 37
+CHECK matched Pressure at 180s 19/1/2/4/0/0/0/0/0 hunts 5 transfers 47
+WEB DEVELOPMENT_FAST -885 180s 7/2/2/4/1/2/3/2/1 to 16/1/2/9/1/0/1/2/2 hunts 5 moves 44 fedScavengerSamples 179
+WEB DEVELOPMENT_FAST 34917 180s 8/2/2/4/1/1/2/1/0 to 18/2/2/7/1/0/1/1/0 hunts 9 moves 38 fedScavengerSamples 0
+WEB DEVELOPMENT_FAST 137 180s 10/2/2/4/1/2/2/1/0 to 21/2/2/7/1/0/0/1/0 hunts 8 moves 45 fedScavengerSamples 101
+WEB BALANCED -885 180s 7/2/2/4/1/2/3/2/1 to 9/2/2/7/1/2/3/2/2 hunts 4 moves 23 fedScavengerSamples 179
+WEB BALANCED 34917 180s 8/2/2/4/1/1/2/1/0 to 9/2/2/5/1/0/2/1/0 hunts 7 moves 15 fedScavengerSamples 0
+WEB BALANCED 137 180s 10/2/2/4/1/2/2/1/0 to 12/2/2/6/1/3/2/1/0 hunts 7 moves 25 fedScavengerSamples 44
+PERF 25 reduced 23 stocks 107 Editor frame 5.043ms tick 0.344ms motor EMA 0.169ms allocated 762MiB
+PERF 50 reduced 46 stocks 107 Editor frame 5.904ms tick 0.783ms motor EMA 0.402ms allocated 765MiB
+PERF 100 reduced 94 stocks 107 Editor frame 8.758ms tick 2.317ms motor EMA 1.322ms allocated 770MiB

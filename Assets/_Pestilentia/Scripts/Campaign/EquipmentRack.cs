@@ -32,6 +32,9 @@ namespace Pestilentia.Campaign
                 foreach(var r in model.GetComponentsInChildren<Renderer>())
                 {
                     r.gameObject.layer=31;
+                    var physical=new MaterialPropertyBlock();
+                    physical.SetFloat("_WorldDepth",1);
+                    r.SetPropertyBlock(physical);
                     if(start)bounds=r.bounds;else bounds.Encapsulate(r.bounds);
                     start=false;
                 }
@@ -45,10 +48,14 @@ namespace Pestilentia.Campaign
         {
             var carried=Guns.Carried;
             _first=carried.Length==0?-1:carried[0];_second=carried.Length==0?-1:carried[1];
-            for(int i=0;i<3;i++)_models[i].SetActive(open || i!=_first && i!=_second);
+            for(int i=0;i<3;i++)
+            {
+                foreach(var child in _models[i].GetComponentsInChildren<Transform>(true))child.gameObject.layer=open?31:12;
+                _models[i].SetActive(open || i!=_first && i!=_second);
+            }
             if(!open)
             {
-                if(_lens){_lens.enabled=false;_lens.targetTexture=null;Destroy(_lens.gameObject);}
+                if(_lens){_lens.gameObject.SetActive(false);_lens.enabled=false;_lens.targetTexture=null;Destroy(_lens.gameObject);}
                 if(_feed)Destroy(_feed);
                 return;
             }

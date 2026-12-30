@@ -118,9 +118,14 @@ namespace Pestilentia.Tests
                         guard.Paused=true;
                         foreach(var x in pop.All.GroupBy(a=>a.D.Kind).Select(g=>g.First()))
                         {
-                            var origin=x.Eye+x.transform.forward*1.48f;
-                            Check(WeaponHitResolver.Trace(player.gameObject,player.GetComponent<PlayerWeaponController>().Current,origin,origin,-x.transform.forward,out var hit)
-                                && hit.Confirmed && x.Life.Current<x.D.Vitality,"weapon "+x.name);
+                            Physics.SyncTransforms();
+                            var gun=player.GetComponent<PlayerWeaponController>().Current;
+                            var direction=Enumerable.Range(0,12).Select(i=>Quaternion.Euler(0,30*i,0)*x.transform.forward)
+                                .First(dir=>Physics.Raycast(x.Eye+dir*1.48f,-dir,out var direct,2,gun.Definition.HitMask,QueryTriggerInteraction.Ignore)
+                                    && direct.collider.GetComponentInParent<Creature>()==x);
+                            var origin=x.Eye+direction*1.48f;
+                            Check(WeaponHitResolver.Trace(player.gameObject,gun,origin,origin,-direction,out var hit)
+                                && hit.Confirmed && hit.Collider.GetComponentInParent<Creature>()==x && x.Life.Current<x.D.Vitality,"weapon "+x.name+" hit "+hit.Collider+" hp "+x.Life.Current+" origin "+origin+" at "+x.At);
                         }
                         Debug.Log("Sandbox and four weapon traces passed");
                         Check(w.Generate(7843,1),"sandbox reset");
@@ -156,7 +161,14 @@ namespace Pestilentia.Tests
                         hunter.Life.Apply(new DamageInfo(500,DamageType.Kinetic));
                         hunter.Strike.Tick(hunter,.5f);
                         Check(hunter.Life.Dead && !hunter.Strike.Locked && !hunter.GetComponent<Collider>().enabled,"death");
-                        Object.Destroy(blind);
+                        blind.SetActive(false);Object.Destroy(blind);
+                        Check(w.Generate(7843,1),"station reset");
+                        for(int i=4;i<9;i++)
+                        {
+                            var actor=w.Residents.Inspector.Demonstrate((Species)i);
+                            Check(actor,"staging "+(Species)i);
+                            Debug.Log($"STATION {actor.name} room {actor.Region} moving to {actor.Destination}");
+                        }
                         Finish(0);
                     }
                 }

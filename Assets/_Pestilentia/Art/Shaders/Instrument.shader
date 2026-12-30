@@ -2,6 +2,7 @@ Shader "Pestilentia/Instrument"
 {
     Properties
     {
+        [PerRendererData] _WorldDepth ("Use physical depth", Float) = 0
         _MainTex ("Wear", 2D) = "white" {}
         _Color ("Finish", Color) = (1,1,1,1)
         _Glow ("Emission", Float) = 0
@@ -11,14 +12,14 @@ Shader "Pestilentia/Instrument"
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent-90" }
         Pass
         {
-            ZWrite On Cull Off
+            ZTest LEqual ZWrite On Cull Off
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
             sampler2D _MainTex;
             float4 _Color;
-            float _Glow;
+            float _Glow, _WorldDepth;
             struct V { float4 pos:SV_POSITION; float3 n:TEXCOORD0; float2 uv:TEXCOORD1; };
             V vert(appdata_base v)
             {
@@ -26,9 +27,9 @@ Shader "Pestilentia/Instrument"
                 o.pos=UnityObjectToClipPos(v.vertex);
                 // Reserve the nearest depth band for the camera-mounted mechanism.
                 #if defined(UNITY_REVERSED_Z)
-                    o.pos.z=lerp(o.pos.w,o.pos.z,.012);
+                    o.pos.z=lerp(o.pos.w,o.pos.z,lerp(.012,1,_WorldDepth));
                 #else
-                    o.pos.z=lerp(UNITY_NEAR_CLIP_VALUE*o.pos.w,o.pos.z,.012);
+                    o.pos.z=lerp(UNITY_NEAR_CLIP_VALUE*o.pos.w,o.pos.z,lerp(.012,1,_WorldDepth));
                 #endif
                 o.n=mul((float3x3)UNITY_MATRIX_V,UnityObjectToWorldNormal(v.normal));
                 o.uv=v.texcoord;

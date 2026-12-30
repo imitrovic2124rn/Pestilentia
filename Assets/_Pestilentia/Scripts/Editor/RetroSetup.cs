@@ -42,7 +42,7 @@ namespace Pestilentia.Editor
             }
             if(i==2)
             {
-                p.Resolution=ResolutionPreset.Retro;
+                p.Resolution=ResolutionPreset.Balanced;
                 p.Density=.071f;
                 p.Mist=new Color(.06f,.26f,.22f);
                 p.Highlights=new Color(.8f,1,.91f);

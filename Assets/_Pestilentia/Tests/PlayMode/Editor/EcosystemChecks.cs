@@ -25,7 +25,7 @@ namespace Pestilentia.Tests
             foreach(var r in e.Regions)
             {
                 Check(r.Nutrients>=0 && r.Nutrients<=2 && r.Shock>=0 && r.Shock<=1,"regional limits");
-                for(int i=0;i<4;i++) Check(r.Balanced(i) && r.Count[i]==e.Pop.All.Count(x=>!x.Life.Dead && x.Motor.Room.Id==r.Room && (int)x.D.Kind==i),"accounting room "+r.Room);
+                for(int i=0;i<e.Pop.Definitions.Count;i++) Check(r.Balanced(i) && r.Count[i]==e.Pop.All.Count(x=>!x.Life.Dead && x.Motor.Room.Id==r.Room && (int)x.D.Kind==i),"accounting room "+r.Room);
             }
             Check(e.Pop.Foods.All(f=>f.Amount>=0 && f.Amount<=f.Max),"stock");
             Check(e.Data.Events.Count<=768 && e.Data.History.Count<=360,"history");
@@ -166,7 +166,28 @@ namespace Pestilentia.Tests
                     Check(w.State==GenerationState.Ready,w.Report);
                     if(stage<0){Cases(w.Residents.Eco);Flight(w);stage++;return;}
                     if(stage<5){TrialRun(w,(Trial)stage++);return;}
-                    int target=stage==5?25:stage==6?50:100;
+                    if(stage<11)
+                    {
+                        w.EcologyPreset=stage<8?"DEVELOPMENT_FAST":"BALANCED";
+                        int seed=new[]{-885,34917,137}[(stage++-5)%3];
+                        w.Experiment=Trial.Baseline;
+                        Check(w.Generate(seed,1),"expanded ecosystem");
+                        if(!w.Player.Flying)w.Player.SwitchView();
+                        var web=w.Residents.Eco;web.Clock.Paused=true;
+                        string initial=string.Join("/",web.Data.Sample(web.Pop.Foods).Counts);
+                        int scavenges=0;
+                        for(int i=0;i<3600;i++)
+                        {
+                            web.Step();
+                            if(i%200==0)Verify(web);
+                            if(i%20==0 && web.Pop.All.Any(x=>x.D.Kind==Species.Bloodweaver && x.Eaten>0))scavenges++;
+                        }
+                        Verify(web);
+                        Debug.Log($"WEB {w.EcologyPreset} {seed} 180s {initial} to {string.Join("/",web.Data.Sample(web.Pop.Foods).Counts)} hunts {web.Data.Hunts} moves {web.Data.Moves} fedScavengerSamples {scavenges}");
+                        return;
+                    }
+                    w.EcologyPreset="DEVELOPMENT_FAST";
+                    int target=stage==11?25:stage==12?50:100;
                     if(frames==0)
                     {
                         w.Experiment=Trial.Baseline;
@@ -174,7 +195,7 @@ namespace Pestilentia.Tests
                         if(!w.Player.Flying) w.Player.SwitchView();
                         var pop=w.Residents;
                         pop.Eco.Clock.Paused=true;
-                        for(int i=0;i<300 && pop.Eco.Living<target;i++) pop.Spawn((Species)(i%4));
+                        for(int i=0;i<300 && pop.Eco.Living<target;i++) pop.Spawn((Species)(i%(int)Species.Human));
                         pop.Eco.Reproduction=false;pop.Combat=false;
                         Check(pop.Eco.Living==target,"stress setup");
                         if(target==100)
@@ -192,7 +213,7 @@ namespace Pestilentia.Tests
                     double elapsed=Time.realtimeSinceStartupAsDouble-start;
                     Verify(e);
                     Debug.Log($"PERF {e.Living} reduced {e.Reduced} stocks {e.Pop.Foods.Count} Editor frame {elapsed*10:F3}ms tick {cost*10:F3}ms motor EMA {motion/100:F3}ms allocated {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576}MiB");
-                    frames=0;if(++stage>7) Finish(0);
+                    frames=0;if(++stage>13) Finish(0);
                 }
                 catch(Exception ex){Debug.LogException(ex);Finish(1);}
             }

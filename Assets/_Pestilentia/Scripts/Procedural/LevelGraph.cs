@@ -27,7 +27,8 @@ namespace Pestilentia.Procedural
     [System.Serializable]
     public sealed class RegionNode
     {
-        public int Id,Depth;
+        public int Id,Depth,Band,Route;
+        public bool Stratified;
         public Role Role;
         public Shape Shape;
         public Vector2Int Cell;
@@ -40,19 +41,26 @@ namespace Pestilentia.Procedural
         public float Extent(Vector3 axis)=>Mathf.Abs(axis.x)>.5f?X:Z;
         public bool Roof=>Shape==Shape.Cave || Shape==Shape.Cathedral;
     }
+    public enum Passage { Tunnel, Shaft, Terrace, Cleft, Bridge, Gallery }
     [System.Serializable]
     public sealed class Link
     {
         public int A,B;
         public float Width;
         public Vector3[] Path;
+        public Vector3[] Shelf=System.Array.Empty<Vector3>();
+        public Passage Kind;
+        [System.NonSerialized] public bool Closed;
+        public bool Bridge=>Kind==Passage.Bridge;
         public Vector3 From=>Path[1];
         public Vector3 To=>Path[^2];
     }
     [System.Serializable]
     public sealed class LevelGraph
     {
-        public const int Version=1;
+        public const int Version=3;
+        public bool Legacy;
+        public int Revision=>Legacy?2:Version;
         public int Seed,Main,Attempt,Branches,Resources,Hazards,Anchors;
         public string Biome;
         public bool Fallback;

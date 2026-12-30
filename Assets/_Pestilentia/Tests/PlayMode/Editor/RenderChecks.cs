@@ -20,10 +20,29 @@ namespace Pestilentia.Tests
             try
             {
                 ShaderUtil.allowAsyncCompilation=false;
-                foreach(var size in new[]{new Vector2Int(1920,1080),new Vector2Int(1920,1200),new Vector2Int(3440,1440)})
-                foreach(ResolutionPreset height in Enum.GetValues(typeof(ResolutionPreset)))
+                var options=new Campaign.FlightOptions{Brightness=.25f,Dither=.42f};
+                float volume=AudioListener.volume;
+                foreach(var size in new[]{new Vector2Int(1280,720),new(1920,1080),new(2560,1440),new(3440,1440),new(1024,640)})
+                for(int i=0;i<3;i++)
                 {
-                    view.Settings.Resolution=height;
+                    var segment=Campaign.InstrumentLayout.Segment(new Rect(0,0,408,32),i,3);
+                    var row=new Rect(216,0,192,31);
+                    var rail=Campaign.InstrumentLayout.Rail(row);
+                    for(int t=0;t<=100;t++)
+                    {
+                        var handle=Campaign.InstrumentLayout.Handle(rail,t/100f);
+                        if(handle.center.y!=row.center.y || handle.xMin<rail.xMin || handle.xMax>rail.xMax ||
+                            segment.width!=132 || segment.x!=i*138)throw new Exception("Control geometry");
+                    }
+                    int height=720-180*i;
+                    options.Choose(i);
+                    var copy=JsonUtility.FromJson<Campaign.FlightOptions>(JsonUtility.ToJson(options));
+                    copy.Apply(camera);AudioListener.volume=volume;
+                    float scale=Campaign.ConsoleUI.Scale(size.x,size.y);
+                    if(Campaign.FlightOptions.Labels[i]!=height+"p" || copy.ImageHeight!=height ||
+                        Campaign.FlightOptions.Normalize(copy.Preset,1)!=copy.Preset ||
+                        view.Settings.Exposure!=options.Brightness || view.Settings.Intensity!=options.Dither ||
+                        450*scale>size.x || 512*scale>size.y)throw new Exception("Settings mapping");
                     view.Apply(size.x,size.y);
                     var rt=view.Target;
                     if(rt.height!=(int)height || Mathf.Abs(rt.width-(float)size.x*rt.height/size.y)>.51f ||
@@ -77,7 +96,7 @@ namespace Pestilentia.Tests
                 view.Select(0);
                 if(view.Settings.Resolution!=ResolutionPreset.Balanced) throw new Exception("Profile mutated.");
                 view.Apply(Screen.width,Screen.height);
-                Debug.Log("Retro check passed. 12 target combinations and 12 camera captures.");
+                Debug.Log("Retro check passed. 15 target combinations and 12 camera captures.");
             }
             finally
             {

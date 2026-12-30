@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Pestilentia.Rendering
 {
-    public enum ResolutionPreset { Sharp = 540, Balanced = 360, Retro = 270, Extreme = 180 }
+    public enum ResolutionPreset { Sharp = 540, Balanced = 360, EnhancedRetro = 720 }
 
     [CreateAssetMenu(menuName = "Pestilentia/Retro render profile")]
     public sealed class RetroRenderProfile : ScriptableObject

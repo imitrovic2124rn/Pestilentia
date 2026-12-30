@@ -36,6 +36,11 @@ namespace Pestilentia.Campaign
             }
             catch(Exception ex){message="Cannot load. "+ex.Message;value=null;return false;}
         }
+        private static void Preserve(string path)
+        {
+            string copy=path+".beta1";
+            if(!File.Exists(copy))File.Copy(path,copy);
+        }
         public bool Write(Checkpoint value,out string message)
         {
             message="Checkpoint already in progress.";
@@ -53,7 +58,14 @@ namespace Pestilentia.Campaign
                     if(bytes.Length>16000000) throw new InvalidDataException("Checkpoint too large.");
                     f.Write(bytes,0,bytes.Length);f.Flush(true);
                 }
-                if(File.Exists(FileName)) File.Replace(temp,FileName,Read(out _,out _)?FileName+".bak":null);
+                if(File.Exists(FileName))
+                {
+                    bool valid=Read(out var old,out _);
+                    if(valid && old.Format==3 && old.Generation==2)Preserve(FileName);
+                    if(valid && Read(out var previous,out _,true) && previous.Format==3 && previous.Generation==2)
+                        Preserve(FileName+".bak");
+                    File.Replace(temp,FileName,valid?FileName+".bak":null);
+                }
                 else File.Move(temp,FileName);
                 message="Checkpoint stored";return true;
             }
@@ -73,7 +85,8 @@ namespace Pestilentia.Campaign
         public static void Launch(int seed,Checkpoint checkpoint=null,bool preview=false)
         {
             Preview=preview;Restore=checkpoint;
-            Story=checkpoint?.Story??new Journey{Seed=seed};
+            Story=checkpoint?.Story??new Journey{Seed=seed,Variant=RoutePlan.Variant(seed)};
+            if(!Test && !preview){PlayerPrefs.SetInt("flight.previousSeed",Story.Seed);PlayerPrefs.Save();}
             UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Procedural_World");
         }
     }

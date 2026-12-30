@@ -22,8 +22,47 @@ namespace Pestilentia.Evolution
             if(high) foreach(var d in Profile.Traits){Grant(d);State.Integrate(d,Profile,true,true);}
             Rebind();
         }
+        private bool _scanTools,_showCone;
+        private void ScannerTools()
+        {
+            if(GUILayout.Button("VF-4   /   SCANNER"))_scanTools=!_scanTools;
+            if(!_scanTools)return;
+            GUILayout.Label($"{InstrumentState}   Travel {Travel:P0}   Scan {Science.Progress:P0}\n{Science.Label}  {Science.Subject?.name}\n{Science.Details}");
+            if(Science.Progress>0)
+                GUILayout.Label($"Distance {Vector3.Distance(Pilot.View.transform.position,Science.Point):F1} m   Visible {Science.Loss==0}   Confidence {Science.Confidence:P0}\nGrace {Mathf.Max(0,Profile.GraceSeconds-Science.Loss):F2}s");
+            float Tune(string key,float value,float min,float max)
+            {
+                return Pestilentia.Campaign.FieldUI.Row(key,value,min,max);
+            }
+            Profile.Range=Tune("Range",Profile.Range,3,20);
+            Profile.AcquireDegrees=Tune("Acquire",Profile.AcquireDegrees,3,16);
+            Profile.RetainDegrees=Tune("Retain",Profile.RetainDegrees,Profile.AcquireDegrees,40);
+            Profile.GraceSeconds=Tune("Grace",Profile.GraceSeconds,0,2);
+            Profile.DecaySeconds=Tune("Decay",Profile.DecaySeconds,.15f,4);
+            Profile.SwitchMargin=Tune("Switch margin",Profile.SwitchMargin,0,1);
+            Profile.DrawSeconds=Tune("Draw",Profile.DrawSeconds,.15f,1.6f);
+            Profile.StowSeconds=Tune("Holster",Profile.StowSeconds,.15f,1.6f);
+            for(int i=0;i<Profile.SurveySeconds.Length;i++)
+                Profile.SurveySeconds[i]=Tune(((Ecology.Species)i).ToString(),Profile.SurveySeconds[i],.5f,5);
+            if(GUILayout.Button(_requested?"Preview holster":"Preview draw"))ToggleScanner();
+            if(GUILayout.Button("Reset equipment"))CancelScanner();
+            _showCone=GUILayout.Toggle(_showCone,"Scene view tracking cones");
+        }
+        private void OnDrawGizmos()
+        {
+            if(!_showCone || !Pilot)return;
+            var eye=Pilot.View.transform;
+            foreach(float degrees in new[]{Profile.AcquireDegrees,Profile.RetainDegrees})
+            {
+                Gizmos.color=degrees==Profile.AcquireDegrees?Color.green:Color.yellow;
+                for(int j=0;j<12;j++)
+                    Gizmos.DrawRay(eye.position,eye.rotation*Quaternion.Euler(0,0,j*30)*Quaternion.Euler(degrees,0,0)*Vector3.forward*Profile.Range);
+            }
+            if(Science.Progress>0)Gizmos.DrawLine(eye.position,Science.Point);
+        }
         private void Developer()
         {
+            if(Debug.isDebugBuild)ScannerTools();
             if(!Debug.isDebugBuild) return;
             if(GUILayout.Button("EVOLUTION   /   DEV overrides")) _expanded=!_expanded;
             if(!_expanded) return;
@@ -45,7 +84,7 @@ namespace Pestilentia.Evolution
             if(GUILayout.Button("Acquire selected")) Adopt(d,true,true);
             if(GUILayout.Button("Human / reset progression")) TestBuild(false);
             if(GUILayout.Button("Assimilated / full test build")) TestBuild(true);
-            int value=Mathf.RoundToInt(GUILayout.HorizontalSlider(State.Assimilation,0,100));
+            int value=Mathf.RoundToInt(Pestilentia.Campaign.FieldUI.Row("Integration",State.Assimilation,0,100));
             if(value!=State.Assimilation){State.Set(Profile,value);Apply();}
             if(GUILayout.Button("Restore energy")) State.Energy=Max;
             Infinite=GUILayout.Toggle(Infinite,"Infinite energy");

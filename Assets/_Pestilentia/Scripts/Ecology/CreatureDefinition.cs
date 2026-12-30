@@ -4,7 +4,7 @@ using Pestilentia.Procedural;
 
 namespace Pestilentia.Ecology
 {
-    public enum Species { Skitter, Hollowstalker, Carapace, VeilDrifter, Human }
+    public enum Species { Skitter, Hollowstalker, Carapace, VeilDrifter, CeilingLurker, Bloodweaver, RiftHound, MimicBloom, PaleWanderer, Spindlemaw, Ripperback, SiphonWraith, BroodSentinel, Human }
     public enum Relation { Ignore, Watch, Danger, Prey, Intruder }
     public enum Act { Rest, Wander, Explore, Feed, Investigate, Observe, Shelter, Flee, Patrol, Stalk, Pursue, Attack, Retreat, Search, Warn, Charge, Return, Dead }
     [System.Serializable]
@@ -28,6 +28,13 @@ namespace Pestilentia.Ecology
         public float Territory,Warning=7,Defense=5,Leash=9;
         public bool Grazer=true,Predator;
         public Strike Attack;
+        public float Shell=.65f,Limbs=.8f,Senses=1.25f,BreakAt=48,CallRange=10;
+        public Color Pigment=Color.white;
+        public string Study;
+        public float Multiplier(Organ organ,bool broken=false)=>organ switch
+        {
+            Organ.Plate=>broken?1.12f:Shell,Organ.Support=>Limbs,Organ.Sensor=>Senses,_=>1
+        };
         public AudioClip Step,Alert,Hurt,Bite,Death,Meal;
     }
 }

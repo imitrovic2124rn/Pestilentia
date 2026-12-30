@@ -9,13 +9,13 @@ namespace Pestilentia.Evolution
     {
         private readonly PlayerEvolution _e;
         private readonly List<Mesh> _owned=new();
-        private Transform _hand,_scanner,_cloud;
+        private Transform _hand,_scanner,_cloud,_mount,_meter,_needle;
         public EvolutionRig(PlayerEvolution e)=>_e=e;
         public void Dispose()
         {
             foreach(var m in _owned) Object.Destroy(m);
             _owned.Clear();
-            foreach(var t in new[]{_hand,_scanner,_cloud}) if(t){t.gameObject.SetActive(false);Object.Destroy(t.gameObject);}
+            foreach(var t in new[]{_hand,_mount,_cloud}) if(t){t.gameObject.SetActive(false);Object.Destroy(t.gameObject);}
         }
         public void Build()
         {
@@ -76,19 +76,33 @@ namespace Pestilentia.Evolution
             }
             _hand=Bake(s,"Telemetry gauntlet");
             s=new StoneMesh(1e-13f);
-            Rib(new(0,0,.08f),new(0,.142f,.08f),.042f,9);
-            Rib(new(0,.138f,.019f),new(0,.138f,.16f),.081f,6,.79f);
-            Rib(new(0,.138f,.008f),new(0,.138f,.021f), .068f,9,.8f);
-            Rib(new(0,.138f,.006f),new(0,.138f,.009f),.058f,6,.79f);
-            Rib(new(0,.138f,.003f),new(0,.138f,.006f),.053f,9,.79f);
-            for(int i=-2;i<=2;i++)
-            {
-                var v=new Vector3(.015f*i,.123f,.001f);
-                Rib(v,v+Vector3.up*(.046f-.011f*Mathf.Abs(i)),.004f,5);
-            }
+            _mount=new GameObject("Scanner mount").transform;
+            _mount.SetParent(cam,false);
+            Rib(new(0,-.04f,.08f),new(0,.112f,.08f),.033f,9);
+            s.Box(new(0,.114f,.082f),new(.147f,.105f,.132f),6);
+            s.Box(new(0,.117f,.016f),new(.142f,.101f,.019f),7);
+            s.Box(new(0,.118f,.004f),new(.123f,.078f,.011f),9);
             for(int i=-1;i<=1;i+=2)
-                Rib(new(.06f*i,.154f,.102f),new(.069f*i,.21f,.196f),.013f,8);
-            _scanner=Bake(s,"VF-4 differential probe");
+            {
+                s.Box(new(.075f*i,.115f,.07f),new(.012f,.098f,.136f),9);
+                Rib(new(.066f*i,.13f,.088f),new(.063f*i,.18f,.21f),.014f,6);
+                Rib(new(.063f*i,.18f,.21f),new(.062f*i,.19f,.22f),.012f,5);
+                s.Box(new(.049f*i,.166f,.066f),new(.034f,.009f,.091f),8);
+                for(int j=0;j<4;j++)s.Box(new(.078f*i,.094f+j*.012f,.051f),new(.013f,.004f,.045f),6);
+            }
+            for(int i=-5;i<=5;i++)s.Box(new(.0095f*i,.143f,-.002f),new(.002f,i%5==0?.009f:.004f,.002f),6);
+            s.Box(new(0,.119f,-.002f),new(.093f,.0015f,.002f),6);
+            s.Box(new(-.052f,.091f,-.003f),new(.006f,.007f,.002f),8);
+            _scanner=Bake(s,"VF-4 field spectrometer");
+            _scanner.SetParent(_mount,false);
+            s=new StoneMesh(1e-13f);
+            s.Box(new(.046f,0,0),new(.092f,.007f,.003f),5);
+            _meter=Bake(s,"Integration");_meter.SetParent(_scanner,false);
+            _meter.localPosition=new Vector3(-.043f,.091f,-.003f);
+            s=new StoneMesh(1e-13f);
+            for(int i=-2;i<=2;i++)s.Box(new(.006f*i,0,0),new(.003f,.032f/(1+Mathf.Abs(i)),.003f),5);
+            _needle=Bake(s,"Signal");_needle.SetParent(_scanner,false);
+            foreach(var part in new[]{_hand,_scanner,_meter,_needle,_mount})part.gameObject.layer=2;
             s=new StoneMesh(1e-13f);
             for(int i=0;i<64;i++)
             {
@@ -104,9 +118,9 @@ namespace Pestilentia.Evolution
         {
             var p=_e.Pilot;
             bool show=(!p.Blocked || p.CampaignRun && p.CampaignRun.ShowHands) && !p.Flying;
-            bool scan=show && _e.Scanning;
+            bool scan=show && _e.Travel>.35f && !_e.User.Vitals.Dead;
             _hand.gameObject.SetActive(scan || show && _e.Visuals && (_e.State.Owned.Count>0 || _e.Stage>0));
-            _scanner.gameObject.SetActive(scan);
+            _mount.gameObject.SetActive(scan);
             float h=.37f*Mathf.Tan(p.View.fieldOfView*Mathf.Deg2Rad*.5f);
             float lift=p.Settings.ReducedMotion?0:Mathf.Sin(Time.time*2)*.002f;
             float pulse=_e.EchoTime>0?Mathf.Sin(Time.time*8):_e.CloudTime>0?1:0;
@@ -116,14 +130,29 @@ namespace Pestilentia.Evolution
             float reach=Mathf.SmoothStep(0,1,_e.Extension);
             _hand.localPosition=Vector3.Lerp(_hand.localPosition,new Vector3(-.047f,-.064f,.52f),reach);
             _hand.localRotation*=Quaternion.Euler(-23*reach,17*reach,-53*reach);
-            if(_e.GuardTime>0 && !scan && !_e.Attacking)
+            _hand.localScale=Vector3.one;
+            if(scan)
             {
-                _hand.localPosition=new Vector3(-.115f,-.084f,.29f);
-                _hand.localRotation=Quaternion.Euler(-39,21,52);
-                _hand.localScale=new Vector3(1.32f,1.42f,1.14f);
+                var kit=_e.Profile;
+                float u=Mathf.InverseLerp(.35f,1,_e.Travel);
+                float ease=Mathf.Clamp01(kit.ProbeCurve.Evaluate(u));
+                float arc=Mathf.Sin(Mathf.PI*ease);
+                float sway=p.Settings.ReducedMotion?0:1;
+                float step=Mathf.Sin(Time.time*9)*p.Motor.Intensity*sway;
+                float settle=Mathf.Sin(u*6.283f)*arc*sway;
+                var rest=kit.ProbeRest;
+                rest.x*=Mathf.Min(1,p.View.aspect/.95f);
+                rest.y+=.19f-h*.61f;
+                var at=Vector3.Lerp(kit.ProbeHidden,rest,ease)+new Vector3(-.045f*arc,.035f*arc+lift+.006f*step,-.04f*settle);
+                var turn=Quaternion.Slerp(Quaternion.Euler(kit.ProbeTilt),Quaternion.Euler(-5,-19,-4),ease);
+                turn*=Quaternion.Euler(6*settle,0,step*1.3f);
+                _mount.SetLocalPositionAndRotation(at,turn);
+                _hand.SetLocalPositionAndRotation(at+turn*new Vector3(-.012f,-.042f,.027f),turn*Quaternion.Euler(-9*arc,0,-14-12*arc));
+                _hand.localScale=Vector3.one;
+                _meter.localScale=new Vector3(Mathf.Max(.015f,_e.Science.Progress),1,1);
+                _needle.localPosition=new Vector3(.038f*Mathf.Sin(Time.time*3)*(1-_e.Science.Confidence),.119f,-.004f);
+                _needle.localScale=new Vector3(1,.18f+.82f*_e.Science.Confidence,1);
             }
-            else _hand.localScale=Vector3.one;
-            _scanner.localPosition=_hand.localPosition+new Vector3(.022f,.037f,0);
             _cloud.gameObject.SetActive(_e.CloudTime>0);
             if(_e.CloudTime>0)
             {

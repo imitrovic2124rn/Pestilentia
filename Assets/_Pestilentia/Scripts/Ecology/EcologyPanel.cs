@@ -13,9 +13,9 @@ namespace Pestilentia.Ecology
         private bool _open,_web,_events,_local;
         private static readonly string[] Profiles={"BALANCED","DEVELOPMENT_FAST","SLOW_ECOLOGY"};
         private static readonly string[] Trials=Enum.GetNames(typeof(Trial));
-        private static readonly string[] SpeciesNames={"Any","Skitter","Hollowstalker","Carapace","VeilDrifter"};
+        private static readonly string[] SpeciesNames={"Any","Skitter","Hollowstalker","Carapace","VeilDrifter","CeilingLurker","Bloodweaver","RiftHound","MimicBloom","PaleWanderer","Spindlemaw","Ripperback","SiphonWraith","BroodSentinel"};
         private static readonly string[] Layers={"Off","Density","Food","Predators","Suitability","Territories","Routes","Disturbance"};
-        private static readonly Color[] Pens={new(.5f,1,.78f),new(1,.44f,.34f),new(1,.82f,.39f),new(.68f,.62f,1)};
+        private static readonly Color[] Pens={new(.5f,1,.78f),new(1,.44f,.34f),new(1,.82f,.39f),new(.68f,.62f,1),Color.grey,Color.red,Color.cyan,Color.magenta,Color.white,new(.87f,.32f,.54f),new(.71f,.44f,.22f),new(.17f,.7f,.65f),new(.62f,.63f,.14f)};
         public int Layer {get;private set;}
         public EcologyPanel(Ecosystem eco)
         {
@@ -47,10 +47,10 @@ namespace Pestilentia.Ecology
             if(!_open) return;
             var p=_e.Pop;var w=p.World;var d=_e.Data;var clock=_e.Clock;
             var c=d.Sample(p.Foods);
-            GUILayout.Label($"{d.Profile}   {clock.Now:F1}s   x{clock.Speed:F1}\nLiving {_e.Living}   Distant {_e.Reduced}\nS / H / C / V   {string.Join(" / ",c.Counts)}\nBirths {d.Births}   Deaths {d.Deaths}   Ready {_e.Ready}\nMoving {_e.Traveling}   Transfers {d.Moves}   Hunts {d.Hunts}\nStock {c.Food:F2}   Empty {p.Foods.Count(f=>f.Exhausted)}\nBodies {p.Foods.Count(f=>f.Remains)}   Mass {c.Carrion:F2}\nTick {_e.TickMs:F3} ms   Motor {_e.MovementMs:F3} ms\nKills {string.Join("/",d.Kills)}   Samples {d.Samples}\nExhausted by player {d.Depleted}   Impact {d.Footprint:F2}");
+            GUILayout.Label($"{d.Profile}   {clock.Now:F1}s   x{clock.Speed:F1}\nLiving {_e.Living}   Distant {_e.Reduced}\nBy species   {string.Join(" / ",c.Counts)}\nBirths {d.Births}   Deaths {d.Deaths}   Ready {_e.Ready}\nMoving {_e.Traveling}   Transfers {d.Moves}   Hunts {d.Hunts}\nStock {c.Food:F2}   Empty {p.Foods.Count(f=>f.Exhausted)}\nBodies {p.Foods.Count(f=>f.Remains)}   Mass {c.Carrion:F2}\nTick {_e.TickMs:F3} ms   Motor {_e.MovementMs:F3} ms\nKills {string.Join("/",d.Kills)}   Samples {d.Samples}\nExhausted by player {d.Depleted}   Impact {d.Footprint:F2}");
             clock.Paused=GUILayout.Toggle(clock.Paused,"Pause ecology");
             if(clock.Paused && GUILayout.Button("Step 0.05 s")) _e.Step();
-            clock.Speed=GUILayout.HorizontalSlider(clock.Speed,.25f,16);
+            clock.Speed=Pestilentia.Campaign.FieldUI.Row("Eco speed",clock.Speed,.25f,16);
             if(GUILayout.Button("Normal ecological speed")) clock.Speed=1;
             if(GUILayout.Toggle(_e.Observer,"Neutral observer / F6")!=_e.Observer) w.Player.SwitchView();
             _e.Reproduction=GUILayout.Toggle(_e.Reproduction,"Reproduction");
@@ -62,8 +62,7 @@ namespace Pestilentia.Ecology
             _trial=GUILayout.SelectionGrid(_trial,Trials,2);
             if(_trial==1)
             {
-                GUILayout.Label($"Remove {w.Removal:P0} of predators");
-                w.Removal=GUILayout.HorizontalSlider(w.Removal,0,1);
+                w.Removal=Pestilentia.Campaign.FieldUI.Row("Cull fraction",w.Removal,0,1);
             }
             if(GUILayout.Button("Reset world and apply trial"))
             {
@@ -80,8 +79,7 @@ namespace Pestilentia.Ecology
                         w.Player.Observe(pt+new Vector3(0,4,-4),pt);
                     }
             }
-            GUILayout.Label("REGION   "+_region);
-            _region=Mathf.RoundToInt(GUILayout.HorizontalSlider(_region,0,d.Regions.Length-1));
+            _region=Mathf.RoundToInt(Pestilentia.Campaign.FieldUI.Row("Region",_region,0,d.Regions.Length-1));
             var r=d.Regions[_region];
             GUILayout.Label($"{w.Environment.Zone(w.Graph.Nodes[_region]).Type}\nResidents {string.Join("/",r.Count)}\nLoad {r.Load:F1} / {r.Capacity}   Territory {r.Territories}\nFood {r.Food:F2} / {r.Max:F2}   Recycled {r.Nutrients:F2}\nRisk {r.Hazard:F2}   Predators {r.Predators:F2}\nPressure {r.Pressure:F2}   Disturbance {r.Shock:F2}\nArrivals {r.In.Sum()}   Departures {r.Out.Sum()}");
             var stocks=p.Foods.Where(f=>f.Room==_region && !f.Remains).ToArray();
@@ -96,13 +94,13 @@ namespace Pestilentia.Ecology
             GUILayout.Label("WORLD MAP   /   grey to gold");
             Layer=GUILayout.SelectionGrid(Layer,Layers,2);
             _chart=GUILayout.SelectionGrid(_chart,new[]{"Hide plots","Residents","Resources","Vital events","Local shock"},2);
-            if(_chart==1) Graph("S / H / C / V",4,(s,i)=>s.Counts[i]);
+            if(_chart==1) Graph("Resident counts",13,(s,i)=>s.Counts[i]);
             if(_chart==2) Graph("Stock / carrion / eaten / regrown",4,(s,i)=>i switch{0=>s.Food,1=>s.Carrion,2=>s.Consumed,_=>s.Regrown});
             if(_chart==3) Graph("Total births / deaths",2,(s,i)=>i==0?s.Births:s.Deaths);
             if(_chart==4) Graph("Shock in "+_region,1,(s,i)=>s.Disturbance[_region]);
             if(_chart>0)
             {
-                string[] labels=_chart switch {1=>new[]{"Skitter","Hunter","Grazer","Drifter"},2=>new[]{"Stock","Carrion","Eaten","Regrown"},3=>new[]{"Births","Deaths"},_=>new[]{"Shock"}};
+                string[] labels=_chart switch {1=>new[]{"S","H","C","V","L","B","R","M","P","Sp","Ri","W","G"},2=>new[]{"Stock","Carrion","Eaten","Regrown"},3=>new[]{"Births","Deaths"},_=>new[]{"Shock"}};
                 GUILayout.BeginHorizontal();
                 for(int i=0;i<labels.Length;i++){GUI.color=Pens[i];GUILayout.Label(labels[i]);}
                 GUI.color=Color.white;GUILayout.EndHorizontal();

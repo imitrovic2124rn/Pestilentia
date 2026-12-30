@@ -73,7 +73,7 @@ namespace Pestilentia.Tests
                     EditorApplication.QueuePlayerLoopUpdate();
                     if(step==0)
                     {
-                        hunter=pop.All.First(x=>x.D.Predator && pop.All.Exists(y=>y.D.Kind==Species.Skitter && x.Motor.Room==y.Motor.Room));
+                        hunter=pop.All.First(x=>x.D.Kind==Species.Hollowstalker && pop.All.Exists(y=>y.D.Kind==Species.Skitter && x.Motor.Room==y.Motor.Room));
                         prey=pop.All.First(x=>x.D.Kind==Species.Skitter && x.Motor.Room==hunter.Motor.Room);
                         a=pop.All.First(x=>x.D.Kind==Species.Skitter && !pop.All.Exists(y=>y.D.Predator && y.Motor.Room==x.Motor.Room));
                         Debug.Log($"Start probes t={Time.time} dt={Time.deltaTime} scale={Time.timeScale}");a.Mind.Hunger=1;
@@ -81,13 +81,14 @@ namespace Pestilentia.Tests
                         foreach(var x in pop.All)
                         {
                             Require(x.D.Habitats.Contains(w.Environment.Zone(x.Motor.Room).Cover),"habitat");
-                            Require(CreatureMotor.Fit(x.D,x.Home,out _),"valid start");
+                            Require(CreatureMotor.Fit(x.D,x.Home,out _),"valid start "+x.name);
                             Require(x.Mind.Bold>=.84f && x.Mind.Bold<=1.16f,"bounded variation");
                         }
                         Require(!CreatureMotor.Fit(a.D,Vector3.up*500,out _),"unreachable ground");
                         prey.Paused=true;hunter.Paused=true;
                         Require(pop.All.All(x=>x.Motor.Room.Id!=0),"safe landing");
-                        Require(pop.All[1].Mind.Hunger<1 && pop.All[1].Mind.Bold!=a.Mind.Bold,"independent");
+                        var sibling=pop.All.First(x=>x!=a && x.D==a.D);
+                        Require(sibling.Mind.Hunger<1 && sibling.Mind.Bold!=a.Mind.Bold && sibling.Wounds!=a.Wounds,"independent");
                         began=Time.timeSinceLevelLoad;step++;
                     }
                     if(step==1 && Time.timeSinceLevelLoad>began+5)
@@ -101,7 +102,12 @@ namespace Pestilentia.Tests
                     {
                         Require(a.Mind.Current==Act.Flee,"noise response "+a.Mind.Current);
                         Debug.Log("Skitter feeding and acoustic escape passed");
-                        foreach(var x in pop.All) x.Paused=x!=hunter;
+                        // Pausing a bystander does not hide it from perception. Isolate this two-actor search.
+                        foreach(var x in pop.All)
+                        {
+                            x.Paused=x!=hunter;
+                            if(x!=hunter && x!=prey)x.transform.position+=Vector3.up*90;
+                        }
                         var center=hunter.Motor.Room.Center;
                         hunter.Paused=false;
                         hunter.transform.SetPositionAndRotation(center,Quaternion.identity);
@@ -124,6 +130,8 @@ namespace Pestilentia.Tests
                     if(step==4 && Time.timeSinceLevelLoad>began+.5f)
                     {
                         Require(hunter.Mind.Current==Act.Retreat,"injured retreat");
+                        foreach(var x in pop.All)if(x!=hunter && x!=prey)x.transform.position-=Vector3.up*90;
+                        Physics.SyncTransforms();
                         Debug.Log("Predator capture, search and retreat passed");
                         var c=pop.All.First(x=>x.D.Territory>0);
                         var brain=c.Mind;

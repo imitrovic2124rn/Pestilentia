@@ -11,7 +11,8 @@ namespace Pestilentia.Ecology
             var delta=p-a.Eye;
             float distance=delta.magnitude;
             delta.y=0;
-            return distance<=a.D.Sight && (distance<=a.D.Near ||
+            if(a.D.Kind==Species.CeilingLurker)return distance<=a.D.Sight*(1-a.Wounds.Blind*.5f) && p.y<a.Eye.y && Clear(a.Eye,p);
+            return distance<=a.D.Sight*(1-a.Wounds.Blind*.52f) && (distance<=a.D.Near ||
                 Vector3.Dot(a.transform.forward,delta.normalized)>=Mathf.Cos(a.D.Fov*Mathf.Deg2Rad*.5f)) && Clear(a.Eye,p);
         }
         public static void Scan(Creature a,float elapsed)
@@ -33,14 +34,20 @@ namespace Pestilentia.Ecology
                     if(eco.PlayerRelation!=null) r=eco.PlayerRelation(a,r);
                     r=a.Colony.World.Player.Biology.Recognize(a,r,out bias);
                 }
+                if(d.Kind==Species.Ripperback && r==Relation.Prey && m.Hunger<eco.Profile.HuntThreshold &&
+                    Vector3.Distance(a.Home,point)<d.Warning)r=Relation.Intruder;
                 if(r==Relation.Prey)
                 {
-                    if(h==m.Visible && m.Focus>12)
+                    if(h==m.Visible && m.Focus>12*m.Bold)
                     {
                         m.Abandoned=h;m.IgnoreUntil=eco.Clock.Now+d.Memory;
                     }
                     if(!eco.Predation || m.Hunger<eco.Profile.HuntThreshold ||
                        h==m.Abandoned && eco.Clock.Now<m.IgnoreUntil) return;
+                }
+                if(d.Kind==Species.Bloodweaver && r==Relation.Watch && h.Current<h.Maximum*.38f)
+                {
+                    m.Sound=point;m.Heard=1.1f;m.Event="weak movement";return;
                 }
                 if(r==Relation.Ignore) return;
                 float dist=Vector3.Distance(a.At,h.transform.position);

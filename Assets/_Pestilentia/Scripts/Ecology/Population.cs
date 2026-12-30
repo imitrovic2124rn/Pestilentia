@@ -11,11 +11,32 @@ namespace Pestilentia.Ecology
     {
         public readonly WorldGenerationCoordinator World;
         public readonly Ecosystem Eco;
+        internal readonly EcologicalEncounterDirector Director;
         public IReadOnlyList<CreatureDefinition> Definitions=>_species;
         public readonly List<Creature> All=new();
         public readonly List<Meal> Foods=new();
         internal readonly Dictionary<(int,int),(Mesh mesh,Material[] materials)> Parts=new();
         internal readonly List<Mesh> Meshes=new();
+        private readonly Dictionary<Species,Material> _skins=new();
+        internal Material Skin(CreatureDefinition d)
+        {
+            if(_skins.TryGetValue(d.Kind,out var cached))return cached;
+            var skin=new Material(World.Profiles[World.ProfileIndex].Biome.Bone){name=d.Title+" | cuticle"};
+            var tex=new Texture2D(32,32,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Repeat};
+            var rng=new Stream(708,(int)d.Kind,2,3);
+            for(int y=0;y<32;y++)for(int x=0;x<32;x++)
+            {
+                float seam=Mathf.Cos((x*2+(int)d.Kind*y+3*Mathf.Sin(y*Mathf.PI/8))*Mathf.PI/16);
+                float pore=rng.Range(.77f,1.14f);
+                float edge=seam>.83f?.48f:seam>.61f?1.28f:1;
+                var c=Color.Lerp(d.Pigment,new Color(.95f,.81f,.48f),rng.Chance(.047f)?.47f:0);
+                tex.SetPixel(x,y,c*(edge*pore));
+            }
+            tex.Apply(false,true);
+            skin.SetTexture("_BaseMap",tex);skin.SetColor("_BaseColor",Color.white);
+            skin.SetTextureScale("_BaseMap",new Vector2(4,4));
+            _skins.Add(d.Kind,skin);return skin;
+        }
         public readonly Health Human;
         public readonly PlayerSurvivalProfile Exposure;
         public readonly bool Sandbox;
@@ -34,14 +55,15 @@ namespace Pestilentia.Ecology
             go.transform.SetPositionAndRotation(x.At,Quaternion.Euler(0,x.Yaw,0));
             var a=go.AddComponent<Creature>();
             a.Init(this,d,World.Graph.Nodes[x.Room],x.Id);
-            a.Region=x.Region;a.Home=x.Home;a.Age=x.Age;a.Fasting=x.Fasting;a.TerritorySince=x.Since;
+            a.Wounds=x.Wounds;a.Bound=x.Bound;
+            a.Region=x.Region;a.Home=x.Home;a.Canopy?.Reset();a.Age=x.Age;a.Fasting=x.Fasting;a.TerritorySince=x.Since;
             a.NextBirth=x.Breed;a.NextMove=x.Move;a.Diet=Eco.Profile.For(x.Kind);
             a.Mind.Hunger=x.Hunger;a.Mind.Fear=x.Fear;a.Mind.Fatigue=x.Fatigue;a.Mind.Anger=x.Anger;
             a.Life.RestoreSnapshot(x.HP);a.Life.Exposure.RestoreSnapshot(x.Exposure);
             if(x.HP<=0)
             {
-                a.Mind.Current=Act.Dead;go.GetComponent<Collider>().enabled=false;
-                a.DeathTime=x.Death;a.Bound=x.Bound;
+                a.Mind.Current=Act.Dead;a.DisableBody();
+                a.DeathTime=x.Death;
             }
             _serial=Mathf.Max(_serial,x.Id);
             All.Add(a);return a;
@@ -59,6 +81,7 @@ namespace Pestilentia.Ecology
             _species=Resources.LoadAll<CreatureDefinition>("Fauna");
             System.Array.Sort(_species,(x,y)=>x.Kind.CompareTo(y.Kind));
             Eco=new Ecosystem(this);
+            Director=new EcologicalEncounterDirector(this);
             Seed();
             user.Biology.Science.Seed(this,_root);
             Eco.Begin();
@@ -67,11 +90,13 @@ namespace Pestilentia.Ecology
         }
         public void Dispose()
         {
+            Inspector?.ClosePreview();
             Eco.Dispose();
             if(World.Player && World.Player.Motor) World.Player.Motor.Changed-=Step;
             if(_gun){_gun.Fired-=Shot;_gun.Impacted-=Impact;}
             foreach(var mesh in Meshes) Object.Destroy(mesh);
-            Parts.Clear();Meshes.Clear();All.Clear();Foods.Clear();
+            foreach(var m in _skins.Values){Object.Destroy(m.GetTexture("_BaseMap"));Object.Destroy(m);}
+            _skins.Clear();Parts.Clear();Meshes.Clear();All.Clear();Foods.Clear();
         }
         private void Step(MovementSample s)
         {
@@ -180,10 +205,22 @@ namespace Pestilentia.Ecology
                     if(!CreatureSenses.Clear(p+Vector3.up*.4f,q+Vector3.up*.4f)) continue;
                     Fan(n.Id,q,s.Kind==SiteKind.Crown?FoodKind.Crown:FoodKind.Veil,.6f,1);break;
                 }
-                var elevated=p+Vector3.up*1.85f;
+                // Anchor-local tiers give airborne foragers distinct destinations without moving ground stock.
+                float height=1.62f+.34f*((n.Id+Mathf.Abs(Mathf.RoundToInt(p.x+p.z)))%4);
+                var elevated=p+Vector3.up*height;
+                if(!CreatureSenses.Clear(p+Vector3.up*.42f,elevated+Vector3.up*.4f))
+                    elevated=p+Vector3.up*1.85f;
                 var fruit=Eco.Source(n.Id,elevated,FoodKind.Elevated,1);
                 var tendril=new StoneMesh();
-                tendril.Segment(p,elevated,.032f,.014f,StoneMesh.Fibre);
+                var sway=Quaternion.Euler(0,n.Id*137,0)*Vector3.right;
+                HollowForms.Tube(tendril,p,p+sway*.46f+Vector3.up*.81f,elevated,.061f,.023f,StoneMesh.Fibre,6);
+                for(int petal=0;petal<5;petal++)
+                {
+                    var radial=Quaternion.Euler(0,petal*72,0)*sway;
+                    var lip=elevated+radial*(.22f+.032f*(petal%3))+Vector3.up*(.13f-.09f*(petal%2));
+                    HollowForms.Tube(tendril,elevated-Vector3.up*.16f,elevated+radial*.19f-Vector3.up*.2f,lip,.083f,.014f,StoneMesh.Film,3,4);
+                    tendril.Form(lip,lip+Vector3.up*.073f,.023f,.008f,StoneMesh.Glow,4);
+                }
                 tendril.Segment(elevated-Vector3.up*.18f,elevated,.11f,.04f,StoneMesh.Pollen);
                 tendril.Segment(elevated,elevated+Vector3.up*.04f,.048f,.018f,StoneMesh.Glow);
                 tendril.Bake(_root,"High colony",World.Profiles[World.ProfileIndex].Biome,false,Meshes);
@@ -203,7 +240,7 @@ namespace Pestilentia.Ecology
                 Spawn(Species.Hollowstalker,3);
                 Spawn(Species.Carapace,5);
                 Spawn(Species.VeilDrifter,7);Spawn(Species.VeilDrifter,7);
-                foreach(var species in _species) Spawn(species.Kind,6);
+                foreach(var species in _species)if((int)species.Kind<4) Spawn(species.Kind,6);
                 if(World.gameObject.scene.name=="Evolution_Lab")
                 {
                     Spawn(Species.Skitter,4);
@@ -213,9 +250,29 @@ namespace Pestilentia.Ecology
             }
             foreach(var d in _species)
             {
+                if((int)d.Kind>=9)continue;
                 int count=Eco.Profile.For(d.Kind).Initial;
+                if(Director.Budget>0 && d.Kind==Species.Hollowstalker)count=Mathf.Max(1,count-1);
+                if(Director.Budget>=3 && d.Kind==Species.Carapace)count=Mathf.Max(1,count-1);
+                var draw=World.Graph.Random(238,(int)d.Kind);
+                if(d.Kind==Species.Skitter)count+=draw.Pick(5)-2;
+                if(d.Kind==Species.PaleWanderer && draw.Chance(.46f))continue;
+                if(d.Kind==Species.Bloodweaver || d.Kind==Species.MimicBloom)count+=draw.Pick(2);
+                if(d.Kind==Species.RiftHound)
+                {
+                    if(World.Graph.Nodes.Count<8 || draw.Chance(.24f))continue;
+                    int total=2+draw.Pick(3);
+                    if(Director.Budget>0)total=Mathf.Max(2,total-1);
+                    if(Spawn(d.Kind))
+                    {
+                        int group=All[^1].Region;
+                        for(int j=1;j<total;j++)if(!Spawn(d.Kind,group))break;
+                    }
+                    continue;
+                }
                 for(int i=0;i<count;i++) if(!Spawn(d.Kind)) break;
             }
+            Director.Populate();
             Debug.Log("Residents "+string.Join(", ",All.ConvertAll(a=>a.name+"@"+a.Motor.Room.Id)));
         }
         public bool Spawn(Species kind,int room=-1,bool birth=false)
@@ -229,7 +286,18 @@ namespace Pestilentia.Ecology
             for(int j=0;j<g.Nodes.Count;j++)
             {
                 var n=g.Nodes[(first+j)%g.Nodes.Count];
+                if((d.Predator || kind==Species.MimicBloom) && (int)kind>=4 && n.Id<=1)continue;
+                if(!EcologicalEncounterDirector.Habitat(kind,n))continue;
                 if(n.Id==0 || room>=0 && n.Id!=room || !System.Array.Exists(d.Habitats,x=>x==World.Environment.Zone(n).Cover)) continue;
+                if(n.Stratified && room<0 && pass==0 && !Lab && !Eco.Lab)
+                {
+                    var ranges=World.Profiles[World.ProfileIndex].PreferredBands;
+                    if((int)kind<ranges.Length)
+                    {
+                        var preference=ranges[(int)kind];
+                        if(n.Band<preference.x || n.Band>preference.y)continue;
+                    }
+                }
                 if(pass==0 && All.Exists(x=>x.Motor.Room==n && x.D==d)) continue;
                 foreach(var anchor in n.Anchors)
                 {
@@ -243,11 +311,21 @@ namespace Pestilentia.Ecology
                             n.Sites.Exists(s=>Vector3.Distance(pos,s.At)<s.Radius+d.Radius+.63f) ||
                             All.Exists(x=>Vector3.Distance(pos,x.At)<x.D.Radius+d.Radius+.52f) ||
                             !CreatureMotor.Fit(d,pos,out var at) || !CreatureSenses.Clear(at+Vector3.up*.22f,anchor.At+Vector3.up*(.22f+d.Altitude))) continue;
+                        if(kind==Species.CeilingLurker)
+                        {
+                            if(!n.Roof || !CanopyRoute.Anchor(at,out at))continue;
+                            // The strand probe is narrower than the complete animal on sloped ceilings.
+                            if(Director.Budget>0 && !CreatureMotor.Fit(d,at,out _))continue;
+                        }
+                        var nursery=kind==Species.BroodSentinel?Director.Nursery(n,at):null;
+                        if(kind==Species.BroodSentinel && nursery==null)continue;
                         var go=new GameObject(d.Title+" #"+(++_serial)){layer=10};
                         go.transform.SetParent(_root,false);
-                        go.transform.SetPositionAndRotation(at,Quaternion.LookRotation(anchor.At+Vector3.up*d.Altitude-at));
+                        go.transform.SetPositionAndRotation(at,Quaternion.LookRotation(Vector3.ProjectOnPlane(anchor.At-at,Vector3.up)));
                         var a=go.AddComponent<Creature>();
-                        a.Init(this,d,n,_serial); All.Add(a); Eco.Register(a,birth);
+                        a.Init(this,d,n,_serial);
+                        if(nursery!=null)a.Home=nursery.Point;
+                        All.Add(a); Eco.Register(a,birth);
                         return true;
                     }
                 }

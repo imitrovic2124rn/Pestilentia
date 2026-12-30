@@ -1,5 +1,9 @@
 # PESTILENTIA | Expedition walkthrough
 
+## Beta 2 route
+
+Follow the [ten-chapter walkthrough](EXPEDITION_PROGRESSION.md). Use M for the [depth chart](NAVIGATION_MAP_DESIGN.md). Completing a Beta 1 save retains the older walkthrough below.
+
 ## Entry
 
 Open Bootstrap or MainMenu in Unity 6000.7.1f1 and enter Play. New Expedition accepts a signed integer or a blank seed. Select whether to play the opening and confirm replacement when a slot exists. Hold Space for one second to skip. Continue uses the current valid checkpoint. Previous checkpoint appears when a usable backup exists. Replay opening does not start or overwrite a run. Direct entry to Procedural_World remains a development sandbox.

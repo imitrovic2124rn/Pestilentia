@@ -1,5 +1,36 @@
 # Pestilentia | Field bestiary
 
+## Phase 18 | New observations
+
+| Species | Field sign | Response | Research tissue |
+|---|---|---|---|
+| Spindlemaw | Red ducts swell on a raised neck | Cross its line or put rock between you and the thorn | Vessel |
+| Ripperback | A plated shoulder drops before the rush | Sidestep, then move during recovery | Muscle |
+| Siphon Wraith | A hanging membrane draws in before a dive | Watch above and clear the feeding tube | Membrane |
+| Brood Sentinel | Radial plates flare by a feeding fan | Leave the nursery radius | Shell |
+
+Observe live activity for an archive entry. Analyze compatible tissue to inspect anatomy. The [field notes](PHASE_18.md) describe habitat filters and validation limits.
+
+## Beta 1 | Field identification
+
+The lock follows the animal across anatomical colliders. Off-center sight uses the eye. Scanning reports an activity and condition, with ally count for Rift Hounds. Investigate a body region directly after analyzing matching tissue. A displaying Mimic Bloom initially reads as reactive tissue. The existing species archive still requires a living observation.
+
+## Phase 15 | Field identification
+
+| Resident | Sign and behavior | Tissue family |
+|---|---|---|
+| Skitter | Forked feelers, scutes and alternating legs. Grazes and flees sudden activity. | Filament |
+| Hollowstalker | Dark ribbed back, paired fans and low approach before the strike. | Muscle |
+| Carapace | Wide mantle and lateral plates lift before a territorial charge. | Shell |
+| Veil Drifter | Pulsing bell, lantern organ and hanging feelers. Forages above ground. | Membrane |
+| Ceiling Lurker | Inverted hook feet under a vault. Flexes before dropping, then climbs back. | Shell |
+| Bloodweaver | Crimson feeding rings and a low gait. Investigates weakened life, consumes carrion and detritus. | Marrow |
+| Rift Hound | Teal spines and a three-pronged snout. Hears local reports and angles its approach. | Muscle |
+| Mimic Bloom | Rooted valves fold over the central organ and flare during defense. | Membrane |
+| Pale Wanderer | High branching crown on elongated supports. Browses and moves through viable links. | Vessel |
+
+The original four remain in the historical lab fixtures. See [anatomy](CREATURE_ANATOMY.md) and [captured models](PHASE_15.md).
+
 Phase 09 implements four local residents. Values below are defaults in Assets/_Pestilentia/Resources/Fauna. A seed and profile reproduce the initial positions and traits. Later events depend on elapsed time, physical encounters and player actions.
 
 | Species | HP | Walk or drift / fast (m/s) | Sight / arc | Near sense | Hearing | Recall | Decision interval |

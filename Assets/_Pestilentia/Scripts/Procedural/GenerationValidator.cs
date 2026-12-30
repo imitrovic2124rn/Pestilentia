@@ -41,7 +41,7 @@ namespace Pestilentia.Procedural
                 Require(n.Id==i && (n.Role==Role.Crash)==(i==0) && (n.Role==Role.Exit)==(i==g.Main-1) &&
                     (uint)n.Role<=(uint)Role.Exit && n.Depth>=0 && n.Depth<=p.BranchDepth && (n.Depth==0)==(i<g.Main),"Invalid node "+i);
                 Require(n.X>=p.Radii.x && n.X<=p.Radii.y && n.Z>=p.Radii.x && n.Z<=p.Radii.y &&
-                    Mathf.Abs(n.Center.y)<=p.Elevation,"Invalid bounds "+i);
+                    (g.Legacy?Mathf.Abs(n.Center.y)<=p.Elevation:n.Band>=0 && n.Band<=5 && Mathf.Abs(n.Center.y)<=g.Main*(3.3f+p.Elevation)+3),"Invalid bounds "+i);
                 for(int j=0;j<i;j++)
                 {
                     var b=g.Nodes[j]; var d=n.Center-b.Center;
@@ -87,6 +87,15 @@ namespace Pestilentia.Procedural
                     l.Width>=p.Widths.x && l.Width<=p.Widths.y && l.Path.Length==11 &&
                     l.From==a.Center+dir*a.Extent(dir) && l.To==b.Center-dir*b.Extent(dir) &&
                     l.Path[0]==a.Center && l.Path[^1]==b.Center,"Invalid connection endpoints");
+                if(!g.Legacy)
+                {
+                    Require((uint)l.Kind<6 && (l.Kind==Passage.Shaft?l.Shelf.Length==7:l.Shelf.Length==0),"Invalid shelf");
+                    for(int j=1;j<l.Shelf.Length;j++)
+                    {
+                        var stepUp=l.Shelf[j]-l.Shelf[j-1];
+                        Require(Mathf.Abs(stepUp.y)<.64f*Vector3.Dot(stepUp,dir),"Shelf slope");
+                    }
+                }
                 for(int i=2;i<=9;i++)
                 {
                     var delta=l.Path[i]-l.Path[i-1];
@@ -142,4 +151,3 @@ namespace Pestilentia.Procedural
         }
     }
 }
-

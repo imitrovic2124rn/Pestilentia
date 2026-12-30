@@ -50,6 +50,9 @@ namespace Pestilentia.Tests
                         p.Decoration=original;
                         Check(g.Nodes.Select(n=>n.Cell).SequenceEqual(spare.Nodes.Select(n=>n.Cell)) &&
                             g.Links.Select(JsonUtility.ToJson).SequenceEqual(spare.Links.Select(JsonUtility.ToJson)),"stream isolation");
+                        Check(g.Nodes.All(n=>n.Band>=0 && n.Band<=5) && g.Exit.Center.y<-6 &&
+                            g.Links.Take(g.Main-1).Count(l=>l.Bridge)<=1 && g.Links.Any(l=>l.Kind==Passage.Shaft) &&
+                            g.Links.Take(g.Main-1).Any(l=>l.To.y>l.From.y),"vertical itinerary "+seed);
                         Check(g.Branches>0 && g.Anchors>=g.Nodes.Count && g.Nodes[0].Sites.All(s=>s.Kind!=SiteKind.Hazard),"distribution");
                         if(j!=0) continue;
                         g.Nodes[1].Center=Vector3.zero;
@@ -225,6 +228,14 @@ namespace Pestilentia.Tests
                 return;
             }
             var mark=new GameObject("Walk origin").transform;
+            foreach(var l in g.Links.Where(l=>l.Shelf.Length!=0))
+            {
+                mark.position=l.Path[3]+Vector3.up*.055f;
+                player.Motor.Place(mark);
+                for(int i=1;i<=5;i++)Walk(l.Shelf[i]);
+                for(int i=4;i>0;i--)Walk(l.Shelf[i]);
+                Walk(l.Path[3]);
+            }
             foreach(var link in g.Links.Skip(g.Main-1))
             {
                 mark.position=link.Path[0]+Vector3.up*.055f;

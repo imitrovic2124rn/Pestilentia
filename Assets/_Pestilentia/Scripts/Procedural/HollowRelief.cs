@@ -38,14 +38,18 @@ namespace Pestilentia.Procedural
             int surface=kind switch { HazardKind.Cloud=>Rot,HazardKind.Pool=>Acid,HazardKind.Contact=>Ember,_=>Dark };
             int rim=kind==HazardKind.Cloud?Pollen:kind==HazardKind.Heat?Signal:surface;
             const int sides=16;
+            var spin=Quaternion.Euler(0,rng.Range(0,360),0);
+            float squeeze=rng.Range(.59f,.91f);
+            Vector3 Cell(float x,float z)=>spin*new Vector3(x+.13f*z,0,z*squeeze)*radius;
             var vertices=new Vector3[sides*2];
             var indices=new System.Collections.Generic.List<int>();
             Vector3 prev=default;
             for(int i=0;i<=sides;i++)
             {
                 float t=i%sides*Mathf.PI/8;
-                var dir=new Vector3(Mathf.Cos(t),0,Mathf.Sin(t));
-                var edge=p+dir*(radius*(1+.041f*Mathf.Sin(3*t)))+U*.048f;
+                var delta=Cell(Mathf.Cos(t),Mathf.Sin(t))*(1+.046f*Mathf.Sin(3*t));
+                var dir=delta.normalized;
+                var edge=p+delta+U*.048f;
                 if(i<sides)
                 {
                     vertices[i]=edge-origin-U*.12f;
@@ -56,18 +60,26 @@ namespace Pestilentia.Procedural
                 }
                 if(i>0)
                 {
-                    m.Tri(p+U*.043f,edge,prev,surface);
-                    Tube(m,prev,(prev+edge)*.5f+U*.05f,edge,.076f,.065f,rim,2,4);
+                    var center=p+U*.043f;
+                    if(kind==HazardKind.Pool)
+                    {
+                        var a=Vector3.Lerp(center,edge,.61f+.13f*Mathf.Sin(t*3));
+                        var b=Vector3.Lerp(center,prev,.61f+.13f*Mathf.Sin((t-Mathf.PI/8)*3));
+                        m.Tri(center,a,b,surface);m.Tri(a,edge,prev,Wet);m.Tri(a,prev,b,Wet);
+                    }
+                    else m.Tri(center,edge,prev,surface);
+                    if(i%5!=1)Tube(m,prev,(prev+edge)*.5f+U*rng.Range(.02f,.086f),edge,.061f,.033f,i%3==0?rim:Wet,2,4);
+                    if(i%3==1)m.Form(edge-U*.09f,edge+dir*.07f+U*rng.Range(.02f,.15f),.12f,.056f,Crust,5);
                 }
                 prev=edge;
                 if(i%4!=0 || i==sides) continue;
-                var bud=edge-dir*.24f;
+                var bud=edge-dir*Mathf.Min(.24f,radius*.45f);
                 if(kind==HazardKind.Cloud)
                 {
                     var tip=bud+U*rng.Range(.52f,1.22f)-dir*.18f;
                     Tube(m,bud,bud+dir*.29f+U*.55f,tip,.21f,.095f,Rot);
                     m.Form(tip-U*.18f,tip,.14f,.25f,Cap,6);
-                    m.Form(tip,tip+U*.07f,.21f,.1f,Pollen,6);
+                    m.Form(tip,tip+U*.07f,.146f,.073f,Pollen,6);
                 }
                 else if(kind==HazardKind.Contact)
                 {
@@ -81,19 +93,27 @@ namespace Pestilentia.Procedural
             var mesh=new Mesh{name="Exposure cell",vertices=vertices,triangles=indices.ToArray()};
             var cell=owner.AddComponent<MeshCollider>();cell.convex=true;cell.sharedMesh=mesh;cell.isTrigger=true;
             if(kind==HazardKind.Heat)
-                for(int i=-3;i<=3;i++)
-                    Tube(m,p+radius*new Vector3(i*.3f,.05f,-1),p+radius*new Vector3(i*.28f,.22f,0),p+radius*new Vector3(i*.3f,.05f,1),.067f,.04f,Ember);
-            int count=kind==HazardKind.Cloud?30:kind==HazardKind.Pool?7:0;
+                for(int i=-2;i<=2;i++)
+                    Tube(m,p+Cell(i*.27f,-.76f)+U*.05f,p+Cell(i*.28f,0)+U*rng.Range(.08f,.19f),p+Cell(i*.21f,.82f)+U*.05f,.053f,.022f,Ember);
+            int count=kind==HazardKind.Cloud?17:kind==HazardKind.Pool?4:0;
             for(int i=0;i<count;i++)
             {
-                var pos=p+new Vector3(rng.Range(-.68f,.68f)*radius,rng.Range(.21f,kind==HazardKind.Cloud?2.61f:.53f),rng.Range(-.68f,.68f)*radius);
-                float size=rng.Range(.028f,.077f);
+                var pos=p+Cell(rng.Range(-.62f,.62f),rng.Range(-.62f,.62f))+U*rng.Range(.12f,kind==HazardKind.Cloud?2.61f:.33f);
+                float size=rng.Range(.019f,.053f);
                 m.Form(pos,pos+U*size*1.6f,size,.005f,kind==HazardKind.Cloud?Pollen:Acid,4);
             }
         }
 
         public static void Wreck(StoneMesh m,Vector3 p)
         {
+            // Insulation and bent conduits trace the impact without covering the doorway.
+            for(int j=0;j<5;j++)
+            {
+                var mount=p+new Vector3(1.67f,2.38f-.095f*j,.31f-j*.28f);
+                var torn=mount+new Vector3(.46f+j*.084f,-1.29f-.089f*j,.21f);
+                Tube(m,mount,mount+new Vector3(.82f,.057f,.39f),torn,.065f,.035f,j==2?Signal:Dark,7);
+                m.Segment(torn,torn-U*.12f,.064f,.037f,Metal,5);
+            }
             // Stencilled 17, exposed feed lines, buckled radiator slats and an asymmetric aerial.
             Vector3 side=p+new Vector3(2.11f,1.19f,-1.44f);
             m.Box(side,new(.1f,.87f,1.04f),Dark);

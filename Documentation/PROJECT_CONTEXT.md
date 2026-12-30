@@ -1,6 +1,22 @@
 # PESTILENTIA | Project context
 
-**Phase 14 is active.** See [post-Alpha changes and checks](PHASE_14.md). Archive any Alpha 1 saves before playing the new campaign. See the current handoff below. Read [agent instructions](../AGENTS.md) and the [roadmap](ROADMAP.md) before starting.
+## Active | Phase 18, Beta 3 candidate
+
+Read [Phase 18](PHASE_18.md) and the [seed results](Phase18/Seeds.csv). Source targets 0.6.0-beta.3. Local Windows candidate in Builds/Phase18/Player. Unity Hub licensing recovered. Review the isolated runs and manual gates in QA_REPORT.md before promotion. No distribution or further phase.
+
+## Previous | Phase 17, 0.5.0-beta.2
+
+Local Windows Beta 2 in Builds/Phase17/Player. See [the Phase 17 handoff](PHASE_17.md). Fresh games use generation 3 and ten chapters. Existing Beta 1 checkpoints retain the prior world and story. Keep backups. Use Unity 6000.7.1f1 with URP 17.7.0 and isolated test profiles. No automatic distribution or further phase.
+
+## Previous | Phase 16, 0.4.0-beta.1
+
+Windows local beta. Unity 6000.7.1f1, URP 17.7.0. Use Builds/Phase16/Player and [Phase 16 evidence](PHASE_16.md). The beta uses format 3 with generation 2. Archive both Alpha checkpoint files before starting. Keep the QA profile and development fixtures separate. No distribution. Earlier handoffs below are historical.
+
+## Phase 15 | Local validation
+
+Use Unity 6000.7.1f1 and URP 17.7.0. The Windows player command targets Builds/Phase15/Player, version 0.3.0-alpha. Keep the QA probe, development fixtures and historic packaging scripts separate. The current save uses format 3. No distribution or promotion is planned.
+
+**Phase 15 baseline.** See [the nine-species handoff](PHASE_15.md). Back up both previous save files before starting an expedition. See the current handoff below. Read [agent instructions](../AGENTS.md) and the [roadmap](ROADMAP.md) before starting.
 
 ## Confirmed direction
 
@@ -134,6 +150,6 @@ The [architecture](TECHNICAL_ARCHITECTURE.md) separates implemented services fro
 Start with [release notes](RELEASE_NOTES.md), [QA](QA_REPORT.md) and [known issues](KNOWN_ISSUES.md). Use Pestilentia > Alpha > Windows player for the three-scene non-development build and Windows development for lab access. Output is Builds/Alpha/Player or Builds/Alpha/Development. The tested isolated copy writes the same paths beneath Builds/Phase02Check. Use Tools/PackageAlpha.ps1 from the repository root to assemble an unused output directory. No package changes. The ordinary Editor play environment retains its prior company and save location. Player builds use Pestilentia Project / PESTILENTIA. No new phase is scheduled.
 
 
-## Phase 14 | Current handoff
+## Phase 14 | Historical handoff
 
 The maintained Windows build command targets Builds/Phase14/Player at version 0.2.0-alpha. The historical Alpha package and packaging script refer to 0.1.0. Keep these separate. The post-Alpha project uses the same Unity, URP and Input System versions. See [Phase 14](PHASE_14.md) and [QA](QA_REPORT.md) for remaining validation. No public release or distribution is authorized.

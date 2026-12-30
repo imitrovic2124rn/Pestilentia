@@ -1,0 +1,572 @@
+Phase 16 | Approximate log lifetime includes imports and shutdown. See QA_REPORT.md for seed formulas, profiles, observed warnings and interpretation.
+
+P16BeforeFieldChecks  76.3 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=5.006 aiMs=0.046 ecoTickMs=0.442 generationMs=151.99 population=22 active=455
+  BENCH Main Thread 4735539.13
+  BENCH GC Allocated In Frame 10145.26
+  BENCH Draw Calls Count 322.00
+  BENCH Texture Memory 82605888.00
+  BENCH Mesh Memory 45913082.00
+  BENCH GC Used Memory 41610818.78
+
+P16WideFieldChecks  22.4 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=5.050 aiMs=0.046 ecoTickMs=0.457 generationMs=150.66 population=22 active=455
+  BENCH Main Thread 4785069.57
+  BENCH GC Allocated In Frame 10152.80
+  BENCH Draw Calls Count 322.00
+  BENCH Texture Memory 82605392.00
+  BENCH Mesh Memory 45913082.00
+  BENCH GC Used Memory 50193897.74
+
+P16AEvolutionChecks  6.3 s
+  Assets\_Pestilentia\Scripts\Evolution\PlayerEvolution.cs(27,21): error CS0102: The type 'PlayerEvolution' already contains a definition for 'Ready'
+
+P16BEvolutionChecks  22.7 s
+  Combat adaptations passed
+  Evolution play checks passed
+
+P16BResidentChecks  16.5 s
+  LANDMARK testing 7843
+  Residents passed
+
+P16BCampaignChecks  35.3 s
+  Campaign definitions passed
+  Campaign rules passed
+  JOURNEY seed 7843 seconds to summary 6.76
+  JOURNEY seed -885 seconds to summary 7.11
+  JOURNEY seed 34917 seconds to summary 7.09
+  Campaign journeys passed
+
+P16CWorldChecks  37.5 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Pool / Clusters 5 cells
+  FIELD 7843 Pool / Wall 7 cells
+  FIELD 7843 Cloud / Corridor 6 cells
+  Seed 99   v2   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Heat / Basin 7 cells
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD -885 Pool / Basin 7 cells
+  FIELD -885 Cloud / Basin 7 cells
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  FIELD 34917 Contact / Veins 7 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Heat / Broken 3 cells
+  FIELD 34917 Contact / Broken 3 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  World lifecycle and traversal passed.
+
+P16CFieldChecks  19.3 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=5.122 aiMs=0.047 ecoTickMs=0.456 generationMs=239.58 population=22 active=455
+  BENCH Main Thread 4953465.22
+  BENCH GC Allocated In Frame 10176.63
+  BENCH Draw Calls Count 336.00
+  BENCH Texture Memory 82605888.00
+  BENCH Mesh Memory 74221458.00
+  BENCH GC Used Memory 50904375.65
+
+P16CCreatureChecks  19.2 s
+  Creature state, commitment, score eligibility and memory passed
+  Skitter feeding and acoustic escape passed
+  Predator capture, search and retreat passed
+  Territorial priorities passed
+  Flight, occlusion and regeneration passed
+
+P16DHollowArtSetup  23.1 s
+  Generation profiles passed.
+  Hollows surfaces passed.
+
+P16DFieldChecks  18.6 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=5.353 aiMs=0.052 ecoTickMs=0.489 generationMs=262.78 population=22 active=455
+  BENCH Main Thread 4848952.17
+  BENCH GC Allocated In Frame 10179.00
+  BENCH Draw Calls Count 336.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 74530194.00
+  BENCH GC Used Memory 43606550.26
+
+P16EEvolutionChecks  23.1 s
+  Combat adaptations passed
+  Evolution play checks passed
+
+P16EFieldChecks  17.1 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=4.596 aiMs=0.046 ecoTickMs=0.526 generationMs=235.00 population=22 active=456
+  BENCH Main Thread 4660069.57
+  BENCH GC Allocated In Frame 10149.26
+  BENCH Draw Calls Count 349.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 82544102.00
+  BENCH GC Used Memory 45504512.00
+
+P16EWorldChecks  26.4 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Pool / Wall 7 cells
+  FIELD 7843 Pool / Clusters 5 cells
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Cloud / Corridor 6 cells
+  Seed 99   v2   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Heat / Basin 7 cells
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD -885 Pool / Basin 7 cells
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD -885 Cloud / Basin 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Heat / Broken 3 cells
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Contact / Broken 3 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  FIELD 34917 Contact / Veins 7 cells
+  World lifecycle and traversal passed.
+
+P16ESandboxChecks  17.5 s
+  Sandbox and four weapon traces passed
+
+P16FResidentChecks  23.3 s
+  LANDMARK testing 7843
+  Residents passed
+
+P16FEvolutionChecks  17.3 s
+  Combat adaptations passed
+  Evolution play checks passed
+
+P16FFieldChecks  17.3 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=4.983 aiMs=0.047 ecoTickMs=0.549 generationMs=249.29 population=22 active=456
+  BENCH Main Thread 5039302.17
+  BENCH GC Allocated In Frame 10150.30
+  BENCH Draw Calls Count 349.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 82544102.00
+  BENCH GC Used Memory 42608550.96
+  CLIMATE 0 Humid colony
+  CLIMATE 1 Calcified shelf
+  CLIMATE 2 Vascular deep
+  CLIMATE 3 Spore basin
+  CLIMATE 4 Vascular deep
+  CLIMATE 5 Spore basin
+  CLIMATE 6 Humid colony
+  CLIMATE 7 Quiet grotto
+  CLIMATE 8 Spore basin
+  CLIMATE 9 Spore basin
+
+P16FWorldChecks  26.7 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Pool / Clusters 5 cells
+  FIELD 7843 Pool / Wall 7 cells
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Cloud / Corridor 6 cells
+  Seed 99   v2   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Heat / Basin 7 cells
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD -885 Cloud / Basin 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD -885 Pool / Basin 7 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Contact / Broken 3 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  FIELD 34917 Contact / Veins 7 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Heat / Broken 3 cells
+  World lifecycle and traversal passed.
+
+P16FCreatureChecks  18.3 s
+  Creature state, commitment, score eligibility and memory passed
+  Skitter feeding and acoustic escape passed
+  Predator capture, search and retreat passed
+  Territorial priorities passed
+  Flight, occlusion and regeneration passed
+
+P16FSandboxChecks  17.7 s
+  Sandbox and four weapon traces passed
+
+P16FEcosystemChecks  31.2 s
+  CHECK resource, clock, lifecycle, migration, starvation passed
+  WEB DEVELOPMENT_FAST -885 180s 7/2/2/4/1/2/3/2/1 to 19/1/3/6/1/0/1/2/2 hunts 5 moves 50 fedScavengerSamples 179
+  WEB DEVELOPMENT_FAST 34917 180s 8/2/2/4/1/1/2/1/0 to 15/3/2/9/1/0/1/1/0 hunts 11 moves 40 fedScavengerSamples 0
+  WEB DEVELOPMENT_FAST 137 180s 10/2/2/4/1/2/2/1/0 to 18/3/2/7/1/1/0/1/0 hunts 9 moves 43 fedScavengerSamples 179
+  WEB BALANCED -885 180s 7/2/2/4/1/2/3/2/1 to 7/2/2/8/1/2/3/2/2 hunts 6 moves 24 fedScavengerSamples 179
+  WEB BALANCED 34917 180s 8/2/2/4/1/1/2/1/0 to 9/1/2/6/1/1/2/1/0 hunts 6 moves 18 fedScavengerSamples 0
+  WEB BALANCED 137 180s 10/2/2/4/1/2/2/1/0 to 9/3/2/7/1/3/2/1/0 hunts 7 moves 23 fedScavengerSamples 44
+
+P16FCampaignChecks  35.7 s
+  Campaign definitions passed
+  Campaign rules passed
+  JOURNEY seed 7843 seconds to summary 6.82
+  JOURNEY seed -885 seconds to summary 7.09
+  JOURNEY seed 34917 seconds to summary 7.10
+  Campaign journeys passed
+
+P16FExpeditionChecks  69 s
+  LANDMARK testing 1658955532
+  LANDMARK passed 1658955532 generation 464.1 ms, residents 23, total 760133171
+  LANDMARK testing -485864308
+  LANDMARK passed -485864308 generation 243.5 ms, residents 19, total 746728006
+  LANDMARK testing 1617741543
+  LANDMARK passed 1617741543 generation 311.8 ms, residents 26, total 757749698
+  LANDMARK testing 1057904596
+  LANDMARK passed 1057904596 generation 277.1 ms, residents 22, total 753157707
+  LANDMARK testing -833168013
+  LANDMARK passed -833168013 generation 280.0 ms, residents 26, total 756421543
+  LANDMARK testing -505110049
+  LANDMARK passed -505110049 generation 247.8 ms, residents 26, total 746994971
+  LANDMARK testing 211500307
+  LANDMARK passed 211500307 generation 254.0 ms, residents 20, total 750375512
+  LANDMARK testing 2083479548
+  LANDMARK passed 2083479548 generation 271.4 ms, residents 26, total 752385286
+  LANDMARK testing -563294350
+  LANDMARK passed -563294350 generation 397.0 ms, residents 24, total 778029537
+  LANDMARK testing 1306324269
+  LANDMARK passed 1306324269 generation 251.8 ms, residents 28, total 750854642
+  LANDMARK testing -2106264232
+  LANDMARK passed -2106264232 generation 285.7 ms, residents 21, total 755754036
+  LANDMARK testing -1642688919
+  LANDMARK passed -1642688919 generation 248.3 ms, residents 21, total 748990488
+  LANDMARK testing 1117918233
+  LANDMARK passed 1117918233 generation 244.1 ms, residents 26, total 748679999
+  LANDMARK testing -600141251
+  LANDMARK passed -600141251 generation 228.5 ms, residents 21, total 746637863
+  LANDMARK testing -1593421852
+  LANDMARK passed -1593421852 generation 243.5 ms, residents 22, total 750056528
+  LANDMARK testing 866415453
+  LANDMARK passed 866415453 generation 294.9 ms, residents 24, total 759191826
+  LANDMARK testing 712038057
+  LANDMARK passed 712038057 generation 370.2 ms, residents 23, total 768561169
+  LANDMARK testing 1944096297
+  LANDMARK passed 1944096297 generation 317.6 ms, residents 22, total 760521536
+  LANDMARK testing -1688348282
+  LANDMARK passed -1688348282 generation 224.8 ms, residents 23, total 746733841
+  LANDMARK testing 2124337737
+  LANDMARK passed 2124337737 generation 271.7 ms, residents 24, total 755222887
+  20 fresh worlds passed
+
+P16GEvolutionChecks  23.4 s
+  Combat adaptations passed
+  Evolution play checks passed
+
+P16GResidentChecks  17.4 s
+  LANDMARK testing 7843
+  Residents passed
+
+P16GFieldChecks  17.6 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=4.863 aiMs=0.044 ecoTickMs=0.452 generationMs=244.14 population=22 active=456
+  BENCH Main Thread 4479610.87
+  BENCH GC Allocated In Frame 10152.80
+  BENCH Draw Calls Count 349.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 82544102.00
+  BENCH GC Used Memory 43675648.00
+  FIELD Balanced triangles 336234 lights 4 shadowed 1 dust 45 active RTs 22
+  CLIMATE 0 Humid colony
+  CLIMATE 1 Calcified shelf
+  CLIMATE 2 Vascular deep
+  CLIMATE 3 Spore basin
+  CLIMATE 4 Vascular deep
+  CLIMATE 5 Spore basin
+  CLIMATE 6 Humid colony
+  CLIMATE 7 Quiet grotto
+  CLIMATE 8 Spore basin
+  CLIMATE 9 Spore basin
+
+P16GWorldChecks  27.5 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Cloud / Corridor 6 cells
+  FIELD 7843 Pool / Wall 7 cells
+  FIELD 7843 Pool / Clusters 5 cells
+  Seed 99   v2   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Heat / Basin 7 cells
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD -885 Cloud / Basin 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  FIELD -885 Pool / Basin 7 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Contact / Veins 7 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Contact / Broken 3 cells
+  FIELD 34917 Heat / Broken 3 cells
+  World lifecycle and traversal passed.
+
+P16GProbeBuild  56.3 s
+
+P16HAlphaBuild  39.5 s
+  Campaign definitions passed
+  ALPHA Builds\Phase16\Player 0.4.0-beta.1 scenes 3 bytes 137565504 warnings 214 errors 0
+
+P16-new  28.3 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE nonblack Survey
+  PROBE intro clock
+  PROBE rack
+  PROBE generated campaign, seven stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE duplicate check 1 calls
+  PROBE duplicate check 12 calls
+  PROBE duplicate check 64 calls
+  PROBE attack voice budget 4
+  PROBE nonblack Warden
+  PROBE nonblack Habitat-1-Pool
+  PROBE nonblack Habitat-2-Cloud
+  PROBE nonblack Habitat-3-Heat
+  PROBE nonblack Habitat-4-Pool
+  PROBE movement input
+  PROBE weapon fired
+  PROBE survival damage
+  PROBE manual checkpoint
+  PROBE Breach equipped
+  PROBE nonblack Breach
+  PROBE third locked
+  PROBE exchange
+  PROBE Rupture equipped
+  PROBE nonblack Rupture
+  PROBE draw started
+  PROBE scanner ready and fire blocked
+  PROBE nonblack VF4
+  PROBE held fire blocked on restore
+  PROBE menu cleanup
+  PROBE PASS
+
+P16-resume  7.8 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE settings from previous process
+  PROBE generated campaign, seven stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE resume position, health and spent round
+  PROBE menu cleanup
+  PROBE PASS
+
+P16JResidentChecks  23.9 s
+  LANDMARK testing 7843
+  Residents passed
+
+P16JEvolutionChecks  17.4 s
+  Combat adaptations passed
+  Evolution play checks passed
+
+P16JFieldChecks  17.5 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=4.712 aiMs=0.044 ecoTickMs=0.454 generationMs=236.03 population=22 active=456
+  BENCH Main Thread 4571573.91
+  BENCH GC Allocated In Frame 10145.26
+  BENCH Draw Calls Count 352.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 82976262.00
+  BENCH GC Used Memory 40951808.00
+  FIELD Balanced triangles 336234 lights 4 shadowed 1 dust 45 active RTs 22
+  CLIMATE 0 Humid colony
+  CLIMATE 1 Calcified shelf
+  CLIMATE 2 Vascular deep
+  CLIMATE 3 Spore basin
+  CLIMATE 4 Vascular deep
+  CLIMATE 5 Spore basin
+  CLIMATE 6 Humid colony
+  CLIMATE 7 Quiet grotto
+  CLIMATE 8 Spore basin
+  CLIMATE 9 Spore basin
+
+P16JEcosystemChecks  31.3 s
+  CHECK resource, clock, lifecycle, migration, starvation passed
+  WEB DEVELOPMENT_FAST -885 180s 7/2/2/4/1/2/3/2/1 to 22/1/3/8/1/0/1/2/2 hunts 5 moves 53 fedScavengerSamples 179
+  WEB DEVELOPMENT_FAST 34917 180s 8/2/2/4/1/1/2/1/0 to 16/3/3/10/1/0/0/1/0 hunts 10 moves 34 fedScavengerSamples 0
+  WEB DEVELOPMENT_FAST 137 180s 10/2/2/4/1/2/2/1/0 to 17/2/2/7/1/1/0/1/0 hunts 9 moves 48 fedScavengerSamples 179
+  WEB BALANCED -885 180s 7/2/2/4/1/2/3/2/1 to 7/2/2/9/1/2/3/2/2 hunts 6 moves 24 fedScavengerSamples 179
+  WEB BALANCED 34917 180s 8/2/2/4/1/1/2/1/0 to 10/1/2/6/1/1/2/1/0 hunts 5 moves 18 fedScavengerSamples 0
+  WEB BALANCED 137 180s 10/2/2/4/1/2/2/1/0 to 10/2/2/7/1/3/2/1/0 hunts 7 moves 22 fedScavengerSamples 44
+
+P16JCampaignChecks  35.7 s
+  Campaign definitions passed
+  Campaign rules passed
+  JOURNEY seed 7843 seconds to summary 6.89
+  JOURNEY seed -885 seconds to summary 7.16
+  JOURNEY seed 34917 seconds to summary 7.09
+  Campaign journeys passed
+
+P16JWorldChecks  27.1 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Cloud / Corridor 6 cells
+  FIELD 7843 Pool / Wall 7 cells
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Pool / Clusters 5 cells
+  Seed 99   v2   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Heat / Basin 7 cells
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD -885 Pool / Basin 7 cells
+  FIELD -885 Cloud / Basin 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Contact / Veins 7 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Contact / Broken 3 cells
+  FIELD 34917 Heat / Broken 3 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  World lifecycle and traversal passed.
+
+P16H-new  -195.5 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE nonblack Survey
+  PROBE intro clock
+  PROBE rack
+  PROBE generated campaign, seven stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE duplicate check 1 calls
+  PROBE duplicate check 12 calls
+  PROBE duplicate check 64 calls
+  PROBE attack voice budget 4
+  PROBE nonblack Warden
+  PROBE nonblack Habitat-1-Pool
+  PROBE nonblack Habitat-2-Cloud
+  PROBE nonblack Habitat-3-Heat
+  PROBE nonblack Habitat-4-Pool
+  PROBE movement input
+  PROBE weapon fired
+  PROBE survival damage
+  PROBE manual checkpoint
+  PROBE Breach equipped
+  PROBE nonblack Breach
+  PROBE third locked
+  PROBE exchange
+  PROBE Rupture equipped
+  PROBE nonblack Rupture
+  PROBE draw started
+  PROBE scanner ready and fire blocked
+  PROBE nonblack VF4
+  PROBE held fire blocked on restore
+  PROBE menu cleanup
+  PROBE PASS
+
+P16H-resume  -186.5 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE settings from previous process
+  PROBE generated campaign, seven stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE resume position, health and spent round
+  PROBE menu cleanup
+  PROBE PASS
+
+P16JProbeBuild  38.1 s
+
+P16JAlphaBuild  38.6 s
+  Campaign definitions passed
+  BETA Builds\Phase16\Player 0.4.0-beta.1 scenes 3 bytes 137566016 warnings 214 errors 0
+
+P16J-new  17.1 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE nonblack Survey
+  PROBE intro clock
+  PROBE rack
+  PROBE generated campaign, seven stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE duplicate check 1 calls
+  PROBE duplicate check 12 calls
+  PROBE duplicate check 64 calls
+  PROBE attack voice budget 4
+  PROBE nonblack Warden
+  PROBE nonblack Habitat-1-Heat
+  PROBE nonblack Habitat-2-Pool
+  PROBE nonblack Habitat-3-Pool
+  PROBE nonblack Habitat-4-Cloud
+  PROBE movement input
+  PROBE weapon fired
+  PROBE survival damage
+  PROBE manual checkpoint
+  PROBE Breach equipped
+  PROBE nonblack Breach
+  PROBE third locked
+  PROBE exchange
+  PROBE Rupture equipped
+  PROBE nonblack Rupture
+  PROBE draw started
+  PROBE scanner ready and fire blocked
+  PROBE nonblack VF4
+  PROBE held fire blocked on restore
+  PROBE menu cleanup
+  PROBE PASS
+
+P16KResidentChecks  24.3 s
+  LANDMARK testing 7843
+  Nine moving subjects, repeat record and three scanner handoffs passed
+  Residents passed
+
+P16J-resume  7.8 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE settings from previous process
+  PROBE generated campaign, seven stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE resume position, health and spent round
+  PROBE menu cleanup
+  PROBE PASS
+
+P16KCampaignChecks  37.8 s
+  Campaign definitions passed
+  Campaign rules passed
+  JOURNEY seed 7843 seconds to summary 7.09
+  JOURNEY seed -885 seconds to summary 7.21
+  JOURNEY seed 34917 seconds to summary 7.20
+  Campaign journeys passed
+

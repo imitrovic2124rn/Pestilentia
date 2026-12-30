@@ -19,7 +19,10 @@ namespace Pestilentia.Ecology
         public static bool Fit(CreatureDefinition d,Vector3 at,out Vector3 point)
         {
             point=at;
-            if(d.Altitude==0)
+            bool attached=d.Kind==Species.CeilingLurker &&
+                Physics.Raycast(at+Vector3.up*.3f,Vector3.up,out var roof,.7f,Solid,QueryTriggerInteraction.Ignore)
+                && roof.normal.y<-.8f && roof.distance>.54f;
+            if(d.Altitude==0 && !attached)
             {
                 if(!Physics.Raycast(at+Vector3.up*.42f,Vector3.down,out var hit,.95f,Solid,QueryTriggerInteraction.Ignore)
                     || hit.normal.y<.8f) return false;
@@ -37,7 +40,7 @@ namespace Pestilentia.Ecology
         }
         public void Travel(Link l)
         {
-            if(l.Width<2*_a.D.Radius+.2f || Path.Count>0) return;
+            if(l.Closed || l.Width<2*_a.D.Radius+.2f || Path.Count>0) return;
             bool forward=l.A==Room.Id;
             _destination=forward?l.B:l.A;
             if(_destination==0){_destination=-1;return;}

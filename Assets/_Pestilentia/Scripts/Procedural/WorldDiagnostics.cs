@@ -53,7 +53,7 @@ namespace Pestilentia.Procedural
             if(GUILayout.Button("Landing")) _w.Go(0);
             if(GUILayout.Button("Fissure")) _w.Go(g.Main-1);
             GUILayout.EndHorizontal();
-            _region=Mathf.RoundToInt(GUILayout.HorizontalSlider(_region,0,g.Nodes.Count-1));
+            _region=Mathf.RoundToInt(Pestilentia.Campaign.FieldUI.Row("Region",_region,0,g.Nodes.Count-1));
             if(GUILayout.Button($"Go to {_region}  /  {g.Nodes[_region].Role}")) _w.Go(_region);
         }
         private static Color Tint(RegionNode n)=>n.Role switch {

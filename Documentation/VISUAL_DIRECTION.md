@@ -1,5 +1,21 @@
 # PESTILENTIA | Visual direction
 
+## Phase 18 | Settings and fauna
+
+Use 720p, 540p and 360p in descending order with a brass selected face. Preserve 360p as the default. The four new forms use the existing point-filtered cuticle, enamel, vein and glow palette. Check silhouette separation, charge poses and projectile visibility at each height before approval.
+
+## Beta 2 | Resolution and elevation
+
+360p remains the default, 540p stays available and Enhanced Retro renders at 720 internal lines. Keep point sampling, faceted silhouettes, the existing grade, restrained dithering and atmospheric contrast. Use tapered walls for clefts and the pale ledge to separate the upper and lower shaft paths. Earlier preset lists are historical. See [captures](PHASE_17.md).
+
+## Beta 1 | Spore Hollows
+
+Read the amber capsule, cool vascular crown and horned forward arch as separate silhouettes. Keep clear ground around pickups. Preserve hard pixel edges as broad geological bands transition to branching fibre and a wet rim. Review [the reference frames](PHASE_16.md) and [material recipe](ENVIRONMENT_OVERHAUL.md).
+
+## Phase 15 | Field silhouettes
+
+Keep the original point-sampled image. Layered scutes and chipped, mottled pigment break up broad surfaces. Vary the crest, receptor size, gait and color within each species. Keep the inverted vault hunter, low scavenger, lateral pack hunter, folded bloom and tall browser distinguishable in profile. Reserve the gold highlight for selected archive regions. A worn mantle darkens and a struck part flashes briefly. Exposure cells follow compressed, rotated outlines with broken wet edges, intermittent mineral lips and localized thermal fissures. See [in-engine comparisons](PHASE_15.md).
+
 ## Confirmed art direction
 
 The planet should feel ancient, oppressive and biologically active. Human equipment provides a familiar scale. Alien growth gradually overwhelms it. Build an original retro science-fiction identity through silhouette, texture scale, lighting and motion together.

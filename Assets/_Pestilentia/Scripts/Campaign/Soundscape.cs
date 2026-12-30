@@ -159,7 +159,7 @@ namespace Pestilentia.Campaign
         {
             if(!isActiveAndEnabled || Time.timeScale==0 || !_voyage || !_voyage.Live)return;
             float now=Time.time,dist=Vector3.Distance(transform.position,a.At);
-            bool quiet=cue is "Step" or "Meal", attack=cue=="Attack";
+            bool quiet=cue is "Step" or "Meal", attack=cue=="Attack" || cue=="Alert" && a.Strike.Stage==StrikeStage.Windup;
             float reach=_mix.Range*(quiet?.39f:attack?1:.78f);
             if(dist>=reach || _mix.Creatures<=0)return;
             if(quiet)
@@ -190,7 +190,16 @@ namespace Pestilentia.Campaign
                 weakest.Source.Stop();
             }
             float gain=(quiet?.16f:attack?.83f:.49f)*Mathf.SmoothStep(1,0,dist/reach);
-            Play(clip?null:a.D.Kind.ToString()+cue,Bus.Creature,gain,a.At,priority,1,clip);
+            var family=a.D.Kind switch
+            {
+                Species.CeilingLurker=>Species.Hollowstalker,Species.Bloodweaver=>Species.Skitter,
+                Species.RiftHound=>Species.Hollowstalker,Species.MimicBloom=>Species.Carapace,
+                Species.Spindlemaw=>Species.Skitter,Species.Ripperback=>Species.Hollowstalker,
+                Species.SiphonWraith=>Species.VeilDrifter,Species.BroodSentinel=>Species.Carapace,
+                Species.PaleWanderer=>Species.VeilDrifter,_=>a.D.Kind
+            };
+            Play(clip?null:family.ToString()+cue,Bus.Creature,gain,a.At,priority,
+                family==a.D.Kind?1:a.D.Kind==Species.RiftHound?1.25f:.74f,clip);
         }
         private void Weapon(Cue cue,Vector3 at)
         {

@@ -1,5 +1,9 @@
 # PESTILENTIA | Signals in the Hollows
 
+## Phase 17 | Evidence
+
+The pack, navigation vane and carrier equipment derive from the recent wreck. The pressure drop, rhythmic tissue response and dual signal broaden the investigation. None identifies the cause of the incident or establishes a prior settlement. The opening and three conclusions remain. See [the chapter order](EXPEDITION_PROGRESSION.md).
+
 ## What happened
 
 An unnamed scientist-astronaut is on a survey watch when the expedition ship loses critical systems. Evacuation puts the scientist alone in Pod 17. Its guidance accepts the wrong coordinates, rejects a correction and carries the pod into an unclassified atmosphere. The scientist loses consciousness on impact. The flight recorder confirms the discrepancy and the loss of the long-range aerial.

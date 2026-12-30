@@ -1,0 +1,260 @@
+ROUTE 736642126 #341 event 3 cache False link Analyze five tissue types
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R6  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing coil survey trace assay bus listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0 4=1.5 5=1 6=0 7=0 8=0.5 9=0 10=1 11=1
+FRESH 736642126 regions 12 links 11 hazards 4 supplies 7 Skitter@1,Skitter@8,Skitter@2,Skitter@3,Skitter@4,Skitter@9,Hollowstalker@4,Carapace@3,VeilDrifter@10,VeilDrifter@11,VeilDrifter@5,VeilDrifter@6,CeilingLurker@10,Bloodweaver@3,Bloodweaver@5,RiftHound@4,RiftHound@4,MimicBloom@11,Ripperback@8,SiphonWraith@11,BroodSentinel@11,Spindlemaw@5,Skitter@3
+LANDMARK passed 736642126 generation 403.5 ms, residents 23, total 760164638
+ROUTE 438702563 #389 event 4 cache False link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R6  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing coil survey trace assay bus listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0 4=0.3333333 5=1 6=1 7=1 8=0 9=0
+FRESH 438702563 regions 10 links 9 hazards 3 supplies 6 Skitter@2,Skitter@3,Skitter@9,Skitter@4,Skitter@1,Skitter@8,Skitter@3,Skitter@4,Hollowstalker@4,Carapace@3,Carapace@5,VeilDrifter@5,VeilDrifter@6,VeilDrifter@3,VeilDrifter@7,CeilingLurker@7,Bloodweaver@3,MimicBloom@7,MimicBloom@4,PaleWanderer@6,Spindlemaw@5,Ripperback@6,Skitter@3
+LANDMARK passed 438702563 generation 281.7 ms, residents 23, total 759868640
+ROUTE 566590882 #352 event 3 cache True link Record a living organism
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R4  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing coil bus survey trace assay listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=1 5=2 6=0 7=0 8=0 9=0 10=0 11=0
+FRESH 566590882 regions 12 links 11 hazards 3 supplies 6 Skitter@9,Skitter@8,Skitter@10,Skitter@11,Skitter@1,Skitter@2,Skitter@3,Hollowstalker@3,Carapace@3,VeilDrifter@3,VeilDrifter@11,VeilDrifter@6,VeilDrifter@7,CeilingLurker@5,Bloodweaver@6,MimicBloom@6,MimicBloom@11,PaleWanderer@11,SiphonWraith@5,BroodSentinel@6,Spindlemaw@4,Skitter@6
+LANDMARK passed 566590882 generation 288.8 ms, residents 22, total 765836785
+ROUTE 1574156758 #423 event 4 cache True link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R6  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing survey trace assay coil bus listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=1 5=1 6=0.5 7=0 8=0 9=0 10=0
+FRESH 1574156758 regions 11 links 10 hazards 4 supplies 6 Skitter@9,Skitter@1,Skitter@2,Skitter@3,Skitter@10,Skitter@4,Skitter@8,Skitter@6,Skitter@7,Hollowstalker@3,Carapace@3,VeilDrifter@3,VeilDrifter@5,VeilDrifter@6,VeilDrifter@7,Bloodweaver@3,Bloodweaver@5,RiftHound@4,RiftHound@4,MimicBloom@5,PaleWanderer@3,BroodSentinel@5,Spindlemaw@5,Ripperback@6
+LANDMARK passed 1574156758 generation 235.6 ms, residents 24, total 760618805
+ROUTE 358466887 #428 event 4 cache True link Record a living organism
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R6  cell + vent
+relay R6  assay + bus + bearing + coil
+blackbox kit leave cell vent bearing coil survey trace assay bus relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay bearing bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.3333333 4=0.5 5=1 6=2 7=2 8=0 9=0
+FRESH 358466887 regions 10 links 9 hazards 2 supplies 4 Skitter@8,Skitter@1,Skitter@3,Skitter@4,Skitter@2,Skitter@1,Skitter@3,Skitter@1,Skitter@1,Hollowstalker@3,Carapace@5,VeilDrifter@8,VeilDrifter@3,VeilDrifter@5,VeilDrifter@6,CeilingLurker@7,Bloodweaver@3,Bloodweaver@9,RiftHound@6,RiftHound@6,MimicBloom@6,MimicBloom@7,PaleWanderer@3,SiphonWraith@5,BroodSentinel@9,Spindlemaw@7,Ripperback@4,Skitter@9
+LANDMARK passed 358466887 generation 264.2 ms, residents 28, total 759879019
+ROUTE -1560291754 #505 event 5 cache True link Analyze five tissue types
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R4  cell + vent
+relay R6  assay + bus + bearing + coil
+blackbox kit leave cell vent bearing coil bus survey trace assay relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay bearing bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0 4=0 5=1 6=1 7=0 8=0.5 9=0 10=0 11=1
+FRESH -1560291754 regions 12 links 11 hazards 3 supplies 5 Skitter@8,Skitter@2,Skitter@10,Skitter@9,Skitter@3,Skitter@4,Hollowstalker@8,Carapace@11,Carapace@10,VeilDrifter@3,VeilDrifter@5,VeilDrifter@6,VeilDrifter@7,CeilingLurker@6,Bloodweaver@3,Bloodweaver@5,MimicBloom@4,Ripperback@11,SiphonWraith@5,Skitter@3
+LANDMARK passed -1560291754 generation 254.0 ms, residents 20, total 763844621
+ROUTE -372262793 #267 event 2 cache False link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R4  cell + vent
+relay R6  assay + bus + bearing + coil
+blackbox kit leave cell vent bearing bus survey trace assay coil relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay bearing bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=1 5=0 6=0 7=1 8=0 9=1 10=0 11=0 12=0 13=0 14=0
+FRESH -372262793 regions 15 links 14 hazards 6 supplies 10 Skitter@1,Skitter@13,Skitter@2,Skitter@3,Skitter@4,Skitter@8,Hollowstalker@9,Carapace@14,Carapace@6,VeilDrifter@10,VeilDrifter@3,VeilDrifter@9,VeilDrifter@5,CeilingLurker@7,Bloodweaver@7,Bloodweaver@5,RiftHound@4,RiftHound@4,MimicBloom@14,MimicBloom@4,PaleWanderer@14,BroodSentinel@6,Spindlemaw@3,Skitter@5
+LANDMARK passed -372262793 generation 297.7 ms, residents 24, total 768519891
+ROUTE 748011907 #267 event 2 cache False link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R4  cell + vent
+relay R6  assay + bus + bearing + coil
+blackbox kit leave cell vent bearing bus survey trace assay coil relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay bearing bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=1.5 5=1 6=1 7=0 8=0 9=0 10=0 11=0
+FRESH 748011907 regions 12 links 11 hazards 5 supplies 7 Skitter@11,Skitter@1,Skitter@9,Skitter@2,Skitter@3,Skitter@4,Hollowstalker@4,Carapace@10,VeilDrifter@5,VeilDrifter@9,VeilDrifter@3,VeilDrifter@6,CeilingLurker@6,Bloodweaver@3,RiftHound@4,RiftHound@4,MimicBloom@4,MimicBloom@9,PaleWanderer@5,BroodSentinel@10,Spindlemaw@3,Ripperback@5
+LANDMARK passed 748011907 generation 268.6 ms, residents 22, total 767846923
+ROUTE 315723319 #309 event 2 cache True link Analyze five tissue types
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R6  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing coil survey trace assay bus listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=0 5=0 6=0 7=1 8=0 9=0 10=0 11=2 12=1
+FRESH 315723319 regions 13 links 12 hazards 5 supplies 9 Skitter@1,Skitter@2,Skitter@8,Skitter@9,Skitter@10,Skitter@3,Skitter@4,Skitter@1,Hollowstalker@11,Carapace@11,VeilDrifter@11,VeilDrifter@12,VeilDrifter@3,VeilDrifter@5,CeilingLurker@7,Bloodweaver@11,RiftHound@11,MimicBloom@4,PaleWanderer@12,BroodSentinel@12,Spindlemaw@3,Ripperback@12
+LANDMARK passed 315723319 generation 282.8 ms, residents 22, total 772093400
+ROUTE 688042331 #366 event 3 cache True link Record a living organism
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R6  cell + vent
+relay R6  assay + bus + bearing + coil
+blackbox kit leave cell vent bearing survey trace assay coil bus relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay bearing bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0 4=0.5 5=1 6=3 7=0 8=1 9=0
+FRESH 688042331 regions 10 links 9 hazards 4 supplies 4 Skitter@1,Skitter@2,Skitter@3,Skitter@4,Skitter@1,Skitter@1,Skitter@2,Skitter@7,Hollowstalker@8,Carapace@5,Carapace@8,VeilDrifter@5,VeilDrifter@6,VeilDrifter@7,VeilDrifter@8,CeilingLurker@5,Bloodweaver@8,RiftHound@6,RiftHound@6,RiftHound@6,MimicBloom@4,PaleWanderer@3,BroodSentinel@9,Spindlemaw@4
+LANDMARK passed 688042331 generation 220.0 ms, residents 24, total 759347501
+ROUTE 1341951049 #422 event 4 cache True link Record a living organism
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R6  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing survey trace assay coil bus listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.3333333 4=1 5=1 6=2 7=1 8=0 9=0
+FRESH 1341951049 regions 10 links 9 hazards 1 supplies 6 Skitter@8,Skitter@2,Skitter@3,Skitter@1,Skitter@9,Skitter@4,Skitter@3,Skitter@1,Skitter@9,Hollowstalker@3,Carapace@5,VeilDrifter@3,VeilDrifter@5,VeilDrifter@6,VeilDrifter@7,CeilingLurker@6,Bloodweaver@3,Bloodweaver@5,RiftHound@4,RiftHound@4,MimicBloom@4,MimicBloom@5,PaleWanderer@4,Ripperback@5,SiphonWraith@6,BroodSentinel@7,Spindlemaw@7
+LANDMARK passed 1341951049 generation 220.0 ms, residents 27, total 757203073
+ROUTE -958229559 #336 event 3 cache False link Analyze five tissue types
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R4  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing coil bus survey trace assay listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=0 5=0 6=1 7=0 8=0 9=0.6666667
+FRESH -958229559 regions 10 links 9 hazards 4 supplies 6 Skitter@2,Skitter@8,Skitter@9,Skitter@1,Skitter@4,Skitter@3,Skitter@9,Skitter@1,Hollowstalker@9,Carapace@5,VeilDrifter@3,VeilDrifter@5,VeilDrifter@6,VeilDrifter@7,CeilingLurker@9,Bloodweaver@9,MimicBloom@7,MimicBloom@4,BroodSentinel@5,Spindlemaw@3,Ripperback@6
+LANDMARK passed -958229559 generation 222.2 ms, residents 21, total 760530060
+ROUTE -392300095 #370 event 3 cache True link Analyze five tissue types
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R4  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing bus survey trace assay coil listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0 4=0 5=4 6=1 7=1 8=0.5 9=0 10=0
+FRESH -392300095 regions 11 links 11 hazards 2 supplies 5 Skitter@8,Skitter@4,Skitter@9,Skitter@10,Skitter@1,Skitter@2,Skitter@3,Hollowstalker@8,Carapace@6,Carapace@3,VeilDrifter@3,VeilDrifter@5,VeilDrifter@6,VeilDrifter@7,CeilingLurker@5,Bloodweaver@7,RiftHound@5,RiftHound@5,RiftHound@5,MimicBloom@7,MimicBloom@6,PaleWanderer@3,Ripperback@6,SiphonWraith@7
+LANDMARK passed -392300095 generation 262.0 ms, residents 24, total 767106628
+ROUTE 1844661333 #451 event 5 cache False link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R4  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing bus survey trace assay coil listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=0.5 5=1 6=1 7=1 8=0 9=0 10=0 11=0 12=0.5
+FRESH 1844661333 regions 13 links 14 hazards 6 supplies 8 Skitter@12,Skitter@10,Skitter@4,Skitter@1,Skitter@11,Skitter@2,Skitter@3,Skitter@4,Skitter@1,Skitter@4,Hollowstalker@3,Carapace@3,VeilDrifter@3,VeilDrifter@6,VeilDrifter@5,VeilDrifter@8,CeilingLurker@7,Bloodweaver@12,RiftHound@4,RiftHound@4,MimicBloom@5,PaleWanderer@6,Ripperback@5,SiphonWraith@6,BroodSentinel@8,Spindlemaw@12
+LANDMARK passed 1844661333 generation 354.4 ms, residents 26, total 773136519
+ROUTE -1325085389 #453 event 5 cache False link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R6  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing coil survey trace assay bus listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=0.5 5=0 6=0 7=1 8=0 9=0 10=0 11=0 12=3
+FRESH -1325085389 regions 13 links 12 hazards 5 supplies 7 Skitter@1,Skitter@3,Skitter@2,Skitter@4,Skitter@8,Skitter@9,Skitter@10,Hollowstalker@3,Carapace@12,Carapace@6,VeilDrifter@7,VeilDrifter@5,VeilDrifter@3,VeilDrifter@6,CeilingLurker@12,Bloodweaver@12,Bloodweaver@3,RiftHound@12,RiftHound@12,MimicBloom@7,MimicBloom@6,PaleWanderer@3,Ripperback@4,SiphonWraith@7
+LANDMARK passed -1325085389 generation 500.9 ms, residents 24, total 769434660
+ROUTE -1752922992 #441 event 4 cache True link Analyze five tissue types
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R4  cell + vent
+relay R6  assay + bus + bearing + coil
+blackbox kit leave cell vent bearing coil bus survey trace assay relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay bearing bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=0 5=0 6=2 7=0 8=3 9=0 10=2
+FRESH -1752922992 regions 11 links 10 hazards 4 supplies 6 Skitter@1,Skitter@3,Skitter@2,Skitter@9,Skitter@4,Skitter@4,Hollowstalker@3,Carapace@3,VeilDrifter@5,VeilDrifter@10,VeilDrifter@3,VeilDrifter@6,CeilingLurker@6,Bloodweaver@5,RiftHound@8,RiftHound@8,RiftHound@8,MimicBloom@8,MimicBloom@4,BroodSentinel@9,Spindlemaw@10,Ripperback@10,SiphonWraith@6,Skitter@5
+LANDMARK passed -1752922992 generation 276.2 ms, residents 24, total 759779730
+ROUTE 1113537076 #284 event 2 cache False link Analyze five tissue types
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R6  cell + vent
+relay R6  assay + bus + bearing + coil
+blackbox kit leave cell vent bearing coil survey trace assay bus relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay bearing bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=0.5 5=2 6=1 7=2 8=0 9=0 10=0 11=0
+FRESH 1113537076 regions 12 links 12 hazards 5 supplies 6 Skitter@9,Skitter@10,Skitter@1,Skitter@2,Skitter@3,Skitter@4,Hollowstalker@3,Carapace@3,VeilDrifter@7,VeilDrifter@3,VeilDrifter@5,VeilDrifter@9,CeilingLurker@7,Bloodweaver@3,Bloodweaver@8,RiftHound@5,RiftHound@5,MimicBloom@4,PaleWanderer@3,Ripperback@4,SiphonWraith@6,BroodSentinel@6,Spindlemaw@7,Skitter@8
+LANDMARK passed 1113537076 generation 279.3 ms, residents 24, total 769469607
+ROUTE -1543334382 #417 event 4 cache True link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R3  vent
+bus R4  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing coil bus survey trace assay listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=0.5 5=2 6=0 7=0 8=0 9=0 10=0 11=0 12=1 13=0 14=0
+FRESH -1543334382 regions 15 links 15 hazards 6 supplies 10 Skitter@10,Skitter@13,Skitter@1,Skitter@11,Skitter@2,Skitter@3,Skitter@4,Skitter@2,Hollowstalker@3,Carapace@11,VeilDrifter@5,VeilDrifter@9,VeilDrifter@3,VeilDrifter@11,CeilingLurker@5,Bloodweaver@7,MimicBloom@4,PaleWanderer@9,SiphonWraith@5,BroodSentinel@8,Spindlemaw@4,Ripperback@12,Skitter@7
+LANDMARK passed -1543334382 generation 342.4 ms, residents 23, total 776705724
+ROUTE -43096236 #374 event 3 cache True link Analyze five tissue types
+blackbox R0  
+cell R1  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R6  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing survey trace assay coil bus listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0.5 4=1 5=1 6=2 7=0 8=0 9=0.5
+FRESH -43096236 regions 10 links 9 hazards 3 supplies 6 Skitter@3,Skitter@8,Skitter@9,Skitter@1,Skitter@4,Skitter@2,Hollowstalker@9,Carapace@9,VeilDrifter@7,VeilDrifter@9,VeilDrifter@3,VeilDrifter@5,CeilingLurker@6,Bloodweaver@5,Bloodweaver@6,RiftHound@4,RiftHound@4,MimicBloom@7,MimicBloom@5,PaleWanderer@3,SiphonWraith@5,BroodSentinel@5,Spindlemaw@6,Ripperback@3
+LANDMARK passed -43096236 generation 274.8 ms, residents 24, total 758401981
+ROUTE 831010393 #419 event 4 cache True link Record a living organism
+blackbox R0  
+cell R2  leave
+vent R2  cell OR study
+assay R4  trace + study OR trace + bearing + survey
+coil R5  vent
+bus R4  cell + vent
+relay R6  assay + bus + listen + coil
+blackbox kit leave cell vent bearing bus survey trace assay coil listen relay arrive convergence decision
+blackbox kit leave survey sample study vent cell trace assay listen bus coil relay arrive convergence decision
+Pressure 0=0 1=0 2=0 3=0 4=1 5=2 6=1 7=0 8=1 9=0 10=0 11=0 12=0.5
+FRESH 831010393 regions 13 links 13 hazards 5 supplies 8 Skitter@9,Skitter@10,Skitter@3,Skitter@11,Skitter@12,Skitter@1,Skitter@2,Skitter@4,Hollowstalker@12,Carapace@3,VeilDrifter@7,VeilDrifter@3,VeilDrifter@5,VeilDrifter@8,CeilingLurker@8,Bloodweaver@3,Bloodweaver@12,RiftHound@4,RiftHound@4,MimicBloom@6,BroodSentinel@6,Spindlemaw@5,Ripperback@5,SiphonWraith@6,Skitter@3
+LANDMARK passed 831010393 generation 390.0 ms, residents 25, total 774020291

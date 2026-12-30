@@ -55,14 +55,14 @@ namespace Pestilentia.Procedural
                         Slot(ref decor,1.48f,out var landmark))
                         Add(n.Role==Role.Landmark?SiteKind.Crown:n.Id==1?SiteKind.Ribs:SiteKind.Spire,landmark,1.48f);
                     if((n.Role==Role.Risk || n.Depth>0 || n.Role==Role.Clearing) &&
-                        risks.Chance(n.Role==Role.Risk && p.Hazards>0?1:p.Hazards) && Slot(ref risks,1.45f,out var danger))
+                        risks.Chance(n.Role==Role.Risk && p.Hazards>0?1:p.Hazards*DepthBands.At(n).Risk) && Slot(ref risks,1.45f,out var danger))
                     {
                         var allowed=p.Biome.Hazards;
                         var kind=allowed[risks.Pick(allowed.Length)];
                         Add(SiteKind.Hazard,danger,1.45f,(int)kind);
                     }
                     if((n.Role==Role.Cache || n.Role==Role.Risk || n.Role==Role.Exploration) &&
-                        resources.Chance(n.Role==Role.Cache && p.Resources>0?1:p.Resources) && Slot(ref resources,.62f,out var cache))
+                        resources.Chance(n.Role==Role.Cache && p.Resources>0?1:p.Resources*DepthBands.At(n).Stock) && Slot(ref resources,.62f,out var cache))
                     {
                         bool debris=n.Role==Role.Cache && resources.Chance(.5f);
                         Add(SiteKind.Supply,cache,.62f,(int)(debris?Resource.Repair:Resource.Sample));

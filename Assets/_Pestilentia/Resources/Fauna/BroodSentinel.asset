@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8cb19bc1869a444a54d3054164448b, type: 3}
+  m_Name: BroodSentinel
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Ecology.CreatureDefinition
+  Kind: 12
+  Title: Brood Sentinel
+  Ecology: Colony custodian
+  Habitats: 000000000100000002000000030000000400000006000000i
+  Relations: 0100000004000000040000000100000000000000000000000400000004000000000000000400000004000000040000000000000004000000i
+  Armor:
+  - Type: 5
+    Fraction: 0.3
+  Vitality: 192
+  Radius: 0.67
+  Height: 1.51
+  Walk: 1.3
+  Run: 4.7
+  Turn: 240
+  Acceleration: 18
+  Altitude: 0
+  Sight: 22
+  Fov: 205
+  Hearing: 20
+  Near: 1.7
+  Memory: 6
+  Aggression: 0.59
+  Curiosity: 0.84
+  Sensitivity: 0.48
+  HungerRate: 0.008
+  FatigueRate: 0.017
+  Interval: 0.16
+  Commit: 0.8
+  Inertia: 0.09
+  Stride: 1.55
+  Stalking: 1.2
+  Territory: 4
+  Warning: 6
+  Defense: 4.3
+  Leash: 6
+  Grazer: 1
+  Predator: 0
+  Attack:
+    Damage: 24
+    Reach: 2.12
+    Arc: 126
+    Prepare: 0.89
+    Active: 0.32
+    Recovery: 1.12
+    Cooldown: 4.1
+    Type: 2
+  Shell: 0.44
+  Limbs: 0.85
+  Senses: 1.42
+  BreakAt: 69.12
+  CallRange: 10
+  Pigment: {r: 0.52, g: 0.42, b: 0.23, a: 1}
+  Study: A radial shield opens at the nursery. Withdraw beyond the feeding fans.
+  Step: {fileID: 0}
+  Alert: {fileID: 0}
+  Hurt: {fileID: 0}
+  Bite: {fileID: 0}
+  Death: {fileID: 0}
+  Meal: {fileID: 0}

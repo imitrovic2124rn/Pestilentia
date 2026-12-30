@@ -44,7 +44,7 @@ namespace Pestilentia.Tests
                     }
                     var v=Object.FindAnyObjectByType<Voyage>();
                     if(!v)return;
-                    if(v.World.State!=GenerationState.Ready || v.World.Seed!=seed || v.Sites==null || v.Sites.Count!=7 ||
+                    if(v.World.State!=GenerationState.Ready || v.World.Seed!=seed || v.Sites==null || v.Sites.Count!=12 ||
                        Object.FindObjectsByType<AudioListener>(FindObjectsInactive.Exclude).Length!=1 ||
                        Object.FindObjectsByType<GeneratedWorld>(FindObjectsInactive.Include).Length!=1)
                         throw new System.Exception("Invalid campaign layout "+seed);

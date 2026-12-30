@@ -16,7 +16,7 @@ MonoBehaviour:
   Title: Hollowstalker
   Ecology: Ambush hunter
   Habitats: 0500000004000000010000000300000006000000i
-  Relations: 0300000000000000020000000000000003000000i
+  Relations: 0300000000000000020000000000000001000000030000000100000000000000000000000100000002000000010000000100000003000000i
   Armor:
   - Type: 5
     Fraction: 0.3
@@ -58,6 +58,13 @@ MonoBehaviour:
     Recovery: 0.57
     Cooldown: 2.2
     Type: 1
+  Shell: 0.62
+  Limbs: 0.85
+  Senses: 1.42
+  BreakAt: 43.2
+  CallRange: 10
+  Pigment: {r: 0.34, g: 0.19, b: 0.27, a: 1}
+  Study: Dorsal ribs guard the flank. Paired fans track movement before pursuit.
   Step: {fileID: 0}
   Alert: {fileID: 0}
   Hurt: {fileID: 0}

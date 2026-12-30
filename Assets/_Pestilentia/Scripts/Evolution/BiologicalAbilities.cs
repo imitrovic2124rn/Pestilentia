@@ -12,21 +12,11 @@ namespace Pestilentia.Evolution
         public float EchoTime {get;private set;}
         private float _quiet,_echoRange;
         private bool _healing;
-        public float GuardTime {get;private set;}
-        private readonly object[] _plates={new(),new(),new()};
-        private static readonly DamageType[] GuardTypes={DamageType.Kinetic,DamageType.Impact,DamageType.Biological};
-        private void Guard(MutationDefinition d=null)
-        {
-            GuardTime=d?d.Seconds:0;
-            for(int i=0;i<_plates.Length;i++)
-                User.Vitals.Modify(_plates[i],d?new Resistance(GuardTypes[i],Mathf.Clamp(d.Protection,0,.4f)):(Resistance?)null);
-            Pilot.Motor.SetModifier(_plates,d?new Player.MovementModifier(speed:.65f):(Player.MovementModifier?)null);
-        }
         private MutationDefinition _strike;
         private float _windup,_recovery;
         public bool Attacking=>_strike || _recovery>0;
         internal float Extension=>_strike?1-Mathf.Clamp01(_windup/_strike.Seconds):Mathf.Clamp01(_recovery/.27f);
-        public bool Metabolic=>State.Has(Trait.Strike) || State.Has(Trait.Lunge) || State.Has(Trait.Guard) || State.Has(Trait.Snare) || State.Has(Trait.Repair) || State.Has(Trait.Muscle) || State.Has(Trait.Echo) || State.Has(Trait.Spores);
+        public bool Metabolic=>State.Has(Trait.Strike) || State.Has(Trait.Lunge) || State.Has(Trait.Snare) || State.Has(Trait.Repair) || State.Has(Trait.Muscle) || State.Has(Trait.Echo) || State.Has(Trait.Spores);
         private void Hit(DamageInfo hit,DamageResult result)
         {
             _quiet=0;Science.Reset();
@@ -34,7 +24,7 @@ namespace Pestilentia.Evolution
         }
         private void CancelEffects()
         {
-            if(GuardTime>0)Guard();
+
             _strike=null;_recovery=0;
             EchoTime=CloudTime=_quiet=0;_healing=false;
             Pilot.Motor.StopDash();
@@ -69,7 +59,7 @@ namespace Pestilentia.Evolution
             var d=Definition(power);
             switch(power)
             {
-                case Power.Guard: Guard(d);break;
+
                 case Power.Strike:
                 case Power.Lunge:
                 case Power.Snare:
@@ -116,7 +106,8 @@ namespace Pestilentia.Evolution
             }
             else
             {
-                target.Life.Apply(new DamageInfo(d.Damage,DamageType.Impact,this,gameObject,hit.point,aim.forward,hit.normal,d.Title));
+                var receiver=hit.collider.GetComponentInParent<IDamageable>();
+                receiver.Apply(new DamageInfo(d.Damage,DamageType.Impact,this,gameObject,hit.point,aim.forward,hit.normal,d.Title));
                 User.Notify(d.Title+"   /   contact");
             }
             Signal("Contact");
@@ -124,7 +115,7 @@ namespace Pestilentia.Evolution
         private void Advance(float dt)
         {
             if(dt<=0) return;
-            if(GuardTime>0 && (GuardTime-=dt)<=0)Guard();
+
             _recovery=Mathf.Max(0,_recovery-dt);
             if(_strike && (_windup-=dt)<=0)ResolveStrike();
             for(int i=1;i<State.Cooldown.Length;i++) State.Cooldown[i]=Mathf.Max(0,State.Cooldown[i]-dt);

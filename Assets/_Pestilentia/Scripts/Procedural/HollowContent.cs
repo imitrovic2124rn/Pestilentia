@@ -188,6 +188,7 @@ namespace Pestilentia.Procedural
             }
             obj.name+=" / "+(BiomeDefinition.Spread)(1<<pattern);
             var outward=(p-n.Center).normalized;
+            outward=Quaternion.Euler(0,rng.Range(-23,23),0)*outward;
             var side=Vector3.Cross(Up,outward);
             float scale=rng.Range(.82f,1.04f)*Mathf.Clamp(biome.HazardScale,.75f,1.1f);
             var corner=n.Center+new Vector3(Mathf.Sign(outward.x)*n.X*.69f,0,Mathf.Sign(outward.z)*n.Z*.69f);
@@ -206,7 +207,7 @@ namespace Pestilentia.Procedural
                     case 5: x=t*1.27f;z=Mathf.Cos(t);r=rng.Range(.38f,.91f);break;
                     case 6: z=t*.86f;x=.42f*Mathf.Sin(t);r=.65f;break;
                 }
-                var center=i==0?p:p+scale*(side*x+outward*z);
+                var center=i==0?p:p+scale*(side*(x+rng.Range(-.21f,.21f))+outward*(z+rng.Range(-.16f,.16f)));
                 r*=scale;
                 if(pattern==3 && i>0)center=Vector3.Lerp(p,corner,(reach-.34f)*i/(6*reach))+side*x;
                 if(i>0 && !Placement.Fits(n,center,r,p,pattern==3?.81f:.68f))continue;

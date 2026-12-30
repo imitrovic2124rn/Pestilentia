@@ -101,7 +101,7 @@ namespace Pestilentia.Procedural
                 State=GenerationState.Planning;
                 if(Profiles==null || index<0 || index>=Profiles.Length) throw new InvalidOperationException("Missing generation profile");
                 var p=Profiles[index];
-                Graph=planner.Generate(p,seed);
+                Graph=planner.Generate(p,seed,Campaign.Departure.Restore?.Generation==2);
                 var b=p.Biome;
                 State=GenerationState.Geometry;
                 stage.Restart();
@@ -109,17 +109,22 @@ namespace Pestilentia.Procedural
                 var terrain=new StoneMesh(); var details=new StoneMesh(); var solids=new StoneMesh();
                 var dressing=new HollowDressing();
                 HollowGeometry.Build(Graph,terrain,details,dressing);
-                terrain.Bake(Root.transform,"Hollows",b,true,Root.Owned);
+                Root.Surface(terrain.Bake(Root.transform,"Hollows",b,true,Root.Owned),Graph,b);
                 double geometry=stage.Elapsed.TotalMilliseconds;
                 stage.Restart();
                 State=GenerationState.Content;
                 new HollowContent(Root.transform,solids,details,this).Populate(Graph,b,p.Decoration);
                 solids.Bake(Root.transform,"Formations",b,true,Root.Owned);
-                details.Bake(Root.transform,"Fine detail",b,false,Root.Owned);
+                var trim=details.Bake(Root.transform,"Fine detail",b,false,Root.Owned);
+                // The static trim is render-only. No collider or CPU-driven deformation needs its copy.
+                if(trim)trim.GetComponent<MeshFilter>().sharedMesh.UploadMeshData(true);
                 double content=stage.Elapsed.TotalMilliseconds;
                 State=GenerationState.Validating;
                 stage.Restart();
                 ValidateBuilt();
+                float bottom=0;
+                foreach(var node in Graph.Nodes)bottom=Mathf.Min(bottom,node.Center.y);
+                _start.RecoveryY=bottom-12;
                 _start.transform.position=Graph.Spawn;
                 if(!Player) Player=_spawnPlayer(new[]{_start});
                 else
@@ -139,7 +144,7 @@ namespace Pestilentia.Procedural
                 State=GenerationState.Ready;
                 int triangles=Root.Owned.Sum(m=>m.vertexCount/3);
                 DurationMs=clock.Elapsed.TotalMilliseconds;
-                Report=$"Seed {seed}   v{LevelGraph.Version}   {p.name}\n{b.Title}   {State}   {DurationMs:F1} ms\n"+
+                Report=$"Seed {seed}   v{Graph.Revision}   {p.name}\n{b.Title}   {State}   {DurationMs:F1} ms\n"+
                     $"Topology {planner.TopologyMs:F2}   Layout {planner.LayoutMs:F2} ms\nGeometry {geometry:F2}   Content {content+planner.PlacementMs:F2} ms\n"+
                     $"Validation and spawn {validation:F2}   Dressing {dressingMs:F2}   Ecology {stage.Elapsed.TotalMilliseconds:F2} ms\n"+
                     $"{Graph.Nodes.Count} regions  /  {Graph.Links.Count} links\nMain {Graph.Main}   Branches {Graph.Branches}\n"+
@@ -198,6 +203,7 @@ namespace Pestilentia.Procedural
             {
                 Regions.Locate(Graph,Player.transform.position);
                 Environment.Tick();
+                Residents?.Inspector?.PreviewStep(_panel && _panel.Visible);
                 Residents?.Tick();
             }
         }

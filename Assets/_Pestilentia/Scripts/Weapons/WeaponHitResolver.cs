@@ -22,7 +22,7 @@ namespace Pestilentia.Weapons
             Collider=hit.collider;
             Damage=gun.Damage;
             Weapon=gun.Definition;
-            Surface=Collider.TryGetComponent<ImpactSurface>(out var tag)?tag.Kind:SurfaceKind.Default;
+            Surface=Collider.GetComponentInParent<Ecology.Creature>()?SurfaceKind.Organic:Collider.TryGetComponent<ImpactSurface>(out var tag)?tag.Kind:SurfaceKind.Default;
             var receiver=Collider.GetComponentInParent<Survival.IDamageable>();
             Result=receiver==null?new Survival.DamageResult(Damage,0):
                 receiver.Apply(new Survival.DamageInfo(Damage,Survival.DamageType.Kinetic,Weapon,source,

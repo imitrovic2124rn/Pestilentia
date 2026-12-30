@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8cb19bc1869a444a54d3054164448b, type: 3}
+  m_Name: CeilingLurker
+  m_EditorClassIdentifier: Assembly-CSharp::Pestilentia.Ecology.CreatureDefinition
+  Kind: 4
+  Title: Ceiling Lurker
+  Ecology: Vault ambush predator
+  Habitats: 00000000010000000200000003000000040000000500000006000000i
+  Relations: 0300000000000000000000000300000000000000030000000000000000000000000000000100000001000000010000000000000003000000i
+  Armor:
+  - Type: 5
+    Fraction: 0.3
+  Vitality: 85
+  Radius: 0.42
+  Height: 0.72
+  Walk: 3
+  Run: 9
+  Turn: 440
+  Acceleration: 18
+  Altitude: 0
+  Sight: 15
+  Fov: 170
+  Hearing: 14
+  Near: 1.7
+  Memory: 4
+  Aggression: 0.04
+  Curiosity: 0.7
+  Sensitivity: 0.54
+  HungerRate: 0.0045
+  FatigueRate: 0.017
+  Interval: 0.22
+  Commit: 0.8
+  Inertia: 0.09
+  Stride: 1.044
+  Stalking: 1.2
+  Territory: 0
+  Warning: 7
+  Defense: 5
+  Leash: 9
+  Grazer: 0
+  Predator: 1
+  Attack:
+    Damage: 18
+    Reach: 1.65
+    Arc: 122
+    Prepare: 0.87
+    Active: 0.2
+    Recovery: 0.79
+    Cooldown: 3.4
+    Type: 2
+  Shell: 0.61
+  Limbs: 0.89
+  Senses: 1.4
+  BreakAt: 30.6
+  CallRange: 10
+  Pigment: {r: 0.24, g: 0.28, b: 0.35, a: 1}
+  Study: Anchors to vaulted stone. The gripping hooks flex before a descent.
+  Step: {fileID: 0}
+  Alert: {fileID: 0}
+  Hurt: {fileID: 0}
+  Bite: {fileID: 0}
+  Death: {fileID: 0}
+  Meal: {fileID: 0}

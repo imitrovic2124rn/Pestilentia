@@ -32,7 +32,10 @@ Shader "Pestilentia/HollowPulse"
                 V o;
                 float3 p=TransformObjectToWorld(vertex.xyz);
                 float phase=dot(p,float3(.83,1.55,.68));
-                float pulse=sin(phase+_Time.y*1.43)*.68+cos(p.x*2-p.z+_Time.y*.87)*.32;
+                float age=_Time.y*_Motion;
+                float pulse=sin(phase+age*1.43)*.68+cos(p.x*2-p.z+age*.87)*.32;
+                float wave=saturate(.5+.5*sin(phase*.51-age*1.73));
+                pulse+=.33*wave*wave*wave;
                 p.xyz+=float3(.44,.86,.23)*pulse*_Motion*_Strength;
                 p.y+=_Rise*_Motion*sin(_Time.y*1.17+phase*1.3);
                 o.pos=TransformWorldToHClip(p);
@@ -46,7 +49,7 @@ Shader "Pestilentia/HollowPulse"
                 half variation=.92+.08*sin(p.x*.64+p.z*.4+sin(p.y));
                 o.lit=(lerp(half3(.155,.124,.15),half3(.27,.32,.32),sky)
                     +sun.color*(.12*abs(key)+.49*saturate(key)))*variation
-                    +_Lumen*_Emit*(1+.17*pulse*_Motion);
+                    +_Lumen*_Emit*(1+(.17*pulse+.21*wave*wave)*_Motion);
                 o.wet=half2(grazing*grazing*grazing,saturate(dot(reflect(-sun.direction,n),view)));
                 o.fog=ComputeFogFactor(o.pos.z);
                 return o;
@@ -56,7 +59,7 @@ Shader "Pestilentia/HollowPulse"
                 half3 c=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb*i.lit;
                 half grain=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv*3.73+.17).g;
                 c*=.9+.24*grain;
-                c+=half3(.036,.072,.062)*i.wet.x*(.35+grain)+half3(.19,.15,.097)*pow(i.wet.y,18)*grain;
+                c+=half3(.036,.072,.062)*i.wet.x*(.35+grain)+half3(.19,.15,.097)*pow(abs(i.wet.y),18)*grain;
                 return half4(MixFog(c,i.fog),1);
             }
             ENDHLSL

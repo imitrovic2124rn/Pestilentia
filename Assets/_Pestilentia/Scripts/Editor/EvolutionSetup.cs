@@ -99,11 +99,7 @@ namespace Pestilentia.Editor
                 "Slow a target within 9 m for 3 seconds. Creates room to retreat.","Armour resists binding. The target can still attack.",new Factors());
             snare.Ability=Power.Snare;snare.Energy=16;snare.Seconds=.16f;snare.Cooldown=6;snare.Radius=9;snare.SlowSeconds=3;
             foreach(var combat in new[]{strike,lunge,snare})combat.Samples=Array.Empty<Tissue>();
-            var guard=Define(Trait.Guard,Group.Defensive,"Carapace Guard",Tissue.Shell,12,
-                "Fold overlapping plates across the suit. Firearms remain available.",
-                "Adds 32% kinetic, impact and biological resistance for 3 seconds.","Movement speed drops 35%. No acid or toxin protection.",new Factors());
-            guard.Requires=new[]{Trait.Chitin};guard.Samples=Array.Empty<Tissue>();
-            guard.Ability=Power.Guard;guard.Energy=22;guard.Seconds=3;guard.Cooldown=10;guard.Protection=.32f;
+
             p.Traits=list.ToArray();
             if(!AssetDatabase.LoadAssetAtPath<SceneAsset>(Scene) && !AssetDatabase.CopyAsset(WorldSetup.Path,Scene))
                 throw new Exception("Lab creation failed");

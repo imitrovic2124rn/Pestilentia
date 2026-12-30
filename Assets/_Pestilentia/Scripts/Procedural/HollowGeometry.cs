@@ -9,13 +9,14 @@ namespace Pestilentia.Procedural
         public static void Build(LevelGraph graph,StoneMesh shell,StoneMesh detail,HollowDressing dressing)
         {
             foreach(var n in graph.Nodes) Chamber(graph,n,shell,detail,dressing);
-            foreach(var link in graph.Links) Passage(graph,link,shell,detail);
+            foreach(var link in graph.Links) BuildPassage(graph,link,shell,detail);
         }
         private static void Chamber(LevelGraph g,RegionNode n,StoneMesh m,StoneMesh trim,HollowDressing dressing)
         {
             var rng=g.Random(7,n.Id);
             var center=n.Center;
             var zone=RegionAtmosphere.For(n);
+            var strata=g.Random(816,n.Id);
             var skin=g.Random(81,n.Id);
             float height=n.Shape==Shape.Cathedral?11:n.Shape==Shape.Canyon?9:n.Roof?7:5;
             // Adjacent sides share corner positions, and portal vertices are the exact tunnel cross section.
@@ -59,6 +60,7 @@ namespace Pestilentia.Procedural
                             var inward=Vector3.Cross(prevKnee-prev,knee-prev).normalized;
                             var ledge=(prevKnee+knee)*.5f;
                             dressing.Support(n,(prev+prevKnee+knee)/3,inward);
+                            LivingStone.Buttress(trim,n,prev,floor,prevKnee,knee,top,zone,ref strata);
                             if(zone==Archetype.MembraneGrotto)
                             {
                                 var left=Vector3.Lerp(prevKnee,prevTop,.53f);
@@ -81,6 +83,7 @@ namespace Pestilentia.Procedural
                                 trim.Form(p+Up*1.5f,p+Up*2.25f,.16f,.02f,Glow,5);
                             }
                         }
+                        if(i==4 && width>0)LivingStone.Portal(trim,prev,floor,normal,onward,zone,n.Id);
                         if(n.Roof) m.Tri(center+Up*(height+.8f),top,prevTop,Stone);
                     }
                     if(!corner && !lip)
@@ -95,13 +98,13 @@ namespace Pestilentia.Procedural
                 }
             }
         }
-        private static void Passage(LevelGraph graph,Link link,StoneMesh m,StoneMesh trim)
+        private static void BuildPassage(LevelGraph graph,Link link,StoneMesh m,StoneMesh trim)
         {
             var rng=graph.Random(8,link.A*64+link.B);
             Vector3 side=Vector3.Cross(Up,(link.To-link.From)).normalized;
             Vector3 left=default,right=default,highLeft=default,highRight=default;
             Vector3 shoulderL=default,shoulderR=default;
-            bool covered=link.Width<5.35f;
+            bool covered=graph.Legacy?link.Width<5.35f:link.Kind is Passage.Tunnel or Passage.Terrace or Passage.Shaft;
             bool veins=graph.Nodes[link.A].Role==Role.Passage || graph.Nodes[link.B].Role==Role.Passage;
             var growth=graph.Random(82,link.A*64+link.B);
             for(int i=1;i<=9;i++)
@@ -114,21 +117,82 @@ namespace Pestilentia.Procedural
                 var d=b+Up*(end?5:rng.Range(4.1f,6.4f))-side*(end?0:rng.Range(-.35f,.62f));
                 var sl=end?a+Up*2.2f:a+Up*rng.Range(2.45f,3.15f)-side*rng.Range(.15f,.53f);
                 var sr=end?b+Up*2.2f:b+Up*rng.Range(2.45f,3.15f)+side*rng.Range(.15f,.53f);
+                if(!graph.Legacy && !end)
+                {
+                    float wave=Mathf.Sin(Mathf.PI*(i-1)/8);
+                    if(link.Kind==Passage.Shaft)
+                    {
+                        c+=Up*wave*10-side*wave*3;d+=Up*wave*10+side*wave*3;
+                        sl-=side*wave*2;sr+=side*wave*2;
+                        if(i%2==1)HollowForms.Tube(trim,c,c+side*2-Up*4,sl,.21f,.09f,Vein,7);
+                    }
+                    if(link.Kind==Passage.Cleft){c+=Up*6+side*.7f;d+=Up*6-side*.7f;}
+                    if(link.Kind==Passage.Gallery || link.Kind==Passage.Shaft)
+                    {
+                        a-=side*wave*2.4f;
+                        if(link.Kind==Passage.Gallery)b+=side*wave*2.4f;
+                        sl-=side*wave*2.4f;sr+=side*wave*2.4f;
+                    }
+                }
+                if(link.Bridge && !end)
+                {
+                    float flare=2.2f*Mathf.Sin((i-1)*Mathf.PI/8);
+                    sl-=side*flare;sr+=side*flare;
+                }
                 if(covered && !end)
                 {
                     c+=side*.64f;
                     d-=side*.64f;
                     if(Vector3.Dot(d-c,side)<.55f) { c=p-side*.55f+Up*5; d=p+side*.55f+Up*5; }
                 }
+                if(link.Kind==Passage.Shaft && !end)
+                {
+                    b=p+side*(link.Width*.5f);
+                    sr=b+side*3.85f+Up*5.2f;
+                    var outside=link.Shelf[i-2]+side*1.6f;
+                    if(i==2 || i==8)
+                    {
+                        m.Quad(b,outside,outside+Up*5,b+Up*5,Stone);
+                        m.Quad(b,b+Up*5,outside+Up*5,outside,Stone);
+                    }
+                    if(i>=3)
+                    {
+                        var prior=link.Shelf[i-3];
+                        var inside=link.Shelf[i-2]-side*1.6f;
+                        var prevInside=prior-side*1.6f;var prevOutside=prior+side*1.6f;
+                        m.Quad(prevInside,inside,outside,prevOutside,Bone);
+                        m.Quad(right,b,inside,prevInside,Crust);
+                        m.Quad(prevInside,inside,b,right,Crust);
+                        m.Quad(prevOutside,outside,sr,shoulderR,Stone);
+                        HollowForms.Tube(trim,prevOutside,Vector3.Lerp(prevOutside,outside,.5f)+Up*.19f,outside,.076f,.055f,Glow);
+                    }
+                }
                 if(i>1)
                 {
-                    m.Quad(left,a,b,right,Soil);
-                    m.Quad(left,shoulderL,sl,a,Stone);
-                    m.Quad(right,b,sr,shoulderR,Stone);
+                    m.Quad(left,a,b,right,link.Bridge?Crust:Soil);
+                    if(link.Kind!=Passage.Shaft)LivingStone.Crossing(m,trim,link,i,left,right,a,b,side,veins);
+                    if(!link.Bridge)
+                    {
+                        m.Quad(left,shoulderL,sl,a,Stone);
+                        if(link.Kind!=Passage.Shaft || i==2 || i==9)m.Quad(right,b,sr,shoulderR,Stone);
+                    }
+                    else
+                    {
+                        var pitL=shoulderL-side*1.8f-Up*7;
+                        var pitR=shoulderR+side*1.8f-Up*7;
+                        var farL=sl-side*1.8f-Up*7;
+                        var farR=sr+side*1.8f-Up*7;
+                        trim.Quad(pitL,shoulderL,sl,farL,Stone);
+                        trim.Quad(pitR,farR,sr,shoulderR,Stone);
+                        trim.Quad(pitL,farL,farR,pitR,Dark);
+                        if(i%2==0)HollowForms.Tube(trim,sl,sl+side*.82f-Up*3,farL,.48f,.73f,Fibre,6);
+                    }
                     m.Quad(shoulderL,highLeft,c,sl,Crust);
                     m.Quad(shoulderR,sr,d,highRight,Stone);
                     if(covered) m.Quad(highLeft,highRight,d,c,Crust);
-                    if(veins || covered)
+                    if(!end && (graph.Legacy || link.Kind is Passage.Tunnel or Passage.Bridge) && (i%3==0 || veins && i%2==0))
+                        LivingStone.Portal(trim,a,b,Vector3.Cross(side,Up),false,veins?Archetype.VeinPassage:Archetype.CalcifiedChamber,i);
+                    if((veins || covered) && (graph.Legacy || link.Kind!=Passage.Shaft && link.Kind!=Passage.Cleft))
                     {
                         var middle=(sl+shoulderL)*.5f+side*.49f-Up*growth.Range(.3f,1.18f);
                         HollowForms.Tube(trim,shoulderL,middle,sl,.22f,.22f,Vein,6,6);
@@ -145,7 +209,7 @@ namespace Pestilentia.Procedural
                 }
                 if(!end)
                 {
-                    var edge=i%2==0?a:b;
+                    var edge=i%2==0 || link.Kind==Passage.Shaft?a:b;
                     var inward=i%2==0?side:-side;
                     var top=edge+Up*rng.Range(1.2f,3.8f)+inward*.15f;
                     m.Form(edge-Up*.26f,top,.48f,.08f,Stone,5);

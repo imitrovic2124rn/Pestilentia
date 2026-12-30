@@ -44,7 +44,9 @@ namespace Pestilentia.Tests
             EditorSceneManager.OpenScene(EvolutionSetup.Scene);
             EditorApplication.LockReloadAssemblies();
             double end=EditorApplication.timeSinceStartup+120;
-            int step=0;
+            int step=0,rounds=0,spares=0;
+            object previousGun=null;
+            bool draw=false,stow=false;
             float start=0;
             int frame=0;
             Keyboard device=null;
@@ -133,7 +135,7 @@ namespace Pestilentia.Tests
                         Check(Mathf.Abs(h.Current-84)<.01f,"resistance path");
                         player.Respawn();
                         e.TestBuild(true);
-                        Check(e.State.Owned.Count==11 && e.State.Assimilation==100 && e.Stage==4,"full test build");
+                        Check(e.State.Owned.Count==10 && e.State.Assimilation==100 && e.Stage==4,"full test build");
                         Check(Mathf.Abs(motor.SprintScale* motor.Factors.Speed-1.058f)<.001f && h.Reduction(DamageType.Kinetic)<.2f,"stack");
                         start=Time.timeSinceLevelLoad;
                         step=1;
@@ -143,11 +145,22 @@ namespace Pestilentia.Tests
                     {
                         if(Time.timeSinceLevelLoad-start<.5f) return;
                         Pose("Assimilated");
+                        var selected=e.User.Weapons.Current;
+                        previousGun=selected;rounds=selected.Loaded;spares=selected.Reserve;
+                        for(int i=0;i<5;i++){
+                            e.ToggleScanner();e.EquipmentStep(.09f);
+                            Check(e.Scanning && !e.ScannerReady,"partial");
+                            e.ToggleScanner();e.EquipmentStep(.12f);
+                            Check(!e.Scanning,"reversal");
+                        }
                         KeyEvent(Key.V);step=13;return;
                     }
                     if(step==13)
                     {
                         Check(e.Scanning,"V scanner");KeyEvent();
+                        if(!draw && e.Travel>=.71f){Pose("Draw");draw=true;}
+                        if(!e.ScannerReady)return;
+                        Check(!cam.transform.Find("WeaponMount").GetComponentsInChildren<Renderer>().Any(r=>r.enabled),"weapon concealed");
                         Pose("Scanner");
                         step=15;return;
                     }
@@ -157,7 +170,11 @@ namespace Pestilentia.Tests
                     }
                     if(step==14)
                     {
-                        Check(!e.Scanning,"holster");KeyEvent(Key.Q,Key.G);step=16;return;
+                        if(!stow && e.Travel<.79f){Pose("Stow");stow=true;}
+                        if(e.Scanning)return;
+                        var restored=e.User.Weapons.Current;
+                        Check(previousGun==restored && rounds==restored.Loaded && spares==restored.Reserve,"gun restoration");
+                        Check(e.Travel==0,"holster");KeyEvent(Key.Q,Key.G);step=16;return;
                     }
                     if(step==16)
                     {
@@ -169,6 +186,10 @@ namespace Pestilentia.Tests
                         gun.Advance(100);
                         int ammo=gun.Loaded;gun.Trigger(100,true,true,false,()=>{});
                         Check(gun.Loaded==ammo-1,"weapon");
+                        gun.Advance(101);gun.Reload(101);
+                        e.ToggleScanner();
+                        Check(gun.State==WeaponState.Reloading && !e.Scanning,"reload exclusion");
+                        gun.Advance(110);
                         WorldChecks.Traverse(w,true);player.Respawn();
                         state.Energy=0;
                         Check(!e.Activate(Power.Dash) && state.Energy==0,"empty");
@@ -246,21 +267,22 @@ namespace Pestilentia.Tests
                         Check(!motor.Dashing && guard.Life.Current==beforeStrike,"lunge blocked");
                         barrier.SetActive(false);Object.Destroy(barrier);
                         e.SendMessage("Advance",.5f);
-                        state.Slots[0]=Power.Guard;
-                        float passive=h.Reduction(DamageType.Impact);
-                        Check(e.Activate(Power.Guard) && h.Reduction(DamageType.Impact)>passive && h.Reduction(DamageType.Impact)<1,"temporary guard");
-                        e.SendMessage("Advance",3.1f);
-                        Check(e.GuardTime==0 && h.Reduction(DamageType.Impact)==passive,"guard expiry");
+                        Check(e.Definition((Power)7)==null && state.Has(Trait.Chitin),"retired power and passive chitin");
                         Debug.Log("Combat adaptations passed");
+                        e.User.Weapons.Current.Advance(200);
+                        e.ToggleScanner();e.EquipmentStep(.17f);
+                        float held=e.Travel;
+                        Check(held>0,"mid-draw");
                         float pause=state.Cooldown[1];
                         Time.timeScale=0;
                         e.SendMessage("LateUpdate");
-                        Check(pause==state.Cooldown[1] && !e.Activate(Power.Dash),"pause");
+                        Check(e.Travel==held && pause==state.Cooldown[1] && !e.Activate(Power.Dash),"pause");
                         Time.timeScale=1;
                         h.Apply(new DamageInfo(300,DamageType.Environmental,bypassSuit:true));
-                        Check(h.Dead && e.CloudTime==0 && e.EchoTime==0,"death");
+                        e.SendMessage("LateUpdate");
+                        Check(h.Dead && !e.Scanning && e.CloudTime==0 && e.EchoTime==0,"death");
                         player.Respawn();
-                        Check(state.Owned.Count==11 && Mathf.Abs(h.Reduction(DamageType.Kinetic)-.15f)<.001f,"respawn once");
+                        Check(state.Owned.Count==10 && Mathf.Abs(h.Reduction(DamageType.Kinetic)-.15f)<.001f,"respawn once");
                         Check(w.Generate(7843,1) && e.State==state,"regeneration");
                         step=2;
                         UnityEngine.SceneManagement.SceneManager.LoadScene("Procedural_World");
@@ -268,7 +290,7 @@ namespace Pestilentia.Tests
                     }
                     if(step==2 && w.gameObject.scene.name=="Procedural_World")
                     {
-                        Check(state.Assimilation==100 && state.Owned.Count==11 && e.EchoTime==0,"session carry");
+                        Check(state.Assimilation==100 && state.Owned.Count==10 && e.EchoTime==0,"session carry");
                         player.Respawn();
                         WorldChecks.Traverse(w,true);
                         e.TestBuild(false);
@@ -385,17 +407,17 @@ namespace Pestilentia.Tests
             Check(Mathf.Abs(f.Kinetic-.15f)<.001f && Mathf.Abs(f.Jump-1.08f)<.001f && JsonUtility.ToJson(f)==JsonUtility.ToJson(s.Evaluate(p)),"stable composition");
             f.Speed=float.NaN;f.Kinetic=12;f.Bound();
             Check(f.Speed==1 && f.Kinetic<1 && JsonUtility.ToJson(a)==original,"bounds and immutability");
-            for(int mask=0;mask<2048;mask++)
+            for(int mask=0;mask<1024;mask++)
             {
                 var bio=new Progression();
-                for(int i=0;i<11;i++)if((mask&(1<<i))!=0)bio.Owned.Add((Trait)i);
+                for(int i=0;i<10;i++)if((mask&(1<<i))!=0)bio.Owned.Add((Trait)i);
                 var value=bio.Evaluate(p);
                 bio.Owned.Reverse();
                 Check(JsonUtility.ToJson(value)==JsonUtility.ToJson(bio.Evaluate(p)) &&
                     value.Speed>0 && value.Speed<=1.65f && value.Sprint<=1.65f && value.Kinetic<1 &&
                     value.Toxic<1 && value.Biological<1 && value.Corrosive<1 && value.Impact<1 && value.Exposure<1,"trait mask "+mask);
             }
-            Debug.Log("Evolution edit checks passed including 2048 trait combinations");
+            Debug.Log("Evolution edit checks passed including 1024 trait combinations");
         }
     }
 }

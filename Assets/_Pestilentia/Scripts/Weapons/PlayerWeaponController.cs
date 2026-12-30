@@ -67,7 +67,8 @@ namespace Pestilentia.Weapons
         private InputAction _fire,_reload,_aim,_wheel,_mouse;
         private InputAction[] _slots;
         private Action _shot;
-        private int _slot,_pending=-1;
+        private int _slot,_pending=-1,_afterSurvey=-1;
+        internal bool CanSurvey=>_pending<0 && Current.State==WeaponState.Ready && !_queuedReload;
         private float _bloom,_hitTimer,_impulse;
         private bool _aiming,_infinite,_visualize,_info,_queuedReload,_requireRelease;
         private readonly Vector3[] _hitPoints=new Vector3[32];
@@ -118,6 +119,8 @@ namespace Pestilentia.Weapons
         }
         internal void ResetActions(bool restock)
         {
+            _afterSurvey=-1;
+            _player.Biology?.CancelScanner();
             Aim(false);
             _requireRelease=true;
             _queuedReload=false;
@@ -174,7 +177,10 @@ namespace Pestilentia.Weapons
         {
             if(!_player) return;
             bool fly=_player.Flying || _player.Blocked;
-            if(Model.Root.gameObject.activeSelf==fly) Model.Root.gameObject.SetActive(!fly);
+            var biology=_player.Biology;
+            bool hide=fly || biology && biology.Lowering>=1;
+            if(Model.Root.gameObject.activeSelf==hide)Model.Root.gameObject.SetActive(!hide);
+            if(fly)_afterSurvey=-1;
             if(!_player.Simulating || fly)
             {
                 _requireRelease=true;
@@ -190,6 +196,14 @@ namespace Pestilentia.Weapons
                 Draw(_pending);
             }
             bool active=_player.GameplayInput && !(_player.Biology && (_player.Biology.Scanning || _player.Biology.Attacking));
+            if(biology && biology.Scanning && _player.GameplayInput)
+            {
+                int size=Carried?.Length??_guns.Length;
+                for(int i=0;i<size;i++)if(_slots[i]?.WasPressedThisFrame()==true)_afterSurvey=i;
+                float wheel=_wheel.ReadValue<float>();
+                if(wheel!=0 && size>0)_afterSurvey=(Slot+(wheel>0?-1:1)+size)%size;
+            }
+            if(active && _afterSurvey>=0){Select(_afterSurvey);_afterSurvey=-1;}
             if(!active) _requireRelease=true;
             else if(!_fire.IsPressed()) _requireRelease=false;
             if(active)
@@ -222,6 +236,11 @@ namespace Pestilentia.Weapons
             _hitTimer-=dt;
             Model.Motion=_motion;
             Model.Pose(Current,_player,active?_mouse.ReadValue<Vector2>():Vector2.zero,Focus,dt,_now);
+            if(biology && biology.Scanning)
+            {
+                Model.Root.localPosition+=new Vector3(.068f,-.56f,-.05f)*biology.Lowering;
+                Model.Root.localRotation*=Quaternion.Slerp(Quaternion.identity,Quaternion.Euler(34,16,-18),biology.Lowering);
+            }
             bool trigger=active && !_requireRelease;
             Current.Trigger(_now,trigger && _fire.WasPressedThisFrame(),trigger && _fire.IsPressed(),_infinite,_shot);
             float impulse=_player.Settings.ReducedMotion?0:_impulse*_player.Settings.Effects;
@@ -278,7 +297,7 @@ namespace Pestilentia.Weapons
 
         private void OnGUI()
         {
-            if(!_player || _player.Blocked || _player.Flying || (_panel && _panel.Visible) || Event.current.type!=EventType.Repaint) return;
+            if(!_player || _player.Biology && _player.Biology.Scanning || _player.Blocked || _player.Flying || (_panel && _panel.Visible) || Event.current.type!=EventType.Repaint) return;
             var gun=Current;
             if(_lastLoaded!=gun.Loaded || _lastReserve!=gun.Reserve || _lastSlot!=_slot)
             {
@@ -328,8 +347,7 @@ namespace Pestilentia.Weapons
 
         private static float Slider(string label,float value,float max,float min=0)
         {
-            GUILayout.Label($"{label}   {value:F2}");
-            return GUILayout.HorizontalSlider(value,min,max);
+            return Pestilentia.Campaign.FieldUI.Row(label,value,min,max);
         }
 
         private void Controls()

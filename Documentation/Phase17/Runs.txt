@@ -1,0 +1,573 @@
+Phase 17 | Approximate log lifetime includes imports and shutdown. See QA_REPORT.md for seed formulas, profiles, observed warnings and interpretation.
+
+P17AEvolutionChecks  75.7 s
+  Combat adaptations passed
+  Evolution play checks passed
+
+P17BWorldChecks  10.8 s
+  Assets\_Pestilentia\Scripts\Procedural\HollowGeometry.cs(107,69): error CS0119: 'HollowGeometry.Passage(LevelGraph, Link, StoneMesh, StoneMesh)' is a method, which is not valid in the given context
+  Assets\_Pestilentia\Scripts\Procedural\HollowGeometry.cs(107,87): error CS0119: 'HollowGeometry.Passage(LevelGraph, Link, StoneMesh, StoneMesh)' is a method, which is not valid in the given context
+  Assets\_Pestilentia\Scripts\Procedural\HollowGeometry.cs(107,106): error CS0119: 'HollowGeometry.Passage(LevelGraph, Link, StoneMesh, StoneMesh)' is a method, which is not valid in the given context
+  Assets\_Pestilentia\Scripts\Procedural\HollowGeometry.cs(123,35): error CS0119: 'HollowGeometry.Passage(LevelGraph, Link, StoneMesh, StoneMesh)' is a method, which is not valid in the given context
+  Assets\_Pestilentia\Scripts\Procedural\HollowGeometry.cs(129,35): error CS0119: 'HollowGeometry.Passage(LevelGraph, Link, StoneMesh, StoneMesh)' is a method, which is not valid in the given context
+  Assets\_Pestilentia\Scripts\Procedural\HollowGeometry.cs(130,35): error CS0119: 'HollowGeometry.Passage(LevelGraph, Link, StoneMesh, StoneMesh)' is a method, which is not valid in the given context
+  Assets\_Pestilentia\Scripts\Procedural\HollowGeometry.cs(130,65): error CS0119: 'HollowGeometry.Passage(LevelGraph, Link, StoneMesh, StoneMesh)' is a method, which is not valid in the given context
+
+P17CWorldChecks  33.7 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Cloud / Corridor 6 cells
+  FIELD 7843 Pool / Wall 7 cells
+  FIELD 7843 Pool / Clusters 5 cells
+  Walked seed 7843 through 8 primary regions to fissure and tested 2 optional links.
+  Seed 99   v3   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Heat / Basin 7 cells
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD 182 Cloud / Clusters 6 cells
+  Walked seed 182 through 5 primary regions to fissure and tested 3 optional links.
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  FIELD -885 Pool / Basin 7 cells
+  FIELD -885 Cloud / Basin 7 cells
+  Walked seed -885 through 8 primary regions to fissure and tested 8 optional links.
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Contact / Veins 7 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Heat / Broken 3 cells
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Contact / Broken 3 cells
+  Walked seed 34917 through 17 primary regions to fissure and tested 24 optional links.
+  REGEN 0 seed -780 ms 145.18 heap 791430441 roots 1
+  REGEN 1 seed -209 ms 280.18 heap 804227487 roots 1
+  REGEN 2 seed 362 ms 513.89 heap 885332625 roots 1
+  REGEN 3 seed 933 ms 124.49 heap 851086868 roots 1
+  REGEN 4 seed 1504 ms 211.40 heap 787934925 roots 1
+  REGEN 5 seed 2075 ms 675.59 heap 896265637 roots 1
+  REGEN 6 seed 2646 ms 134.24 heap 882498920 roots 1
+  REGEN 7 seed 3217 ms 287.71 heap 808268365 roots 1
+  REGEN 8 seed 3788 ms 659.74 heap 908571759 roots 1
+  REGEN 9 seed 4359 ms 151.95 heap 882195772 roots 1
+  REGEN 10 seed 4930 ms 238.98 heap 799363820 roots 1
+  REGEN 11 seed 5501 ms 530.58 heap 875053339 roots 1
+  REGEN 12 seed 6072 ms 143.68 heap 857507381 roots 1
+  REGEN 13 seed 6643 ms 351.71 heap 822319380 roots 1
+  REGEN 14 seed 7214 ms 526.77 heap 904698990 roots 1
+  REGEN 15 seed 7785 ms 174.26 heap 866721061 roots 1
+  REGEN 16 seed 8356 ms 252.73 heap 806489447 roots 1
+  REGEN 17 seed 8927 ms 528.11 heap 883434730 roots 1
+  REGEN 18 seed 9498 ms 127.29 heap 857016017 roots 1
+  REGEN 19 seed 10069 ms 311.11 heap 808866181 roots 1
+  REGEN 20 seed 10640 ms 612.65 heap 906339615 roots 1
+  REGEN 21 seed 11211 ms 144.61 heap 873484474 roots 1
+  REGEN 22 seed 11782 ms 212.68 heap 796016149 roots 1
+  REGEN 23 seed 12353 ms 707.71 heap 905676140 roots 1
+  REGEN 24 seed 12924 ms 131.52 heap 887084247 roots 1
+  World lifecycle and traversal passed.
+
+P17CFieldChecks  17.6 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=5.760 aiMs=0.051 ecoTickMs=0.444 generationMs=262.31 population=22 active=456
+  BENCH Main Thread 5882571.74
+  BENCH GC Allocated In Frame 10198.17
+  BENCH Draw Calls Count 424.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 81791970.00
+  BENCH GC Used Memory 49641739.13
+  FIELD Balanced triangles 331362 lights 4 shadowed 1 dust 44 active RTs 22
+  CLIMATE 0 Humid colony
+  CLIMATE 1 Calcified shelf
+  CLIMATE 2 Vascular deep
+  CLIMATE 3 Spore basin
+  CLIMATE 4 Vascular deep
+  CLIMATE 5 Spore basin
+  CLIMATE 6 Humid colony
+  CLIMATE 7 Quiet grotto
+  CLIMATE 8 Spore basin
+  CLIMATE 9 Spore basin
+
+P17CResidentChecks  17.4 s
+  LANDMARK testing 7843
+  Nine moving subjects, repeat record and three scanner handoffs passed
+  Residents passed
+
+P17CEcosystemChecks  31 s
+  CHECK resource, clock, lifecycle, migration, starvation passed
+  WEB DEVELOPMENT_FAST -885 180s 7/2/2/4/1/2/3/2/1 to 11/2/3/9/1/0/2/2/2 hunts 7 moves 44 fedScavengerSamples 0
+  WEB DEVELOPMENT_FAST 34917 180s 8/2/2/4/1/1/2/1/0 to 16/1/2/11/1/0/1/1/0 hunts 2 moves 49 fedScavengerSamples 0
+  WEB DEVELOPMENT_FAST 137 180s 10/2/2/4/1/2/2/1/0 to 19/2/2/8/1/0/1/1/0 hunts 10 moves 52 fedScavengerSamples 153
+  WEB BALANCED -885 180s 7/2/2/4/1/2/3/2/1 to 14/2/3/7/1/2/3/2/1 hunts 3 moves 26 fedScavengerSamples 167
+  WEB BALANCED 34917 180s 8/2/2/4/1/1/2/1/0 to 14/1/3/7/1/1/2/1/0 hunts 2 moves 19 fedScavengerSamples 131
+  WEB BALANCED 137 180s 10/2/2/4/1/2/2/1/0 to 14/2/2/7/1/1/2/1/0 hunts 7 moves 22 fedScavengerSamples 179
+
+P17CCreatureChecks  18.2 s
+  Creature state, commitment, score eligibility and memory passed
+  Skitter feeding and acoustic escape passed
+
+P17DCampaignChecks  26.8 s
+  Campaign definitions passed
+  Campaign rules passed
+  CAM menu 0
+
+P17DResidentChecks  17.6 s
+  LANDMARK testing 7843
+  Nine moving subjects, repeat record and three scanner handoffs passed
+  Residents passed
+
+P17DCreatureChecks  18.9 s
+  Creature state, commitment, score eligibility and memory passed
+  Skitter feeding and acoustic escape passed
+  Predator capture, search and retreat passed
+  Territorial priorities passed
+  Flight, occlusion and regeneration passed
+
+P17ECampaignChecks  43.1 s
+  Campaign definitions passed
+  Campaign rules passed
+  CAM menu 0
+  CAM opening elapsed 66.48416
+  CAM pause menu
+  CAM restored 7843 assimilation 0
+  CAM reached EXODUS seed 7843
+  JOURNEY seed 7843 seconds to summary 7.32
+  CAM menu 1
+  CAM opening elapsed 1.297808
+  CAM restored -885 assimilation 65
+  CAM reached SYMBIOSIS seed -885
+  JOURNEY seed -885 seconds to summary 7.18
+  CAM menu 2
+  CAM opening elapsed 1.298931
+  CAM restored 34917 assimilation 27
+  CAM reached LIMINAL seed 34917
+  JOURNEY seed 34917 seconds to summary 7.12
+  Campaign journeys passed
+
+P17EExpeditionChecks  70.2 s
+  LANDMARK testing 773439490
+  LANDMARK passed 773439490 generation 464.7 ms, residents 26, total 752853800
+  LANDMARK testing -886217266
+  LANDMARK passed -886217266 generation 434.7 ms, residents 25, total 774878255
+  LANDMARK testing 2120780668
+  LANDMARK passed 2120780668 generation 262.0 ms, residents 24, total 750067287
+  LANDMARK testing 1689885420
+  LANDMARK passed 1689885420 generation 253.7 ms, residents 24, total 747846304
+  LANDMARK testing -58659279
+  LANDMARK passed -58659279 generation 317.7 ms, residents 25, total 761011518
+  LANDMARK testing 1246493120
+  LANDMARK passed 1246493120 generation 305.0 ms, residents 24, total 757559522
+  LANDMARK testing 1109275445
+  LANDMARK passed 1109275445 generation 265.9 ms, residents 27, total 747379235
+  LANDMARK testing -80649673
+  LANDMARK passed -80649673 generation 297.7 ms, residents 22, total 758385764
+  LANDMARK testing -300109109
+  LANDMARK passed -300109109 generation 256.6 ms, residents 26, total 748364817
+  LANDMARK testing 795769505
+  LANDMARK passed 795769505 generation 284.7 ms, residents 20, total 756406066
+  LANDMARK testing -419725052
+  LANDMARK passed -419725052 generation 250.3 ms, residents 25, total 746194092
+  LANDMARK testing 1240396219
+  LANDMARK passed 1240396219 generation 267.5 ms, residents 22, total 750550200
+  LANDMARK testing -473881666
+  LANDMARK passed -473881666 generation 299.8 ms, residents 23, total 756651483
+  LANDMARK testing -2057395833
+  LANDMARK passed -2057395833 generation 272.2 ms, residents 21, total 752745299
+  LANDMARK testing 1944236234
+  LANDMARK passed 1944236234 generation 239.6 ms, residents 22, total 745459934
+  LANDMARK testing -756789805
+  LANDMARK passed -756789805 generation 343.8 ms, residents 27, total 765270983
+  LANDMARK testing 1163518274
+  LANDMARK passed 1163518274 generation 349.6 ms, residents 25, total 765776070
+  LANDMARK testing -215015902
+  LANDMARK passed -215015902 generation 367.5 ms, residents 23, total 768995699
+  LANDMARK testing -457625429
+  LANDMARK passed -457625429 generation 280.3 ms, residents 24, total 754143822
+  LANDMARK testing -658696501
+  LANDMARK passed -658696501 generation 268.0 ms, residents 24, total 750392600
+  20 fresh worlds passed
+
+P17FWorldChecks  34.1 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Cloud / Corridor 6 cells
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Pool / Clusters 5 cells
+  FIELD 7843 Pool / Wall 7 cells
+  Walked seed 7843 through 8 primary regions to fissure and tested 2 optional links.
+  Seed 99   v3   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Heat / Basin 7 cells
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD 182 Cloud / Clusters 6 cells
+  Walked seed 182 through 5 primary regions to fissure and tested 3 optional links.
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  FIELD -885 Cloud / Basin 7 cells
+  FIELD -885 Pool / Basin 7 cells
+  Walked seed -885 through 8 primary regions to fissure and tested 8 optional links.
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Heat / Broken 3 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Contact / Veins 7 cells
+  FIELD 34917 Contact / Broken 3 cells
+  Walked seed 34917 through 17 primary regions to fissure and tested 24 optional links.
+  REGEN 0 seed -780 ms 150.74 heap 783774599 roots 1
+  REGEN 1 seed -209 ms 285.85 heap 792907960 roots 1
+  REGEN 2 seed 362 ms 523.25 heap 869917075 roots 1
+  REGEN 3 seed 933 ms 124.78 heap 844667899 roots 1
+  REGEN 4 seed 1504 ms 202.18 heap 780221366 roots 1
+  REGEN 5 seed 2075 ms 636.59 heap 877088867 roots 1
+  REGEN 6 seed 2646 ms 134.60 heap 868467733 roots 1
+  REGEN 7 seed 3217 ms 278.81 heap 800563657 roots 1
+  REGEN 8 seed 3788 ms 592.04 heap 889648348 roots 1
+  REGEN 9 seed 4359 ms 150.42 heap 867486920 roots 1
+  REGEN 10 seed 4930 ms 208.57 heap 792821759 roots 1
+  REGEN 11 seed 5501 ms 500.29 heap 858185616 roots 1
+  REGEN 12 seed 6072 ms 148.39 heap 843217391 roots 1
+  REGEN 13 seed 6643 ms 320.20 heap 808965973 roots 1
+  REGEN 14 seed 7214 ms 483.13 heap 873457269 roots 1
+  REGEN 15 seed 7785 ms 161.29 heap 843920824 roots 1
+  REGEN 16 seed 8356 ms 238.64 heap 794961578 roots 1
+  REGEN 17 seed 8927 ms 495.65 heap 864638883 roots 1
+  REGEN 18 seed 9498 ms 132.58 heap 845629754 roots 1
+  REGEN 19 seed 10069 ms 291.71 heap 798903694 roots 1
+  REGEN 20 seed 10640 ms 551.30 heap 886934654 roots 1
+  REGEN 21 seed 11211 ms 147.01 heap 861156240 roots 1
+  REGEN 22 seed 11782 ms 201.06 heap 790924630 roots 1
+  REGEN 23 seed 12353 ms 622.94 heap 876478218 roots 1
+  REGEN 24 seed 12924 ms 132.13 heap 860178858 roots 1
+  World lifecycle and traversal passed.
+
+P17FFieldChecks  17.7 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=5.711 aiMs=0.051 ecoTickMs=0.465 generationMs=259.56 population=22 active=456
+  BENCH Main Thread 5664247.83
+  BENCH GC Allocated In Frame 10198.17
+  BENCH Draw Calls Count 424.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 71411418.00
+  BENCH GC Used Memory 48672233.74
+  FIELD Balanced triangles 294726 lights 4 shadowed 1 dust 44 active RTs 22
+  OPTICS (1920, 1200) -> 576 x 360
+  OPTICS (3440, 1440) -> 860 x 360
+  OPTICS (1280, 720) -> 640 x 360
+  DRAW 360 render + grade + synchronous readback 4.839 ms
+  OPTICS (1920, 1200) -> 864 x 540
+  OPTICS (3440, 1440) -> 1290 x 540
+  OPTICS (1280, 720) -> 960 x 540
+  DRAW 540 render + grade + synchronous readback 5.109 ms
+  OPTICS (1920, 1200) -> 1152 x 720
+  OPTICS (3440, 1440) -> 1720 x 720
+  OPTICS (1280, 720) -> 1280 x 720
+  DRAW 720 render + grade + synchronous readback 5.358 ms
+  CLIMATE 0 Humid colony
+  CLIMATE 1 Calcified shelf
+  CLIMATE 2 Vascular deep
+  CLIMATE 3 Spore basin
+  CLIMATE 4 Vascular deep
+  CLIMATE 5 Spore basin
+  CLIMATE 6 Humid colony
+  CLIMATE 7 Quiet grotto
+  CLIMATE 8 Spore basin
+  CLIMATE 9 Spore basin
+
+P17FCampaignChecks  39.6 s
+  Campaign definitions passed
+  Campaign rules passed
+  CAM menu 0
+  CAM opening elapsed 66.53267
+  CAM pause menu
+  CAM restored 7843 assimilation 0
+  CAM reached EXODUS seed 7843
+  JOURNEY seed 7843 seconds to summary 7.16
+  CAM menu 1
+  CAM opening elapsed 1.299065
+  CAM restored -885 assimilation 65
+  CAM reached SYMBIOSIS seed -885
+  JOURNEY seed -885 seconds to summary 7.21
+  CAM menu 2
+  CAM opening elapsed 1.297494
+  CAM restored 34917 assimilation 27
+  CAM reached LIMINAL seed 34917
+  JOURNEY seed 34917 seconds to summary 7.17
+  Campaign journeys passed
+  Legacy Beta 1 position, HP, ammunition and retired power passed
+
+P17GWorldChecks  39.3 s
+  Generation profiles passed.
+  World logical DEVELOPMENT_SMALL(Clone) 100 seeds passed. Fallbacks 0
+  World logical EXPLORATION_STANDARD(Clone) 50 seeds passed. Fallbacks 0
+  World logical STRESS_TEST(Clone) 10 seeds passed. Fallbacks 0
+  FIELD 7843 Cloud / Corridor 6 cells
+  FIELD 7843 Pool / Clusters 5 cells
+  FIELD 7843 Heat / Basin 7 cells
+  FIELD 7843 Pool / Wall 7 cells
+  Walked seed 7843 through 8 primary regions to fissure and tested 2 optional links.
+  Seed 99   v3   profile 0 failed at Planning after 0 attempts / System.InvalidOperationException: Invalid spatial limits
+  FIELD 182 Cloud / Corridor 4 cells
+  FIELD 182 Cloud / Clusters 6 cells
+  FIELD 182 Heat / Basin 7 cells
+  Walked seed 182 through 5 primary regions to fissure and tested 3 optional links.
+  FIELD -885 Pool / Basin 7 cells
+  FIELD -885 Cloud / Clusters 7 cells
+  FIELD -885 Cloud / Basin 7 cells
+  FIELD -885 Heat / Basin 7 cells
+  Walked seed -885 through 8 primary regions to fissure and tested 8 optional links.
+  FIELD 34917 Contact / Clusters 7 cells
+  FIELD 34917 Contact / Broken 3 cells
+  FIELD 34917 Heat / Basin 7 cells
+  FIELD 34917 Contact / Veins 7 cells
+  FIELD 34917 Heat / Broken 3 cells
+  FIELD 34917 Pool / Pockets 4 cells
+  FIELD 34917 Cloud / Corridor 5 cells
+  FIELD 34917 Cloud / Corridor 6 cells
+  FIELD 34917 Contact / Wall 7 cells
+  FIELD 34917 Contact / Basin 7 cells
+  FIELD 34917 Pool / Basin 7 cells
+  FIELD 34917 Heat / Clusters 7 cells
+  FIELD 34917 Heat / Clusters 5 cells
+  Walked seed 34917 through 17 primary regions to fissure and tested 24 optional links.
+  REGEN 0 seed -780 ms 159.70 heap 788117711 roots 1
+  REGEN 1 seed -209 ms 309.51 heap 794949709 roots 1
+  REGEN 2 seed 362 ms 506.02 heap 868178475 roots 1
+  REGEN 3 seed 933 ms 125.53 heap 841688772 roots 1
+  REGEN 4 seed 1504 ms 205.98 heap 783880103 roots 1
+  REGEN 5 seed 2075 ms 678.18 heap 882586969 roots 1
+  REGEN 6 seed 2646 ms 131.54 heap 870704323 roots 1
+  REGEN 7 seed 3217 ms 293.49 heap 802848222 roots 1
+  REGEN 8 seed 3788 ms 599.29 heap 891968590 roots 1
+  REGEN 9 seed 4359 ms 154.90 heap 867932438 roots 1
+  REGEN 10 seed 4930 ms 228.30 heap 794533522 roots 1
+  REGEN 11 seed 5501 ms 476.49 heap 860833719 roots 1
+  REGEN 12 seed 6072 ms 140.24 heap 845133470 roots 1
+  REGEN 13 seed 6643 ms 324.63 heap 811003582 roots 1
+  REGEN 14 seed 7214 ms 492.84 heap 885115067 roots 1
+  REGEN 15 seed 7785 ms 161.50 heap 854737742 roots 1
+  REGEN 16 seed 8356 ms 245.15 heap 796753683 roots 1
+  REGEN 17 seed 8927 ms 507.99 heap 868380479 roots 1
+  REGEN 18 seed 9498 ms 134.77 heap 848098318 roots 1
+  REGEN 19 seed 10069 ms 312.57 heap 804245041 roots 1
+  REGEN 20 seed 10640 ms 554.95 heap 890826583 roots 1
+  REGEN 21 seed 11211 ms 145.29 heap 860079069 roots 1
+  REGEN 22 seed 11782 ms 213.84 heap 791609634 roots 1
+  REGEN 23 seed 12353 ms 671.69 heap 882005982 roots 1
+  REGEN 24 seed 12924 ms 127.14 heap 866111282 roots 1
+  World lifecycle and traversal passed.
+
+P17GCampaignChecks  40.5 s
+  Campaign definitions passed
+  Campaign rules passed
+  CAM menu 0
+  CAM opening elapsed 66.95289
+  CAM pause menu
+  CAM restored 7843 assimilation 0
+  CAM reached EXODUS seed 7843
+  JOURNEY seed 7843 seconds to summary 7.26
+  CAM menu 1
+  CAM opening elapsed 1.299798
+  CAM restored -885 assimilation 65
+  CAM reached SYMBIOSIS seed -885
+  JOURNEY seed -885 seconds to summary 7.34
+  CAM menu 2
+  CAM opening elapsed 1.301023
+  CAM restored 34917 assimilation 27
+  CAM reached LIMINAL seed 34917
+  JOURNEY seed 34917 seconds to summary 7.31
+  Campaign journeys passed
+  Legacy Beta 1 position, HP, ammunition and retired power passed
+
+P17GFieldChecks  17.4 s
+  BENCH 13th Gen Intel(R) Core(TM) i7-13620H NVIDIA GeForce RTX 4060 Laptop GPU 16008 MB 321x531 frameMs=6.515 aiMs=0.071 ecoTickMs=0.534 generationMs=264.85 population=22 active=456
+  BENCH Main Thread 6463039.13
+  BENCH GC Allocated In Frame 10183.30
+  BENCH Draw Calls Count 418.00
+  BENCH Texture Memory 83752768.00
+  BENCH Mesh Memory 75936762.00
+  BENCH GC Used Memory 51723931.83
+  FIELD Balanced triangles 304078 lights 4 shadowed 1 dust 45 active RTs 22
+  OPTICS (1920, 1200) -> 576 x 360
+  OPTICS (3440, 1440) -> 860 x 360
+  OPTICS (1280, 720) -> 640 x 360
+  DRAW 360 render + grade + synchronous readback 5.267 ms
+  OPTICS (1920, 1200) -> 864 x 540
+  OPTICS (3440, 1440) -> 1290 x 540
+  OPTICS (1280, 720) -> 960 x 540
+  DRAW 540 render + grade + synchronous readback 5.141 ms
+  OPTICS (1920, 1200) -> 1152 x 720
+  OPTICS (3440, 1440) -> 1720 x 720
+  OPTICS (1280, 720) -> 1280 x 720
+  DRAW 720 render + grade + synchronous readback 5.661 ms
+  CLIMATE 0 Humid colony
+  CLIMATE 1 Calcified shelf
+  CLIMATE 2 Vascular deep
+  CLIMATE 3 Spore basin
+  CLIMATE 4 Vascular deep
+  CLIMATE 5 Spore basin
+  CLIMATE 6 Humid colony
+  CLIMATE 7 Quiet grotto
+  CLIMATE 8 Spore basin
+  CLIMATE 9 Spore basin
+
+P17GResidentChecks  17.6 s
+  LANDMARK testing 7843
+  Nine moving subjects, repeat record and three scanner handoffs passed
+  Residents passed
+
+P17GCreatureChecks  19.1 s
+  Creature state, commitment, score eligibility and memory passed
+  Skitter feeding and acoustic escape passed
+  Predator capture, search and retreat passed
+  Territorial priorities passed
+  Flight, occlusion and regeneration passed
+
+P17GEcosystemChecks  32.9 s
+  CHECK resource, clock, lifecycle, migration, starvation passed
+  WEB DEVELOPMENT_FAST -885 180s 7/2/2/4/1/2/3/2/1 to 19/2/3/11/1/0/2/2/2 hunts 3 moves 40 fedScavengerSamples 0
+  WEB DEVELOPMENT_FAST 34917 180s 8/2/2/4/1/1/2/1/0 to 19/2/2/8/1/0/1/1/0 hunts 3 moves 48 fedScavengerSamples 0
+  WEB DEVELOPMENT_FAST 137 180s 10/2/2/4/1/2/2/1/0 to 14/3/2/5/1/0/0/1/0 hunts 12 moves 38 fedScavengerSamples 169
+  WEB BALANCED -885 180s 7/2/2/4/1/2/3/2/1 to 10/2/3/8/1/1/3/2/1 hunts 5 moves 20 fedScavengerSamples 0
+  WEB BALANCED 34917 180s 8/2/2/4/1/1/2/1/0 to 15/1/2/8/1/2/2/1/0 hunts 2 moves 18 fedScavengerSamples 12
+  WEB BALANCED 137 180s 10/2/2/4/1/2/2/1/0 to 14/2/2/7/1/2/2/1/0 hunts 7 moves 28 fedScavengerSamples 179
+
+P17GEvolutionChecks  18.7 s
+  Combat adaptations passed
+  Evolution play checks passed
+
+P17GSandboxChecks  19 s
+  Sandbox and four weapon traces passed
+
+P17HCampaignChecks  54.7 s
+  Campaign definitions passed
+  Campaign rules passed
+  CAM menu 0
+  CAM opening elapsed 66.98224
+  CAM pause menu
+  CAM restored 7843 assimilation 0
+  Deep resume passed
+  CAM reached EXODUS seed 7843
+  JOURNEY seed 7843 seconds to summary 9.83
+  CAM menu 1
+  CAM opening elapsed 1.300902
+  CAM restored -885 assimilation 65
+  CAM reached SYMBIOSIS seed -885
+  JOURNEY seed -885 seconds to summary 7.37
+  CAM menu 2
+  CAM opening elapsed 1.300319
+  CAM restored 34917 assimilation 27
+  CAM reached LIMINAL seed 34917
+  JOURNEY seed 34917 seconds to summary 7.37
+  Campaign journeys passed
+  Legacy Beta 1 position, HP, ammunition and retired power passed
+
+P17HProbeBuild  58.9 s
+
+P17HAlphaBuild  40.5 s
+  Campaign definitions passed
+  BETA Builds\Phase17\Player 0.5.0-beta.2 scenes 3 bytes 137596272 warnings 214 errors 0
+
+P17H-new  29.7 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE nonblack Survey
+  PROBE intro clock
+  PROBE rack
+  PROBE generated campaign, twelve stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE 720p persisted
+  PROBE duplicate check 1 calls
+  PROBE duplicate check 12 calls
+  PROBE duplicate check 64 calls
+  PROBE attack voice budget 4
+  PROBE nonblack Warden
+  PROBE nonblack Habitat-1-Pool
+  PROBE nonblack Habitat-2-Pool
+  PROBE nonblack Habitat-3-Heat
+  PROBE nonblack Habitat-4-Cloud
+  PROBE movement input
+  PROBE weapon fired
+  PROBE survival damage
+  PROBE manual checkpoint
+  PROBE Breach equipped
+  PROBE nonblack Breach
+  PROBE third locked
+  PROBE exchange
+  PROBE Rupture equipped
+  PROBE nonblack Rupture
+  PROBE draw started
+  PROBE scanner ready and fire blocked
+  PROBE nonblack VF4
+  PROBE held fire blocked on restore
+  PROBE menu cleanup
+  PROBE PASS
+
+P17HExpeditionChecks  73.8 s
+  LANDMARK testing 1835409996
+  LANDMARK passed 1835409996 generation 426.1 ms, residents 24, total 743960710
+  LANDMARK testing 1808633890
+  LANDMARK passed 1808633890 generation 412.5 ms, residents 24, total 764863622
+  LANDMARK testing -26196711
+  LANDMARK passed -26196711 generation 374.2 ms, residents 25, total 756074281
+  LANDMARK testing -1523066384
+  LANDMARK passed -1523066384 generation 342.3 ms, residents 28, total 748829957
+  LANDMARK testing 1866506855
+  LANDMARK passed 1866506855 generation 351.0 ms, residents 21, total 760800367
+  LANDMARK testing 1712044414
+  LANDMARK passed 1712044414 generation 326.5 ms, residents 22, total 756262926
+  LANDMARK testing -1556049282
+  LANDMARK passed -1556049282 generation 276.6 ms, residents 25, total 748268204
+  LANDMARK testing 259068660
+  LANDMARK passed 259068660 generation 312.8 ms, residents 23, total 755298029
+  LANDMARK testing -1323677670
+  LANDMARK passed -1323677670 generation 323.5 ms, residents 22, total 760154069
+  LANDMARK testing 432893176
+  LANDMARK passed 432893176 generation 218.7 ms, residents 27, total 740418207
+  LANDMARK testing -1469283266
+  LANDMARK passed -1469283266 generation 304.7 ms, residents 25, total 758395711
+  LANDMARK testing 1674022118
+  LANDMARK passed 1674022118 generation 229.1 ms, residents 25, total 743927299
+  LANDMARK testing -1990479301
+  LANDMARK passed -1990479301 generation 217.2 ms, residents 23, total 743159018
+  LANDMARK testing -530574700
+  LANDMARK passed -530574700 generation 288.0 ms, residents 22, total 753815314
+  LANDMARK testing 1741611275
+  LANDMARK passed 1741611275 generation 233.9 ms, residents 26, total 743306046
+  LANDMARK testing -2027708480
+  LANDMARK passed -2027708480 generation 324.7 ms, residents 25, total 759840783
+  LANDMARK testing 84274113
+  LANDMARK passed 84274113 generation 207.4 ms, residents 20, total 738670890
+  LANDMARK testing 1778401445
+  LANDMARK passed 1778401445 generation 248.6 ms, residents 24, total 745038230
+  LANDMARK testing 1751785200
+  LANDMARK passed 1751785200 generation 247.6 ms, residents 26, total 748432644
+  LANDMARK testing -993014979
+  LANDMARK passed -993014979 generation 322.6 ms, residents 29, total 757833538
+  20 fresh worlds passed
+
+P17H-resume  8.1 s
+  PROBE non-development configuration
+  PROBE 77 imported clips
+  PROBE nonblack Menu
+  PROBE settings from previous process
+  PROBE generated campaign, twelve stations, living clock
+  PROBE settings applied and no debug panel
+  PROBE 720p persisted
+  PROBE resume position, health and spent round
+  PROBE menu cleanup
+  PROBE PASS
+

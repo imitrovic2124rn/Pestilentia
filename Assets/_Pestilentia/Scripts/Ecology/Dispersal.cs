@@ -32,16 +32,19 @@ namespace Pestilentia.Ecology
         private float Suitability(Creature a,HabitatState r)
         {
             float local=a.D.Predator?Mathf.Min(1,r.Count[0]*.5f):-r.Predators*a.D.Sensitivity;
-            return r.Quality+local-r.Pressure*a.Diet.Competition-r.Hazard*.32f-
+            // Adjacent habitat only. A trace attracts the scavenger but does not locate a meal.
+            if(a.D.Kind==Species.Bloodweaver && r.Corpses>0)local+=1.15f;
+            return r.Quality-(a.D.Kind==Species.PaleWanderer?r.Shock*2:0)+local-r.Pressure*a.Diet.Competition-r.Hazard*.32f-
                 (a.D.Territory>0?r.Territories*.23f:0);
         }
         public bool TryRoute(Creature a,Link l)
         {
+            if(a.D.Kind is Species.MimicBloom or Species.CeilingLurker or Species.BroodSentinel)return false;
             if(!Migration || a.Paused || a.Life.Dead || a.Strike.Locked || a.Destination>=0 ||
-               Clock.Now<a.NextMove || !Pop.World.Graph.Links.Contains(l) || (a.Region!=l.A && a.Region!=l.B)) return false;
+               Clock.Now<a.NextMove || l.Closed || !Pop.World.Graph.Links.Contains(l) || (a.Region!=l.A && a.Region!=l.B)) return false;
             int id=a.Region==l.A?l.B:l.A;
             var n=Pop.World.Graph.Nodes[id];
-            if(id==0 || !System.Array.Exists(a.D.Habitats,x=>x==Pop.World.Environment.Zone(n).Cover) ||
+            if(id==0 || !EcologicalEncounterDirector.Habitat(a.D.Kind,n) || !System.Array.Exists(a.D.Habitats,x=>x==Pop.World.Environment.Zone(n).Cover) ||
                 !n.Anchors.Exists(x=>x.Kind!=Habitat.Crossing) || l.Width<2*a.D.Radius+.2f) return false;
             float altitude=a.D.Altitude>0?1.1f:0;
             for(int j=1;j<l.Path.Length;j++)
@@ -68,6 +71,8 @@ namespace Pestilentia.Ecology
                 var r=Regions[a.Region];
                 float stress=r.Pressure+r.Shock+r.Predators*(a.D.Predator?0:.5f)+a.Mind.Hunger*.52f;
                 if(a.D.Territory>0 && r.Territories>1) stress+=.35f;
+                if(a.D.Kind==Species.Bloodweaver && r.Corpses==0 && a.Mind.Hunger>.55f)stress+=.56f;
+                if(a.D.Kind==Species.PaleWanderer)stress+=.41f+r.Shock;
                 if(stress<Profile.MoveThreshold || !a.Random.Chance(Profile.MoveChance)) continue;
                 float best=Suitability(a,r)+.08f;
                 Link next=null;
@@ -76,7 +81,7 @@ namespace Pestilentia.Ecology
                     if(l.A!=r.Room && l.B!=r.Room) continue;
                     int id=l.A==r.Room?l.B:l.A;
                     var n=Pop.World.Graph.Nodes[id];
-                    if(id==0 || !System.Array.Exists(a.D.Habitats,x=>x==Pop.World.Environment.Zone(n).Cover)) continue;
+                    if(id==0 || !EcologicalEncounterDirector.Habitat(a.D.Kind,n) || !System.Array.Exists(a.D.Habitats,x=>x==Pop.World.Environment.Zone(n).Cover)) continue;
                     float score=Suitability(a,Regions[id]);
                     if(score>best){best=score;next=l;}
                 }
